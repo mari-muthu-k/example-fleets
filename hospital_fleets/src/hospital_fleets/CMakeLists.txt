@@ -9,9 +9,18 @@ catkin_install_python(PROGRAMS
   scripts/build_map.py
   scripts/fleet_monitor.py
   scripts/check_only_route.py
-  scripts/corridor_config.py
   scripts/check_stations.py
   scripts/start_gate.py
+  scripts/corridor_watch.py
+  DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+)
+# Pure modules imported by the nodes above. Plain install(FILES): catkin_install_python
+# would put exec wrappers with the same names in devel/lib, which shadow the real modules.
+install(FILES
+  scripts/corridor_config.py
+  scripts/corridor_axis.py
+  scripts/deadlock_tracker.py
+  scripts/footprint_overlap.py
   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
 install(DIRECTORY config urdf worlds maps

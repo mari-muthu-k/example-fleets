@@ -140,5 +140,27 @@ services:
       - "ROBOT_CARGO=waste"
       - "LOCALIZATION"
 
-  # The corridor-watch service (start_gate.py + corridor_watch.py via hospital_fleets.launch)
-  # is added in task 5.2. Until it runs, the carts wait at the start gate.
+  # ------------------------------------------------------------------
+  # Corridor watch: station check (blocks startup on a mismatch), start gate (releases the carts) and corridor_watch.
+  # Logs DEADLOCK / COLLISION / ABORTED lines and a SUMMARY every 10 s of sim time.
+  # ------------------------------------------------------------------
+  corridor-watch:
+    <<: *fleet-image
+    container_name: hospital_fleets_corridor_watch
+    depends_on:
+      gazebo-hospital-sim:
+        condition: service_healthy
+    environment:
+      - "ROS_MASTER_URI=http://ros-master:11311"
+      - "ROS_HOSTNAME=corridor-watch"
+      - "PYTHONUNBUFFERED=1"   # no TTY: without this the log lines sit in Python's buffer
+    command:
+      - bash
+      - -c
+      - >-
+        source /root/catkin_ws/devel/setup.bash &&
+        P=$$(rospack find hospital_fleets) &&
+        rosrun hospital_fleets check_stations.py $$P/config/corridor_config.yaml
+        $$P/config/missions/linen_bot.yaml $$P/config/missions/meal_bot.yaml
+        $$P/config/missions/waste_bot.yaml &&
+        roslaunch hospital_fleets hospital_fleets.launch

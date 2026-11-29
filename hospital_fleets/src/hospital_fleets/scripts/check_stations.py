@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-"""Launch-time check: mission files' corridor stations must match corridor_config.yaml.
+"""Start-up check: mission files' corridor stations must match corridor_config.yaml.
 
 Usage: check_stations.py corridor_config.yaml mission.yaml [mission.yaml ...]
+Run by the corridor-watch compose command before roslaunch; a non-zero exit blocks startup.
 
 Mission files give yaw in degrees (mission_runner.py applies math.radians);
 corridor_config.yaml gives yaw in radians.
 """
 import math
+import os
 import sys
 
 import yaml
 
+# Run via catkin's devel wrapper, sys.path[0] is devel/lib; import the modules next to this file.
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 from corridor_config import ConfigError, CorridorConfig
 
 STATIONS = ("corridor_west", "corridor_east")
@@ -30,7 +34,13 @@ def _fmt(s):
     return "(x=%.3f, y=%.3f, yaw=%.4f rad)" % (s.x, s.y, s.yaw)
 
 
+def _strip_ros_args(argv):
+    """Drop ROS remappings (name:=value) and private args (__name:=..., __log:=...) that roslaunch appends."""
+    return [a for a in argv if not a.startswith('__') and ':=' not in a]
+
+
 def main(argv):
+    argv = _strip_ros_args(argv)
     if len(argv) < 3:
         print("usage: check_stations.py corridor_config.yaml mission.yaml [...]", file=sys.stderr)
         return 1
