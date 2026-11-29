@@ -1,0 +1,21 @@
+# Linen cart: enters the Corridor from the west end and goes east (head-on with meal_bot).
+mission: Linen cart corridor shuttle
+start_delay: 0       # s after the Start_Gate release. Home is 2.9 m from corridor_west, so linen_bot
+                     # is first into the Corridor (about 6-8 s) and reaches the middle ~13 s in,
+                     # where it meets meal_bot coming the other way. Best guess; tuned in task 8.
+loop: true
+cycle_pause: 2       # s, short: the carts should keep re-entering the Corridor
+goal_timeout: 240    # s per leg (as in my_hospital_fleet)
+retries: 2           # default retries kept on purpose: a stuck cart must fail through normal
+                     # move_base behaviour (abort/recovery), not be skipped out of the deadlock early
+# Map coordinates (m) and heading (deg). corridor_west/corridor_east equal corridor_config.yaml
+# (180 deg == 3.14159 rad within check_stations.py tolerance). Home cells verified free with
+# >0.7 m clearance on maps/hospital.pgm (0.3 m inflation is therefore satisfied).
+stations:
+  home:          {x: -5.00, y: -17.50, yaw:   0, label: "Linen home"}
+  corridor_west: {x: -5.00, y: -14.60, yaw:   0, label: "Corridor west end"}
+  corridor_east: {x:  5.00, y: -14.60, yaw: 180, label: "Corridor east end"}
+
+route:
+  - {station: corridor_west, task: "Corridor west end", dwell: 3}
+  - {station: corridor_east, task: "Corridor east end", dwell: 3}

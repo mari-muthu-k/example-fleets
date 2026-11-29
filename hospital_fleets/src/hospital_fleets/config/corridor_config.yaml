@@ -1,0 +1,7 @@
+corridor:
+  width: 0.95         # m, clear width, 0 < width <= 10.0
+  length: 7.0         # m, 0 < length <= 200.0
+  capacity: 1         # carts at a time, always 1
+stations:             # map frame, metres / radians; 1.5 m outside each mouth, in the main N-S corridors
+  corridor_west: {x: -5.0, y: -14.6, yaw: 0.0}
+  corridor_east: {x:  5.0, y: -14.6, yaw: 3.14159}

@@ -1,0 +1,403 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create `hospital_fleets/` files and catkin package": [
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795955131875
+      },
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795955139929
+      },
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795955631469
+      }
+    ],
+    "1.2 Add the root README fleets table row and commit": [
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795955131932
+      },
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795955635170
+      },
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795955725634
+      }
+    ],
+    "2.1 Create the world file and sim launch": [
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795955132003
+      },
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795955729341
+      },
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795956002314
+      }
+    ],
+    "2.2 Rebuild the map, add `check_only_route.py`, run it and commit": [
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795955132048
+      },
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795956005906
+      },
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795958359792
+      }
+    ],
+    "3.1 Write `corridor_config.yaml` and `corridor_config.py`": [
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795955132095
+      },
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795958374756
+      },
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795958563090
+      }
+    ],
+    "3.2 Write `check_stations.py`": [
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795955132172
+      },
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795958575327
+      },
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795958656382
+      }
+    ],
+    "4.1 Mission files, `start_gate.py` and the mission_runner hook": [
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795955132214
+      },
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795958662899
+      },
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795959005730
+      }
+    ],
+    "4.2 Compose services for the three carts and spawn points": [
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795955132260
+      },
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795959016948
+      },
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795961412111
+      }
+    ],
+    "5.1 Pure modules: `corridor_axis.py`, `deadlock_tracker.py`, `footprint_overlap.py`": [
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795955132300
+      },
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795961416185
+      },
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795961545300
+      }
+    ],
+    "5.2 `corridor_watch.py`, summary topic and compose service": [
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795955132345
+      },
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795961559602
+      },
+      {
+        "executionId": "a56aad15-0d4f-4546-a432-6fcbb99d9b1f",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795963098108
+      },
+      {
+        "executionId": "a56aad15-0d4f-4546-a432-6fcbb99d9b1f",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795965221947
+      }
+    ],
+    "7.1 Write `hospital_fleets/README.md` (at most 150 lines)": [
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795955132390
+      },
+      {
+        "executionId": "a56aad15-0d4f-4546-a432-6fcbb99d9b1f",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795965244801
+      },
+      {
+        "executionId": "504d00b1-aff4-4e62-8106-d082e79d8a41",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795965526146
+      },
+      {
+        "executionId": "504d00b1-aff4-4e62-8106-d082e79d8a41",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795965798305
+      }
+    ],
+    "8.1 Docker build": [
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795955132429
+      },
+      {
+        "executionId": "a56aad15-0d4f-4546-a432-6fcbb99d9b1f",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795965244883
+      },
+      {
+        "executionId": "504d00b1-aff4-4e62-8106-d082e79d8a41",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795965798228
+      },
+      {
+        "executionId": "504d00b1-aff4-4e62-8106-d082e79d8a41",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795966574649
+      }
+    ],
+    "8.2 Acceptance run 1 and run 2": [
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795955132511
+      },
+      {
+        "executionId": "a56aad15-0d4f-4546-a432-6fcbb99d9b1f",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795965244932
+      },
+      {
+        "executionId": "504d00b1-aff4-4e62-8106-d082e79d8a41",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795966575048
+      },
+      {
+        "executionId": "504d00b1-aff4-4e62-8106-d082e79d8a41",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795968380243
+      }
+    ],
+    "8.3 Verify the robots really behave as intended": [
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795955132559
+      },
+      {
+        "executionId": "a56aad15-0d4f-4546-a432-6fcbb99d9b1f",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795965245010
+      },
+      {
+        "executionId": "504d00b1-aff4-4e62-8106-d082e79d8a41",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795968380146
+      },
+      {
+        "executionId": "504d00b1-aff4-4e62-8106-d082e79d8a41",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795968766866
+      }
+    ],
+    "8.4 Fill the README example and commit": [
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795955132609
+      },
+      {
+        "executionId": "a56aad15-0d4f-4546-a432-6fcbb99d9b1f",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795965245057
+      },
+      {
+        "executionId": "504d00b1-aff4-4e62-8106-d082e79d8a41",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795968767261
+      },
+      {
+        "executionId": "504d00b1-aff4-4e62-8106-d082e79d8a41",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795968954828
+      }
+    ],
+    "9.1 Verify, push and open the PR": [
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795955132656
+      },
+      {
+        "executionId": "a56aad15-0d4f-4546-a432-6fcbb99d9b1f",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795965245103
+      },
+      {
+        "executionId": "504d00b1-aff4-4e62-8106-d082e79d8a41",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795968955106
+      },
+      {
+        "executionId": "504d00b1-aff4-4e62-8106-d082e79d8a41",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795969557959
+      }
+    ],
+    "1. Scaffold the fleet from my_hospital_fleet": [
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795955725696
+      }
+    ],
+    "2. Corridor world and map": [
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795958359872
+      }
+    ],
+    "3. Corridor config and station check": [
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795958656445
+      }
+    ],
+    "4. Missions, start gate and cart services": [
+      {
+        "executionId": "a508aa69-8133-430b-9ca4-e89a79a8e5e8",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795961412218
+      }
+    ],
+    "5. Corridor watch": [
+      {
+        "executionId": "a56aad15-0d4f-4546-a432-6fcbb99d9b1f",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795965222032
+      }
+    ],
+    "6.1 Property test for back-off and rotation never counting as progress": [
+      {
+        "executionId": "a56aad15-0d4f-4546-a432-6fcbb99d9b1f",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795965270564
+      }
+    ],
+    "6.2 Property test for the deadlock timer": [
+      {
+        "executionId": "a56aad15-0d4f-4546-a432-6fcbb99d9b1f",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795965270645
+      }
+    ],
+    "6.3 Property test for footprint overlap": [
+      {
+        "executionId": "a56aad15-0d4f-4546-a432-6fcbb99d9b1f",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795965270706
+      }
+    ],
+    "6.4 Property test for Corridor_Config validation": [
+      {
+        "executionId": "a56aad15-0d4f-4546-a432-6fcbb99d9b1f",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795965270798
+      }
+    ],
+    "6.5 Property test for station matching": [
+      {
+        "executionId": "a56aad15-0d4f-4546-a432-6fcbb99d9b1f",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795965270855
+      }
+    ],
+    "7. README": [
+      {
+        "executionId": "504d00b1-aff4-4e62-8106-d082e79d8a41",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795965798385
+      }
+    ],
+    "8. Checkpoint - build and acceptance runs": [
+      {
+        "executionId": "504d00b1-aff4-4e62-8106-d082e79d8a41",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795968954898
+      }
+    ],
+    "9. Final delivery": [
+      {
+        "executionId": "504d00b1-aff4-4e62-8106-d082e79d8a41",
+        "chatSessionId": "sess_5853e0a8-c488-4cec-8b51-a4eca48b3437",
+        "timestamp": 1795969558059
+      }
+    ]
+  }
+}
