@@ -1,0 +1,22 @@
+# Waste cart: also goes west -> east, queuing behind linen_bot at the west mouth.
+mission: Waste cart corridor shuttle
+start_delay: 5       # s after the Start_Gate release. Home is 5.9 m (south of linen_bot's home) from
+                     # corridor_west; with the extra 5 s it arrives after linen_bot has entered the
+                     # Corridor, so it stops behind linen_bot instead of entering the narrow section.
+                     # Best guess; tuned in task 8.
+loop: true
+cycle_pause: 2       # s, short: the carts should keep re-entering the Corridor
+goal_timeout: 240    # s per leg (as in my_hospital_fleet)
+retries: 2           # default retries kept on purpose: a stuck cart must fail through normal
+                     # move_base behaviour (abort/recovery), not be skipped out of the deadlock early
+# Map coordinates (m) and heading (deg). corridor_west/corridor_east equal corridor_config.yaml
+# (180 deg == 3.14159 rad within check_stations.py tolerance). Home cells verified free with
+# >0.7 m clearance on maps/hospital.pgm (0.3 m inflation is therefore satisfied).
+stations:
+  home:          {x: -5.00, y: -20.50, yaw:   0, label: "Waste home"}   # y > -21.5, clear of the south barrier
+  corridor_west: {x: -5.00, y: -14.60, yaw:   0, label: "Corridor west end"}
+  corridor_east: {x:  5.00, y: -14.60, yaw: 180, label: "Corridor east end"}
+
+route:
+  - {station: corridor_west, task: "Corridor west end", dwell: 3}
+  - {station: corridor_east, task: "Corridor east end", dwell: 3}

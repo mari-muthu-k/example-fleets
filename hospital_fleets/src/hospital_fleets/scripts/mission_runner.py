@@ -7,6 +7,7 @@ the cart plans on its own.
 
 Publishes (in the robot's namespace):
   mission/status  std_msgs/String  human-readable state, e.g. "[3/6] -> East corridor mouth"
+  mission/ready   std_msgs/Bool    latched; only with ~use_start_gate: move_base is up, waiting for the gate
 """
 import math
 
@@ -16,7 +17,7 @@ import yaml
 from actionlib_msgs.msg import GoalStatus
 from geometry_msgs.msg import Twist
 from move_base_msgs.msg import MoveBaseAction, MoveBaseGoal
-from std_msgs.msg import String
+from std_msgs.msg import Bool, String
 from std_srvs.srv import Empty
 
 
@@ -33,6 +34,10 @@ class MissionRunner:
         self._validate()
 
         self.status_pub = rospy.Publisher("mission/status", String, queue_size=1, latch=True)
+
+        self.use_start_gate = rospy.get_param("~use_start_gate", False)
+        if self.use_start_gate:
+            self.ready_pub = rospy.Publisher("mission/ready", Bool, queue_size=1, latch=True)
 
         self.client = actionlib.SimpleActionClient("move_base", MoveBaseAction)
         self.clear_costmaps = rospy.ServiceProxy("move_base/clear_costmaps", Empty)
@@ -98,6 +103,10 @@ class MissionRunner:
     def run(self):
         self.status("waiting for move_base")
         self.client.wait_for_server()
+        if self.use_start_gate:
+            self.ready_pub.publish(True)
+            self.status("ready, waiting for /start_gate/go")
+            rospy.wait_for_message("/start_gate/go", Bool)  # latched; raises on shutdown
         rospy.sleep(float(self.cfg.get("start_delay", 0)))
 
         cycle = 0

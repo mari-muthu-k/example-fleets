@@ -14,6 +14,23 @@ x-fleet-image: &fleet-image
   volumes:
     # Live-mount the package so edits apply without rebuilding the image
     - ./src/hospital_fleets:/root/catkin_ws/src/hospital_fleets
+# One container per cart: spawns it into Gazebo, runs its navigation stack and its
+# mission (config/missions/<ROBOT_NAME>.yaml), held by the start gate.
+x-service-robot: &service-robot
+  <<: *fleet-image
+  depends_on:
+    gazebo-hospital-sim:
+      condition: service_healthy
+  restart: on-failure
+  command:
+    - bash
+    - -c
+    - >-
+      source /root/catkin_ws/devel/setup.bash &&
+      roslaunch hospital_fleets robot.launch
+      name:=$$ROBOT_NAME x:=$$ROBOT_X y:=$$ROBOT_Y yaw:=$$ROBOT_YAW
+      length:=$$ROBOT_LENGTH width:=$$ROBOT_WIDTH color:="$$ROBOT_COLOR" cargo:=$$ROBOT_CARGO
+      use_start_gate:=true localization:=$${LOCALIZATION:-amcl}
 services:
   # ------------------------------------------------------------------
   # Central Master Node
@@ -69,6 +86,59 @@ services:
       timeout: 10s
       retries: 60
       start_period: 20s
-  # Cart services (linen-bot, meal-bot, waste-bot) are added in a later task.
-  # Bodies (ROBOT_LENGTH x ROBOT_WIDTH, ROBOT_COLOR):
-  #   linen_bot 0.70 x 0.50 Blue, meal_bot 0.60 x 0.48 Orange, waste_bot 0.55 x 0.44 Red
+
+  # ------------------------------------------------------------------
+  # Carts. Spawn pose = the mission's home station. ROBOT_CARGO only selects the
+  # visual body in the xacro (same bodies and colours as my_hospital_fleet).
+  # The carts wait for /start_gate/go (published by start_gate.py).
+  # ------------------------------------------------------------------
+  linen-bot:
+    <<: *service-robot
+    container_name: hospital_fleets_linen_bot
+    environment:
+      - "ROS_MASTER_URI=http://ros-master:11311"
+      - "ROS_HOSTNAME=linen-bot"
+      - "ROBOT_NAME=linen_bot"
+      - "ROBOT_X=-5.00"         # home: west of the corridor, facing east
+      - "ROBOT_Y=-17.50"
+      - "ROBOT_YAW=0.0"
+      - "ROBOT_LENGTH=0.70"
+      - "ROBOT_WIDTH=0.50"
+      - "ROBOT_COLOR=Blue"
+      - "ROBOT_CARGO=linen"
+      - "LOCALIZATION"
+
+  meal-bot:
+    <<: *service-robot
+    container_name: hospital_fleets_meal_bot
+    environment:
+      - "ROS_MASTER_URI=http://ros-master:11311"
+      - "ROS_HOSTNAME=meal-bot"
+      - "ROBOT_NAME=meal_bot"
+      - "ROBOT_X=5.00"          # home: east of the corridor, facing south towards corridor_east
+      - "ROBOT_Y=-9.00"
+      - "ROBOT_YAW=-1.5708"
+      - "ROBOT_LENGTH=0.60"
+      - "ROBOT_WIDTH=0.48"
+      - "ROBOT_COLOR=Orange"
+      - "ROBOT_CARGO=meal"
+      - "LOCALIZATION"
+
+  waste-bot:
+    <<: *service-robot
+    container_name: hospital_fleets_waste_bot
+    environment:
+      - "ROS_MASTER_URI=http://ros-master:11311"
+      - "ROS_HOSTNAME=waste-bot"
+      - "ROBOT_NAME=waste_bot"
+      - "ROBOT_X=-5.00"         # home: west of the corridor, behind linen_bot
+      - "ROBOT_Y=-20.50"
+      - "ROBOT_YAW=0.0"
+      - "ROBOT_LENGTH=0.55"
+      - "ROBOT_WIDTH=0.44"
+      - "ROBOT_COLOR=Red"
+      - "ROBOT_CARGO=waste"
+      - "LOCALIZATION"
+
+  # The corridor-watch service (start_gate.py + corridor_watch.py via hospital_fleets.launch)
+  # is added in task 5.2. Until it runs, the carts wait at the start gate.

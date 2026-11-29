@@ -1,0 +1,17 @@
+<!-- Top-level checks and the start gate (runs in the corridor-watch container).
+     check_stations.py fails the whole launch (required) if a mission's corridor stations
+     differ from corridor_config.yaml. -->
+<launch>
+  <param name="/use_sim_time" value="true"/>
+
+  <node pkg="hospital_fleets" type="check_stations.py" name="check_stations" required="true" output="screen"
+        args="$(find hospital_fleets)/config/corridor_config.yaml
+              $(find hospital_fleets)/config/missions/linen_bot.yaml
+              $(find hospital_fleets)/config/missions/meal_bot.yaml
+              $(find hospital_fleets)/config/missions/waste_bot.yaml"/>
+
+  <node pkg="hospital_fleets" type="start_gate.py" name="start_gate" output="screen">
+    <rosparam param="carts">[linen_bot, meal_bot, waste_bot]</rosparam>
+    <param name="timeout" value="120"/>
+  </node>
+</launch>

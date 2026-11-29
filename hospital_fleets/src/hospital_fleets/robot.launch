@@ -8,6 +8,8 @@
   <arg name="length"/>                        <!-- body footprint, metres -->
   <arg name="width"/>
   <arg name="color"/>                         <!-- "r g b", 0..1 -->
+  <arg name="cargo" default="linen"/>         <!-- linen | meal | waste: carrier body look in the xacro only -->
+  <arg name="use_start_gate" default="false"/> <!-- true: wait for /start_gate/go before the first goal -->
   <arg name="mission" default="$(arg name)"/> <!-- config/missions/<mission>.yaml -->
   <arg name="localization" default="amcl"/>   <!-- amcl | fake (Gazebo ground truth) -->
 
@@ -17,7 +19,7 @@
     <param name="robot_description"
            command="$(find xacro)/xacro '$(find hospital_fleets)/urdf/medical_bot.urdf.xacro'
                     prefix:=$(arg name) length:=$(arg length) width:=$(arg width)
-                    color:='$(arg color)'" />
+                    color:='$(arg color)' cargo:=$(arg cargo)" />
     <node name="spawn_urdf" pkg="gazebo_ros" type="spawn_model"
           args="-urdf -model $(arg name) -robot_namespace $(arg name)
                 -x $(arg x) -y $(arg y) -z 0.05 -Y $(arg yaw) -param robot_description" />
@@ -25,6 +27,7 @@
 
     <node name="mission_runner" pkg="hospital_fleets" type="mission_runner.py" output="screen">
       <param name="mission_file" value="$(find hospital_fleets)/config/missions/$(arg mission).yaml"/>
+      <param name="use_start_gate" value="$(arg use_start_gate)"/>
     </node>
   </group>
 
