@@ -1,8 +1,15 @@
-<!-- One-off: regenerate maps/hospital.{pgm,yaml} from the Gazebo world (no robots spawned).
+<!-- One-off: regenerate maps/hospital.{pgm,yaml} from the Gazebo world (no robots spawned),
+     i.e. the AWS hospital plus the Corridor liners and renovation barriers.
      The exact docker command is in the fleet README ("Rebuilding the map"). -->
 <launch>
-  <include file="$(find aws_robomaker_hospital_world)/launch/hospital.launch">
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find hospital_fleets)/worlds/hospital_fleets.world"/>
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
     <arg name="gui" value="false"/>
+    <arg name="headless" value="false"/>
+    <arg name="debug" value="false"/>
+    <arg name="verbose" value="true"/>
   </include>
 
   <node name="spawn_probe" pkg="gazebo_ros" type="spawn_model"

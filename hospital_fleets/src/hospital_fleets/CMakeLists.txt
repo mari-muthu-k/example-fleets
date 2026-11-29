@@ -8,12 +8,14 @@ catkin_install_python(PROGRAMS
   scripts/mission_runner.py
   scripts/build_map.py
   scripts/fleet_monitor.py
+  scripts/check_only_route.py
   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
-install(DIRECTORY config urdf
+install(DIRECTORY config urdf worlds maps
   DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}
 )
 install(FILES
+  hospital_sim.launch
   robot.launch
   move_base_hospital.launch
   build_map.launch
