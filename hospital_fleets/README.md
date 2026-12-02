@@ -1,19 +1,18 @@
 # Hospital corridor fleet
 
-A ROS 1 (Noetic) demo of three service carts sharing one single-lane corridor in the
+A ROS 1 (Noetic) demo of two service carts sharing one single-lane corridor in the
 [AWS RoboMaker hospital world](https://github.com/aws-robotics/aws-robomaker-hospital-world).
-The corridor is the only west-east route and has room for one cart at a time. `linen_bot` and
-`waste_bot` drive west to east while `meal_bot` drives east to west, so the carts meet head-on
+The corridor is the only west-east route and has room for one cart at a time. `linen_bot`
+drives west to east while `meal_bot` drives east to west, so the carts meet head-on
 inside it. Each cart plans on its own with `move_base`, so nothing arbitrates who enters, and
 a `corridor_watch` node counts the resulting deadlocks, collisions and trips.
 
-Carts: `linen_bot` (west to east), `meal_bot` (east to west), `waste_bot` (west to east, queues behind `linen_bot`).
+Carts: `linen_bot` (west to east), `meal_bot` (east to west).
 
 ## Before and after
 
 **Before (this demo).** Every cart plans alone. When `linen_bot` and `meal_bot` meet in the
 corridor, neither can pass or back out, so both get stuck and `corridor_watch` logs a `DEADLOCK`.
-`waste_bot` queues behind `linen_bot` and is held up too.
 
 **After (a later step).** The fleet is migrated to ROS 2 Jazzy and Open-RMF with the `doctor-ros`
 power, which is not part of this task. The migration reads `config/corridor_config.yaml` and the
@@ -88,6 +87,9 @@ The same numbers are published every sim second on `/corridor_watch/summary`
 
 ### Example output (run 1)
 
+Recorded when the demo still had a third cart, `waste_bot`, which queued behind `linen_bot`.
+The head-on deadlock between `linen_bot` and `meal_bot` is the same with two carts.
+
 Lines copied unchanged from one `GUI=false` run (only the `start_gate` and `corridor_watch` lines):
 
 ```text
@@ -116,7 +118,7 @@ t=63.4 s, `deadlocks` went to 1 and `stuck_time` kept growing. `trips`, `collisi
 The map in `maps/` already includes the corridor. Rebuild it only if you change the world:
 
 ```bash
-docker compose stop gazebo-hospital-sim linen-bot meal-bot waste-bot corridor-watch
+docker compose stop gazebo-hospital-sim linen-bot meal-bot corridor-watch
 docker compose run --rm --use-aliases --no-deps gazebo-hospital-sim \
   bash -c "source /root/catkin_ws/devel/setup.bash && roslaunch hospital_fleets build_map.launch"
 ```

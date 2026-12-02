@@ -10,18 +10,17 @@
   <param name="/use_sim_time" value="true"/>
 
   <node pkg="hospital_fleets" type="start_gate.py" name="start_gate" output="screen">
-    <rosparam param="carts">[linen_bot, meal_bot, waste_bot]</rosparam>
+    <rosparam param="carts">[linen_bot, meal_bot]</rosparam>
     <param name="timeout" value="$(arg timeout)"/>
   </node>
 
   <node pkg="hospital_fleets" type="corridor_watch.py" name="corridor_watch" required="true" output="screen">
     <param name="config" value="$(find hospital_fleets)/config/corridor_config.yaml"/>
     <param name="deadlock_timeout" value="$(arg deadlock_timeout)"/>
-    <rosparam param="carts">[linen_bot, meal_bot, waste_bot]</rosparam>
+    <rosparam param="carts">[linen_bot, meal_bot]</rosparam>
     <rosparam param="sizes">
       linen_bot: [0.70, 0.50]
       meal_bot: [0.60, 0.48]
-      waste_bot: [0.55, 0.44]
     </rosparam>
     <param name="collision_margin" value="0.02"/>
   </node>

@@ -2,7 +2,7 @@
 """Releases all mission_runners together once every cart is localized and ready.
 
 Params:
-  ~carts    list of cart namespaces (default [linen_bot, meal_bot, waste_bot])
+  ~carts    list of cart namespaces (default [linen_bot, meal_bot])
   ~timeout  sim-time seconds to wait for every cart (default 120)
 
 Subscribes: /<cart>/amcl_pose (localized = one message seen),
@@ -17,7 +17,7 @@ from std_msgs.msg import Bool
 
 def main():
     rospy.init_node("start_gate")
-    carts = list(rospy.get_param("~carts", ["linen_bot", "meal_bot", "waste_bot"]))
+    carts = list(rospy.get_param("~carts", ["linen_bot", "meal_bot"]))
     timeout = float(rospy.get_param("~timeout", 120.0))
     localized = {c: False for c in carts}
     ready = {c: False for c in carts}

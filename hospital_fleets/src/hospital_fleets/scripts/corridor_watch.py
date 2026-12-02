@@ -6,7 +6,7 @@ It only observes: it never publishes a velocity, goal or pose for any cart.
 Params:
   ~config             corridor_config.yaml (default: <package>/config/corridor_config.yaml)
   ~deadlock_timeout   sim seconds without progress before a cart is stuck (default 30)
-  ~carts              cart names (default [linen_bot, meal_bot, waste_bot])
+  ~carts              cart names (default [linen_bot, meal_bot])
   ~sizes              {cart: [length, width]} footprints in metres
   ~collision_margin   m added to each cart's length and width (default 0.02)
 
@@ -38,7 +38,7 @@ from deadlock_tracker import DeadlockDetector
 from footprint_overlap import overlap, yaw_from_quat
 from hospital_fleets.msg import CorridorSummary
 
-DEFAULT_SIZES = {"linen_bot": [0.70, 0.50], "meal_bot": [0.60, 0.48], "waste_bot": [0.55, 0.44]}
+DEFAULT_SIZES = {"linen_bot": [0.70, 0.50], "meal_bot": [0.60, 0.48]}
 MIN_DIRECTION_DIFF = 0.5  # m of along-axis difference below which a goal is not tracked
 ACTIVE_STATES = (0, 1, 6, 7)  # PENDING, ACTIVE, PREEMPTING, RECALLING
 ABORTED = 4
@@ -51,7 +51,7 @@ def fmt_t(t):
 class CorridorWatch:
     def __init__(self):
         self.lock = threading.RLock()
-        self.carts = list(rospy.get_param("~carts", ["linen_bot", "meal_bot", "waste_bot"]))
+        self.carts = list(rospy.get_param("~carts", ["linen_bot", "meal_bot"]))
         self.margin = float(rospy.get_param("~collision_margin", 0.02))
         sizes = dict(DEFAULT_SIZES)
         sizes.update(rospy.get_param("~sizes", {}))

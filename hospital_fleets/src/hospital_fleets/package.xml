@@ -3,7 +3,7 @@
   <name>hospital_fleets</name>
   <version>0.1.0</version>
   <description>
-    Three uncoordinated hospital service carts sharing one narrow corridor in the AWS
+    Two uncoordinated hospital service carts sharing one narrow corridor in the AWS
     RoboMaker hospital world (ROS 1 "before" demo), plus a corridor_watch incident counter.
   </description>
   <maintainer email="marimuthu04032002@gmail.com">Mari muthu</maintainer>
