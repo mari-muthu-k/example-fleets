@@ -5,7 +5,7 @@ start_delay: 0       # s after the Start_Gate release. Home is 2.9 m from corrid
                      # where it meets meal_bot coming the other way. Best guess; tuned in task 8.
 loop: true
 cycle_pause: 2       # s, short: the carts should keep re-entering the Corridor
-goal_timeout: 240    # s per leg (as in my_hospital_fleet)
+goal_timeout: 240    # s per leg
 retries: 2           # default retries kept on purpose: a stuck cart must fail through normal
                      # move_base behaviour (abort/recovery), not be skipped out of the deadlock early
 # Map coordinates (m) and heading (deg). corridor_west/corridor_east equal corridor_config.yaml

@@ -89,7 +89,7 @@ services:
 
   # ------------------------------------------------------------------
   # Carts. Spawn pose = the mission's home station. ROBOT_CARGO only selects the
-  # visual body in the xacro (same bodies and colours as my_hospital_fleet).
+  # visual body in the xacro.
   # The carts wait for /start_gate/go (published by start_gate.py).
   # ------------------------------------------------------------------
   linen-bot:
