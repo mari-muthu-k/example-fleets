@@ -112,8 +112,8 @@ hits = np.zeros((h, w), np.int32)
 miss = np.zeros((h, w), np.int32)
 
 # Gazebo's set_pose service, bridged by the ros_gz_bridge in build_map.launch.xml.
-_doctor_ros_wait_for_service(node, "/world/world/set_pose")
-set_pose = node.create_client(SetEntityPose, "/world/world/set_pose")
+_doctor_ros_wait_for_service(node, "/world/hospital_fleets/set_pose")
+set_pose = node.create_client(SetEntityPose, "/world/hospital_fleets/set_pose")
 
 
 def to_cells(xs, ys):

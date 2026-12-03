@@ -10,7 +10,7 @@ Params:
   ~sizes              {cart: [length, width]} footprints in metres
   ~collision_margin   m added to each cart's length and width (default 0.02)
 
-Inputs:  /world/world/dynamic_pose/info (tf2_msgs/TFMessage, bridged from gz.msgs.Pose_V by ros_gz_bridge),
+Inputs:  /world/hospital_fleets/dynamic_pose/info (tf2_msgs/TFMessage, bridged from gz.msgs.Pose_V by ros_gz_bridge),
          /<cart>/mission/goal (geometry_msgs/PoseStamped, published by mission_runner for every goal it sends),
          /<cart>/navigate_to_pose/_action/status (action_msgs/GoalStatusArray, Nav2)
 Output:  /corridor_watch/summary (hospital_fleets/CorridorSummary, every 1 s sim time)
@@ -165,8 +165,8 @@ class CorridorWatch(Node):
         self.shutdown_done = False
 
         self.pub = self.create_publisher(CorridorSummary, "/corridor_watch/summary", QoSProfile(depth=1, durability=QoSDurabilityPolicy.TRANSIENT_LOCAL))
-        # World poses come from the ros_gz_bridge of /world/world/dynamic_pose/info (started in hospital_sim.launch.xml).
-        self.create_subscription(TFMessage, "/world/world/dynamic_pose/info", self.on_models, QoSProfile(depth=10))
+        # World poses come from the ros_gz_bridge of /world/hospital_fleets/dynamic_pose/info (started in hospital_sim.launch.xml).
+        self.create_subscription(TFMessage, "/world/hospital_fleets/dynamic_pose/info", self.on_models, QoSProfile(depth=10))
         for c in self.carts:
             self.create_subscription(PoseStamped, "/%s/mission/goal" % c, lambda msg, _arg=c: self.on_goal(msg, _arg), QoSProfile(depth=10))
             self.create_subscription(GoalStatusArray, "/%s/navigate_to_pose/_action/status" % c, lambda msg, _arg=c: self.on_status(msg, _arg), QoSProfile(depth=10))
