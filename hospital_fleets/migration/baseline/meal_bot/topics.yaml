@@ -1,0 +1,96 @@
+schema_version: 1
+robot_id: meal_bot
+launch:
+  ros1: src/hospital_fleets/robot.launch
+  ros2: src/hospital_fleets/robot.launch.xml
+  ros1_args:
+    name: meal_bot
+    x: '5.00'
+    y: '-9.00'
+    yaw: '-1.5708'
+    length: '0.60'
+    width: '0.48'
+    color: Orange
+    cargo: meal
+    use_start_gate: 'true'
+  ros2_args:
+    name: meal_bot
+    x: '5.00'
+    y: '-9.00'
+    yaw: '-1.5708'
+    length: '0.60'
+    width: '0.48'
+    color: Orange
+    cargo: meal
+    use_start_gate: 'true'
+odometry_topic: null
+node_map:
+  /map_server: /map_server
+  /meal_bot/amcl: /meal_bot/amcl
+  /meal_bot/mission_runner: /meal_bot/mission_runner
+  /meal_bot/move_base: /meal_bot/bt_navigator
+  /meal_bot/robot_state_publisher: /meal_bot/robot_state_publisher
+topics:
+- ros1_name: /meal_bot/cmd_vel
+  ros2_name: /meal_bot/cmd_vel
+  ros1_type: geometry_msgs/Twist
+  ros2_type: geometry_msgs/msg/Twist
+  direction: output
+  kind: topic
+  semantic: null
+  field_map: {}
+  rule_id: null
+  expected_qos:
+    history: KEEP_LAST
+    depth: '1'
+    durability: VOLATILE
+    reliability: RELIABLE
+- ros1_name: /meal_bot/mission/ready
+  ros2_name: /meal_bot/mission/ready
+  ros1_type: std_msgs/Bool
+  ros2_type: std_msgs/msg/Bool
+  direction: output
+  kind: topic
+  semantic: null
+  field_map: {}
+  rule_id: null
+  expected_qos:
+    history: KEEP_LAST
+    depth: '1'
+    durability: TRANSIENT_LOCAL
+    reliability: RELIABLE
+- ros1_name: /meal_bot/mission/status
+  ros2_name: /meal_bot/mission/status
+  ros1_type: std_msgs/String
+  ros2_type: std_msgs/msg/String
+  direction: output
+  kind: topic
+  semantic: null
+  field_map: {}
+  rule_id: null
+  expected_qos:
+    history: KEEP_LAST
+    depth: '1'
+    durability: TRANSIENT_LOCAL
+    reliability: RELIABLE
+- ros1_name: /meal_bot/move_base
+  ros2_name: /meal_bot/navigate_to_pose
+  ros1_type: move_base_msgs/MoveBaseAction
+  ros2_type: nav2_msgs/action/NavigateToPose
+  direction: output
+  kind: action
+  semantic: target_pose
+  field_map:
+    goal.target_pose: pose
+  rule_id: null
+  expected_qos: {}
+tolerances:
+  numeric_abs: 1.0e-06
+  numeric_rel: 0.001
+  count_abs: 0
+  path_length_rel: 0.25
+  time_to_goal_rel: 0.5
+  latency_ms: 200.0
+  ignore_fields:
+  - header.stamp
+  - header.seq

@@ -1,0 +1,146 @@
+{
+  "check": "qos",
+  "criteria": [
+    {
+      "evidence_path": "migration/verification/linen_bot/qos.json",
+      "expected": "a RELIABLE subscription needs a RELIABLE publisher",
+      "hard": true,
+      "name": "reliability:/linen_bot/collision_monitor->/linen_bot/spawn_urdf_bridge@/linen_bot/cmd_vel",
+      "observed": "publisher RELIABLE, subscriber RELIABLE",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/linen_bot/qos.json",
+      "expected": "a TRANSIENT_LOCAL subscription needs a TRANSIENT_LOCAL publisher",
+      "hard": true,
+      "name": "durability:/linen_bot/collision_monitor->/linen_bot/spawn_urdf_bridge@/linen_bot/cmd_vel",
+      "observed": "publisher VOLATILE, subscriber VOLATILE",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/linen_bot/qos.json",
+      "expected": "any history (ROS 2 does not reject on history)",
+      "hard": true,
+      "name": "history:/linen_bot/collision_monitor->/linen_bot/spawn_urdf_bridge@/linen_bot/cmd_vel",
+      "observed": "publisher unknown, subscriber unknown",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/linen_bot/qos.json",
+      "expected": "a RELIABLE subscription needs a RELIABLE publisher",
+      "hard": true,
+      "name": "reliability:/linen_bot/docking_server->/linen_bot/spawn_urdf_bridge@/linen_bot/cmd_vel",
+      "observed": "publisher RELIABLE, subscriber RELIABLE",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/linen_bot/qos.json",
+      "expected": "a TRANSIENT_LOCAL subscription needs a TRANSIENT_LOCAL publisher",
+      "hard": true,
+      "name": "durability:/linen_bot/docking_server->/linen_bot/spawn_urdf_bridge@/linen_bot/cmd_vel",
+      "observed": "publisher VOLATILE, subscriber VOLATILE",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/linen_bot/qos.json",
+      "expected": "any history (ROS 2 does not reject on history)",
+      "hard": true,
+      "name": "history:/linen_bot/docking_server->/linen_bot/spawn_urdf_bridge@/linen_bot/cmd_vel",
+      "observed": "publisher unknown, subscriber unknown",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/linen_bot/qos.json",
+      "expected": "history KEEP_LAST depth 1",
+      "hard": true,
+      "name": "history:publisher:/linen_bot/collision_monitor@/linen_bot/cmd_vel",
+      "observed": "history unknown",
+      "passed": null
+    },
+    {
+      "evidence_path": "migration/verification/linen_bot/qos.json",
+      "expected": "durability VOLATILE",
+      "hard": true,
+      "name": "durability:publisher:/linen_bot/collision_monitor@/linen_bot/cmd_vel",
+      "observed": "durability VOLATILE",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/linen_bot/qos.json",
+      "expected": "reliability RELIABLE",
+      "hard": true,
+      "name": "reliability:publisher:/linen_bot/collision_monitor@/linen_bot/cmd_vel",
+      "observed": "reliability RELIABLE",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/linen_bot/qos.json",
+      "expected": "history KEEP_LAST depth 1",
+      "hard": true,
+      "name": "history:publisher:/linen_bot/docking_server@/linen_bot/cmd_vel",
+      "observed": "history unknown",
+      "passed": null
+    },
+    {
+      "evidence_path": "migration/verification/linen_bot/qos.json",
+      "expected": "durability VOLATILE",
+      "hard": true,
+      "name": "durability:publisher:/linen_bot/docking_server@/linen_bot/cmd_vel",
+      "observed": "durability VOLATILE",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/linen_bot/qos.json",
+      "expected": "reliability RELIABLE",
+      "hard": true,
+      "name": "reliability:publisher:/linen_bot/docking_server@/linen_bot/cmd_vel",
+      "observed": "reliability RELIABLE",
+      "passed": true
+    }
+  ],
+  "details": {
+    "pairs": [
+      {
+        "compatible": true,
+        "publisher": "/linen_bot/collision_monitor",
+        "publisher_qos": "depth=0, durability=VOLATILE, history=UNKNOWN, reliability=RELIABLE",
+        "subscriber": "/linen_bot/spawn_urdf_bridge",
+        "subscriber_qos": "depth=0, durability=VOLATILE, history=UNKNOWN, reliability=RELIABLE",
+        "topic": "/linen_bot/cmd_vel"
+      },
+      {
+        "compatible": true,
+        "publisher": "/linen_bot/docking_server",
+        "publisher_qos": "depth=0, durability=VOLATILE, history=UNKNOWN, reliability=RELIABLE",
+        "subscriber": "/linen_bot/spawn_urdf_bridge",
+        "subscriber_qos": "depth=0, durability=VOLATILE, history=UNKNOWN, reliability=RELIABLE",
+        "topic": "/linen_bot/cmd_vel"
+      }
+    ]
+  },
+  "evidence": [
+    "migration/verification/linen_bot/qos.json"
+  ],
+  "failures": [
+    {
+      "check": "qos",
+      "criterion": "history:publisher:/linen_bot/collision_monitor@/linen_bot/cmd_vel",
+      "evidence_path": "migration/verification/linen_bot/qos.json",
+      "expected": "history KEEP_LAST depth 1",
+      "observed": "history unknown",
+      "robot_id": "linen_bot",
+      "severity": "unresolved"
+    },
+    {
+      "check": "qos",
+      "criterion": "history:publisher:/linen_bot/docking_server@/linen_bot/cmd_vel",
+      "evidence_path": "migration/verification/linen_bot/qos.json",
+      "expected": "history KEEP_LAST depth 1",
+      "observed": "history unknown",
+      "robot_id": "linen_bot",
+      "severity": "unresolved"
+    }
+  ],
+  "robot_id": "linen_bot",
+  "verdict": "UNRESOLVED"
+}

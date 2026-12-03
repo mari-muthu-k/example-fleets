@@ -1,0 +1,36 @@
+{
+  "check": "replay",
+  "criteria": [
+    {
+      "evidence_path": "migration/baseline/meal_bot/baseline.yaml",
+      "expected": "baseline available",
+      "hard": true,
+      "name": "dependency:baseline",
+      "observed": "no baseline bag (source none); add inputs.yaml or import a ROS 1 bag",
+      "passed": null
+    }
+  ],
+  "details": {
+    "unavailable": {
+      "dependency": "baseline",
+      "detail": "no baseline bag (source none); add inputs.yaml or import a ROS 1 bag",
+      "evidence_path": "migration/baseline/meal_bot/baseline.yaml"
+    }
+  },
+  "evidence": [
+    "migration/baseline/meal_bot/baseline.yaml"
+  ],
+  "failures": [
+    {
+      "check": "replay",
+      "criterion": "dependency:baseline",
+      "evidence_path": "migration/baseline/meal_bot/baseline.yaml",
+      "expected": "baseline available",
+      "observed": "no baseline bag (source none); add inputs.yaml or import a ROS 1 bag",
+      "robot_id": "meal_bot",
+      "severity": "unresolved"
+    }
+  ],
+  "robot_id": "meal_bot",
+  "verdict": "UNRESOLVED"
+}

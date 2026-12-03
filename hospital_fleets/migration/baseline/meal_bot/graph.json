@@ -1,0 +1,638 @@
+{
+  "nodes": [
+    "/gazebo",
+    "/gazebo_gui",
+    "/map_server",
+    "/meal_bot/amcl",
+    "/meal_bot/mission_runner",
+    "/meal_bot/move_base",
+    "/meal_bot/robot_state_publisher",
+    "/rosout"
+  ],
+  "publishers": {
+    "/clock": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      }
+    ],
+    "/diagnostics": [
+      {
+        "node": "/meal_bot/amcl",
+        "qos": null
+      }
+    ],
+    "/gazebo/link_states": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      }
+    ],
+    "/gazebo/model_states": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      }
+    ],
+    "/gazebo/parameter_descriptions": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      }
+    ],
+    "/gazebo/parameter_updates": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      }
+    ],
+    "/gazebo/performance_metrics": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      }
+    ],
+    "/map": [
+      {
+        "node": "/map_server",
+        "qos": null
+      }
+    ],
+    "/map_metadata": [
+      {
+        "node": "/map_server",
+        "qos": null
+      }
+    ],
+    "/meal_bot/amcl/parameter_descriptions": [
+      {
+        "node": "/meal_bot/amcl",
+        "qos": null
+      }
+    ],
+    "/meal_bot/amcl/parameter_updates": [
+      {
+        "node": "/meal_bot/amcl",
+        "qos": null
+      }
+    ],
+    "/meal_bot/amcl_pose": [
+      {
+        "node": "/meal_bot/amcl",
+        "qos": null
+      }
+    ],
+    "/meal_bot/cmd_vel": [
+      {
+        "node": "/meal_bot/mission_runner",
+        "qos": null
+      },
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/joint_states": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      }
+    ],
+    "/meal_bot/mission/ready": [
+      {
+        "node": "/meal_bot/mission_runner",
+        "qos": null
+      }
+    ],
+    "/meal_bot/mission/status": [
+      {
+        "node": "/meal_bot/mission_runner",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/DWAPlannerROS/cost_cloud": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/DWAPlannerROS/global_plan": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/DWAPlannerROS/local_plan": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/DWAPlannerROS/parameter_descriptions": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/DWAPlannerROS/parameter_updates": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/DWAPlannerROS/trajectory_cloud": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/NavfnROS/plan": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/cancel": [
+      {
+        "node": "/meal_bot/mission_runner",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/current_goal": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/feedback": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/global_costmap/costmap": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/global_costmap/costmap_updates": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/global_costmap/footprint": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/global_costmap/inflation_layer/parameter_descriptions": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/global_costmap/inflation_layer/parameter_updates": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/global_costmap/obstacle_layer/parameter_descriptions": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/global_costmap/obstacle_layer/parameter_updates": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/global_costmap/parameter_descriptions": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/global_costmap/parameter_updates": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/global_costmap/static_layer/parameter_descriptions": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/global_costmap/static_layer/parameter_updates": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/goal": [
+      {
+        "node": "/meal_bot/mission_runner",
+        "qos": null
+      },
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/local_costmap/costmap": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/local_costmap/costmap_updates": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/local_costmap/footprint": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/local_costmap/inflation_layer/parameter_descriptions": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/local_costmap/inflation_layer/parameter_updates": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/local_costmap/obstacle_layer/parameter_descriptions": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/local_costmap/obstacle_layer/parameter_updates": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/local_costmap/parameter_descriptions": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/local_costmap/parameter_updates": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/parameter_descriptions": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/parameter_updates": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/recovery_status": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/result": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/status": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/odom": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      }
+    ],
+    "/meal_bot/particlecloud": [
+      {
+        "node": "/meal_bot/amcl",
+        "qos": null
+      }
+    ],
+    "/meal_bot/scan": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      }
+    ],
+    "/rosout": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      },
+      {
+        "node": "/gazebo_gui",
+        "qos": null
+      },
+      {
+        "node": "/map_server",
+        "qos": null
+      },
+      {
+        "node": "/meal_bot/amcl",
+        "qos": null
+      },
+      {
+        "node": "/meal_bot/mission_runner",
+        "qos": null
+      },
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      },
+      {
+        "node": "/meal_bot/robot_state_publisher",
+        "qos": null
+      }
+    ],
+    "/rosout_agg": [
+      {
+        "node": "/rosout",
+        "qos": null
+      }
+    ],
+    "/tf": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      },
+      {
+        "node": "/meal_bot/amcl",
+        "qos": null
+      },
+      {
+        "node": "/meal_bot/robot_state_publisher",
+        "qos": null
+      }
+    ],
+    "/tf_static": [
+      {
+        "node": "/meal_bot/robot_state_publisher",
+        "qos": null
+      }
+    ]
+  },
+  "subscribers": {
+    "/clock": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      },
+      {
+        "node": "/gazebo_gui",
+        "qos": null
+      },
+      {
+        "node": "/map_server",
+        "qos": null
+      },
+      {
+        "node": "/meal_bot/amcl",
+        "qos": null
+      },
+      {
+        "node": "/meal_bot/mission_runner",
+        "qos": null
+      },
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      },
+      {
+        "node": "/meal_bot/robot_state_publisher",
+        "qos": null
+      }
+    ],
+    "/gazebo/set_link_state": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      }
+    ],
+    "/gazebo/set_model_state": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      }
+    ],
+    "/map": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/cmd_vel": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      }
+    ],
+    "/meal_bot/initialpose": [
+      {
+        "node": "/meal_bot/amcl",
+        "qos": null
+      }
+    ],
+    "/meal_bot/joint_states": [
+      {
+        "node": "/meal_bot/robot_state_publisher",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/cancel": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/feedback": [
+      {
+        "node": "/meal_bot/mission_runner",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/global_costmap/footprint": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/goal": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/local_costmap/footprint": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/result": [
+      {
+        "node": "/meal_bot/mission_runner",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base/status": [
+      {
+        "node": "/meal_bot/mission_runner",
+        "qos": null
+      }
+    ],
+    "/meal_bot/move_base_simple/goal": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/odom": [
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/meal_bot/scan": [
+      {
+        "node": "/meal_bot/amcl",
+        "qos": null
+      },
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/rosout": [
+      {
+        "node": "/rosout",
+        "qos": null
+      }
+    ],
+    "/start_gate/go": [
+      {
+        "node": "/meal_bot/mission_runner",
+        "qos": null
+      }
+    ],
+    "/tf": [
+      {
+        "node": "/meal_bot/amcl",
+        "qos": null
+      },
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/tf_static": [
+      {
+        "node": "/meal_bot/amcl",
+        "qos": null
+      },
+      {
+        "node": "/meal_bot/move_base",
+        "qos": null
+      }
+    ]
+  },
+  "topics": {
+    "/clock": "rosgraph_msgs/Clock",
+    "/diagnostics": "diagnostic_msgs/DiagnosticArray",
+    "/gazebo/link_states": "gazebo_msgs/LinkStates",
+    "/gazebo/model_states": "gazebo_msgs/ModelStates",
+    "/gazebo/parameter_descriptions": "dynamic_reconfigure/ConfigDescription",
+    "/gazebo/parameter_updates": "dynamic_reconfigure/Config",
+    "/gazebo/performance_metrics": "gazebo_msgs/PerformanceMetrics",
+    "/gazebo/set_link_state": "gazebo_msgs/LinkState",
+    "/gazebo/set_model_state": "gazebo_msgs/ModelState",
+    "/map": "nav_msgs/OccupancyGrid",
+    "/map_metadata": "nav_msgs/MapMetaData",
+    "/meal_bot/amcl/parameter_descriptions": "dynamic_reconfigure/ConfigDescription",
+    "/meal_bot/amcl/parameter_updates": "dynamic_reconfigure/Config",
+    "/meal_bot/amcl_pose": "geometry_msgs/PoseWithCovarianceStamped",
+    "/meal_bot/cmd_vel": "geometry_msgs/Twist",
+    "/meal_bot/initialpose": "geometry_msgs/PoseWithCovarianceStamped",
+    "/meal_bot/joint_states": "sensor_msgs/JointState",
+    "/meal_bot/mission/ready": "std_msgs/Bool",
+    "/meal_bot/mission/status": "std_msgs/String",
+    "/meal_bot/move_base/DWAPlannerROS/cost_cloud": "sensor_msgs/PointCloud2",
+    "/meal_bot/move_base/DWAPlannerROS/global_plan": "nav_msgs/Path",
+    "/meal_bot/move_base/DWAPlannerROS/local_plan": "nav_msgs/Path",
+    "/meal_bot/move_base/DWAPlannerROS/parameter_descriptions": "dynamic_reconfigure/ConfigDescription",
+    "/meal_bot/move_base/DWAPlannerROS/parameter_updates": "dynamic_reconfigure/Config",
+    "/meal_bot/move_base/DWAPlannerROS/trajectory_cloud": "sensor_msgs/PointCloud2",
+    "/meal_bot/move_base/NavfnROS/plan": "nav_msgs/Path",
+    "/meal_bot/move_base/cancel": "actionlib_msgs/GoalID",
+    "/meal_bot/move_base/current_goal": "geometry_msgs/PoseStamped",
+    "/meal_bot/move_base/feedback": "move_base_msgs/MoveBaseActionFeedback",
+    "/meal_bot/move_base/global_costmap/costmap": "nav_msgs/OccupancyGrid",
+    "/meal_bot/move_base/global_costmap/costmap_updates": "map_msgs/OccupancyGridUpdate",
+    "/meal_bot/move_base/global_costmap/footprint": "geometry_msgs/PolygonStamped",
+    "/meal_bot/move_base/global_costmap/inflation_layer/parameter_descriptions": "dynamic_reconfigure/ConfigDescription",
+    "/meal_bot/move_base/global_costmap/inflation_layer/parameter_updates": "dynamic_reconfigure/Config",
+    "/meal_bot/move_base/global_costmap/obstacle_layer/parameter_descriptions": "dynamic_reconfigure/ConfigDescription",
+    "/meal_bot/move_base/global_costmap/obstacle_layer/parameter_updates": "dynamic_reconfigure/Config",
+    "/meal_bot/move_base/global_costmap/parameter_descriptions": "dynamic_reconfigure/ConfigDescription",
+    "/meal_bot/move_base/global_costmap/parameter_updates": "dynamic_reconfigure/Config",
+    "/meal_bot/move_base/global_costmap/static_layer/parameter_descriptions": "dynamic_reconfigure/ConfigDescription",
+    "/meal_bot/move_base/global_costmap/static_layer/parameter_updates": "dynamic_reconfigure/Config",
+    "/meal_bot/move_base/goal": "move_base_msgs/MoveBaseActionGoal",
+    "/meal_bot/move_base/local_costmap/costmap": "nav_msgs/OccupancyGrid",
+    "/meal_bot/move_base/local_costmap/costmap_updates": "map_msgs/OccupancyGridUpdate",
+    "/meal_bot/move_base/local_costmap/footprint": "geometry_msgs/PolygonStamped",
+    "/meal_bot/move_base/local_costmap/inflation_layer/parameter_descriptions": "dynamic_reconfigure/ConfigDescription",
+    "/meal_bot/move_base/local_costmap/inflation_layer/parameter_updates": "dynamic_reconfigure/Config",
+    "/meal_bot/move_base/local_costmap/obstacle_layer/parameter_descriptions": "dynamic_reconfigure/ConfigDescription",
+    "/meal_bot/move_base/local_costmap/obstacle_layer/parameter_updates": "dynamic_reconfigure/Config",
+    "/meal_bot/move_base/local_costmap/parameter_descriptions": "dynamic_reconfigure/ConfigDescription",
+    "/meal_bot/move_base/local_costmap/parameter_updates": "dynamic_reconfigure/Config",
+    "/meal_bot/move_base/parameter_descriptions": "dynamic_reconfigure/ConfigDescription",
+    "/meal_bot/move_base/parameter_updates": "dynamic_reconfigure/Config",
+    "/meal_bot/move_base/recovery_status": "move_base_msgs/RecoveryStatus",
+    "/meal_bot/move_base/result": "move_base_msgs/MoveBaseActionResult",
+    "/meal_bot/move_base/status": "actionlib_msgs/GoalStatusArray",
+    "/meal_bot/move_base_simple/goal": "geometry_msgs/PoseStamped",
+    "/meal_bot/odom": "nav_msgs/Odometry",
+    "/meal_bot/particlecloud": "geometry_msgs/PoseArray",
+    "/meal_bot/scan": "sensor_msgs/LaserScan",
+    "/rosout": "rosgraph_msgs/Log",
+    "/rosout_agg": "rosgraph_msgs/Log",
+    "/start_gate/go": "std_msgs/Bool",
+    "/tf": "tf2_msgs/TFMessage",
+    "/tf_static": "tf2_msgs/TFMessage"
+  }
+}

@@ -1,0 +1,638 @@
+{
+  "nodes": [
+    "/gazebo",
+    "/gazebo_gui",
+    "/linen_bot/amcl",
+    "/linen_bot/mission_runner",
+    "/linen_bot/move_base",
+    "/linen_bot/robot_state_publisher",
+    "/map_server",
+    "/rosout"
+  ],
+  "publishers": {
+    "/clock": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      }
+    ],
+    "/diagnostics": [
+      {
+        "node": "/linen_bot/amcl",
+        "qos": null
+      }
+    ],
+    "/gazebo/link_states": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      }
+    ],
+    "/gazebo/model_states": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      }
+    ],
+    "/gazebo/parameter_descriptions": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      }
+    ],
+    "/gazebo/parameter_updates": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      }
+    ],
+    "/gazebo/performance_metrics": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      }
+    ],
+    "/linen_bot/amcl/parameter_descriptions": [
+      {
+        "node": "/linen_bot/amcl",
+        "qos": null
+      }
+    ],
+    "/linen_bot/amcl/parameter_updates": [
+      {
+        "node": "/linen_bot/amcl",
+        "qos": null
+      }
+    ],
+    "/linen_bot/amcl_pose": [
+      {
+        "node": "/linen_bot/amcl",
+        "qos": null
+      }
+    ],
+    "/linen_bot/cmd_vel": [
+      {
+        "node": "/linen_bot/mission_runner",
+        "qos": null
+      },
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/joint_states": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      }
+    ],
+    "/linen_bot/mission/ready": [
+      {
+        "node": "/linen_bot/mission_runner",
+        "qos": null
+      }
+    ],
+    "/linen_bot/mission/status": [
+      {
+        "node": "/linen_bot/mission_runner",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/DWAPlannerROS/cost_cloud": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/DWAPlannerROS/global_plan": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/DWAPlannerROS/local_plan": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/DWAPlannerROS/parameter_descriptions": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/DWAPlannerROS/parameter_updates": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/DWAPlannerROS/trajectory_cloud": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/NavfnROS/plan": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/cancel": [
+      {
+        "node": "/linen_bot/mission_runner",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/current_goal": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/feedback": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/global_costmap/costmap": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/global_costmap/costmap_updates": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/global_costmap/footprint": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/global_costmap/inflation_layer/parameter_descriptions": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/global_costmap/inflation_layer/parameter_updates": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/global_costmap/obstacle_layer/parameter_descriptions": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/global_costmap/obstacle_layer/parameter_updates": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/global_costmap/parameter_descriptions": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/global_costmap/parameter_updates": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/global_costmap/static_layer/parameter_descriptions": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/global_costmap/static_layer/parameter_updates": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/goal": [
+      {
+        "node": "/linen_bot/mission_runner",
+        "qos": null
+      },
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/local_costmap/costmap": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/local_costmap/costmap_updates": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/local_costmap/footprint": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/local_costmap/inflation_layer/parameter_descriptions": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/local_costmap/inflation_layer/parameter_updates": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/local_costmap/obstacle_layer/parameter_descriptions": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/local_costmap/obstacle_layer/parameter_updates": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/local_costmap/parameter_descriptions": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/local_costmap/parameter_updates": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/parameter_descriptions": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/parameter_updates": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/recovery_status": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/result": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/status": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/odom": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      }
+    ],
+    "/linen_bot/particlecloud": [
+      {
+        "node": "/linen_bot/amcl",
+        "qos": null
+      }
+    ],
+    "/linen_bot/scan": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      }
+    ],
+    "/map": [
+      {
+        "node": "/map_server",
+        "qos": null
+      }
+    ],
+    "/map_metadata": [
+      {
+        "node": "/map_server",
+        "qos": null
+      }
+    ],
+    "/rosout": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      },
+      {
+        "node": "/gazebo_gui",
+        "qos": null
+      },
+      {
+        "node": "/linen_bot/amcl",
+        "qos": null
+      },
+      {
+        "node": "/linen_bot/mission_runner",
+        "qos": null
+      },
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      },
+      {
+        "node": "/linen_bot/robot_state_publisher",
+        "qos": null
+      },
+      {
+        "node": "/map_server",
+        "qos": null
+      }
+    ],
+    "/rosout_agg": [
+      {
+        "node": "/rosout",
+        "qos": null
+      }
+    ],
+    "/tf": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      },
+      {
+        "node": "/linen_bot/amcl",
+        "qos": null
+      },
+      {
+        "node": "/linen_bot/robot_state_publisher",
+        "qos": null
+      }
+    ],
+    "/tf_static": [
+      {
+        "node": "/linen_bot/robot_state_publisher",
+        "qos": null
+      }
+    ]
+  },
+  "subscribers": {
+    "/clock": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      },
+      {
+        "node": "/gazebo_gui",
+        "qos": null
+      },
+      {
+        "node": "/linen_bot/amcl",
+        "qos": null
+      },
+      {
+        "node": "/linen_bot/mission_runner",
+        "qos": null
+      },
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      },
+      {
+        "node": "/linen_bot/robot_state_publisher",
+        "qos": null
+      },
+      {
+        "node": "/map_server",
+        "qos": null
+      }
+    ],
+    "/gazebo/set_link_state": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      }
+    ],
+    "/gazebo/set_model_state": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      }
+    ],
+    "/linen_bot/cmd_vel": [
+      {
+        "node": "/gazebo",
+        "qos": null
+      }
+    ],
+    "/linen_bot/initialpose": [
+      {
+        "node": "/linen_bot/amcl",
+        "qos": null
+      }
+    ],
+    "/linen_bot/joint_states": [
+      {
+        "node": "/linen_bot/robot_state_publisher",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/cancel": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/feedback": [
+      {
+        "node": "/linen_bot/mission_runner",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/global_costmap/footprint": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/goal": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/local_costmap/footprint": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/result": [
+      {
+        "node": "/linen_bot/mission_runner",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base/status": [
+      {
+        "node": "/linen_bot/mission_runner",
+        "qos": null
+      }
+    ],
+    "/linen_bot/move_base_simple/goal": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/odom": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/linen_bot/scan": [
+      {
+        "node": "/linen_bot/amcl",
+        "qos": null
+      },
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/map": [
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/rosout": [
+      {
+        "node": "/rosout",
+        "qos": null
+      }
+    ],
+    "/start_gate/go": [
+      {
+        "node": "/linen_bot/mission_runner",
+        "qos": null
+      }
+    ],
+    "/tf": [
+      {
+        "node": "/linen_bot/amcl",
+        "qos": null
+      },
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ],
+    "/tf_static": [
+      {
+        "node": "/linen_bot/amcl",
+        "qos": null
+      },
+      {
+        "node": "/linen_bot/move_base",
+        "qos": null
+      }
+    ]
+  },
+  "topics": {
+    "/clock": "rosgraph_msgs/Clock",
+    "/diagnostics": "diagnostic_msgs/DiagnosticArray",
+    "/gazebo/link_states": "gazebo_msgs/LinkStates",
+    "/gazebo/model_states": "gazebo_msgs/ModelStates",
+    "/gazebo/parameter_descriptions": "dynamic_reconfigure/ConfigDescription",
+    "/gazebo/parameter_updates": "dynamic_reconfigure/Config",
+    "/gazebo/performance_metrics": "gazebo_msgs/PerformanceMetrics",
+    "/gazebo/set_link_state": "gazebo_msgs/LinkState",
+    "/gazebo/set_model_state": "gazebo_msgs/ModelState",
+    "/linen_bot/amcl/parameter_descriptions": "dynamic_reconfigure/ConfigDescription",
+    "/linen_bot/amcl/parameter_updates": "dynamic_reconfigure/Config",
+    "/linen_bot/amcl_pose": "geometry_msgs/PoseWithCovarianceStamped",
+    "/linen_bot/cmd_vel": "geometry_msgs/Twist",
+    "/linen_bot/initialpose": "geometry_msgs/PoseWithCovarianceStamped",
+    "/linen_bot/joint_states": "sensor_msgs/JointState",
+    "/linen_bot/mission/ready": "std_msgs/Bool",
+    "/linen_bot/mission/status": "std_msgs/String",
+    "/linen_bot/move_base/DWAPlannerROS/cost_cloud": "sensor_msgs/PointCloud2",
+    "/linen_bot/move_base/DWAPlannerROS/global_plan": "nav_msgs/Path",
+    "/linen_bot/move_base/DWAPlannerROS/local_plan": "nav_msgs/Path",
+    "/linen_bot/move_base/DWAPlannerROS/parameter_descriptions": "dynamic_reconfigure/ConfigDescription",
+    "/linen_bot/move_base/DWAPlannerROS/parameter_updates": "dynamic_reconfigure/Config",
+    "/linen_bot/move_base/DWAPlannerROS/trajectory_cloud": "sensor_msgs/PointCloud2",
+    "/linen_bot/move_base/NavfnROS/plan": "nav_msgs/Path",
+    "/linen_bot/move_base/cancel": "actionlib_msgs/GoalID",
+    "/linen_bot/move_base/current_goal": "geometry_msgs/PoseStamped",
+    "/linen_bot/move_base/feedback": "move_base_msgs/MoveBaseActionFeedback",
+    "/linen_bot/move_base/global_costmap/costmap": "nav_msgs/OccupancyGrid",
+    "/linen_bot/move_base/global_costmap/costmap_updates": "map_msgs/OccupancyGridUpdate",
+    "/linen_bot/move_base/global_costmap/footprint": "geometry_msgs/PolygonStamped",
+    "/linen_bot/move_base/global_costmap/inflation_layer/parameter_descriptions": "dynamic_reconfigure/ConfigDescription",
+    "/linen_bot/move_base/global_costmap/inflation_layer/parameter_updates": "dynamic_reconfigure/Config",
+    "/linen_bot/move_base/global_costmap/obstacle_layer/parameter_descriptions": "dynamic_reconfigure/ConfigDescription",
+    "/linen_bot/move_base/global_costmap/obstacle_layer/parameter_updates": "dynamic_reconfigure/Config",
+    "/linen_bot/move_base/global_costmap/parameter_descriptions": "dynamic_reconfigure/ConfigDescription",
+    "/linen_bot/move_base/global_costmap/parameter_updates": "dynamic_reconfigure/Config",
+    "/linen_bot/move_base/global_costmap/static_layer/parameter_descriptions": "dynamic_reconfigure/ConfigDescription",
+    "/linen_bot/move_base/global_costmap/static_layer/parameter_updates": "dynamic_reconfigure/Config",
+    "/linen_bot/move_base/goal": "move_base_msgs/MoveBaseActionGoal",
+    "/linen_bot/move_base/local_costmap/costmap": "nav_msgs/OccupancyGrid",
+    "/linen_bot/move_base/local_costmap/costmap_updates": "map_msgs/OccupancyGridUpdate",
+    "/linen_bot/move_base/local_costmap/footprint": "geometry_msgs/PolygonStamped",
+    "/linen_bot/move_base/local_costmap/inflation_layer/parameter_descriptions": "dynamic_reconfigure/ConfigDescription",
+    "/linen_bot/move_base/local_costmap/inflation_layer/parameter_updates": "dynamic_reconfigure/Config",
+    "/linen_bot/move_base/local_costmap/obstacle_layer/parameter_descriptions": "dynamic_reconfigure/ConfigDescription",
+    "/linen_bot/move_base/local_costmap/obstacle_layer/parameter_updates": "dynamic_reconfigure/Config",
+    "/linen_bot/move_base/local_costmap/parameter_descriptions": "dynamic_reconfigure/ConfigDescription",
+    "/linen_bot/move_base/local_costmap/parameter_updates": "dynamic_reconfigure/Config",
+    "/linen_bot/move_base/parameter_descriptions": "dynamic_reconfigure/ConfigDescription",
+    "/linen_bot/move_base/parameter_updates": "dynamic_reconfigure/Config",
+    "/linen_bot/move_base/recovery_status": "move_base_msgs/RecoveryStatus",
+    "/linen_bot/move_base/result": "move_base_msgs/MoveBaseActionResult",
+    "/linen_bot/move_base/status": "actionlib_msgs/GoalStatusArray",
+    "/linen_bot/move_base_simple/goal": "geometry_msgs/PoseStamped",
+    "/linen_bot/odom": "nav_msgs/Odometry",
+    "/linen_bot/particlecloud": "geometry_msgs/PoseArray",
+    "/linen_bot/scan": "sensor_msgs/LaserScan",
+    "/map": "nav_msgs/OccupancyGrid",
+    "/map_metadata": "nav_msgs/MapMetaData",
+    "/rosout": "rosgraph_msgs/Log",
+    "/rosout_agg": "rosgraph_msgs/Log",
+    "/start_gate/go": "std_msgs/Bool",
+    "/tf": "tf2_msgs/TFMessage",
+    "/tf_static": "tf2_msgs/TFMessage"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "check": "graph",
+  "criteria": [
+    {
+      "evidence_path": "migration/verification/meal_bot/graph.json",
+      "expected": "ROS 2 node /map_server (from ROS 1 /map_server)",
+      "hard": true,
+      "name": "node:/map_server",
+      "observed": "running",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/graph.json",
+      "expected": "ROS 2 node /meal_bot/amcl (from ROS 1 /meal_bot/amcl)",
+      "hard": true,
+      "name": "node:/meal_bot/amcl",
+      "observed": "running",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/graph.json",
+      "expected": "ROS 2 node /meal_bot/mission_runner (from ROS 1 /meal_bot/mission_runner)",
+      "hard": true,
+      "name": "node:/meal_bot/mission_runner",
+      "observed": "running",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/graph.json",
+      "expected": "ROS 2 node /meal_bot/bt_navigator (from ROS 1 /meal_bot/move_base)",
+      "hard": true,
+      "name": "node:/meal_bot/move_base",
+      "observed": "running",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/graph.json",
+      "expected": "ROS 2 node /meal_bot/robot_state_publisher (from ROS 1 /meal_bot/robot_state_publisher)",
+      "hard": true,
+      "name": "node:/meal_bot/robot_state_publisher",
+      "observed": "running",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/graph.json",
+      "expected": "output topic /meal_bot/cmd_vel (geometry_msgs/msg/Twist) mapped from /meal_bot/cmd_vel",
+      "hard": true,
+      "name": "topic:/meal_bot/cmd_vel",
+      "observed": "present as geometry_msgs/msg/Twist",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/graph.json",
+      "expected": "output topic /meal_bot/mission/ready (std_msgs/msg/Bool) mapped from /meal_bot/mission/ready",
+      "hard": true,
+      "name": "topic:/meal_bot/mission/ready",
+      "observed": "present as std_msgs/msg/Bool",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/graph.json",
+      "expected": "output topic /meal_bot/mission/status (std_msgs/msg/String) mapped from /meal_bot/mission/status",
+      "hard": true,
+      "name": "topic:/meal_bot/mission/status",
+      "observed": "present as std_msgs/msg/String",
+      "passed": true
+    }
+  ],
+  "details": {
+    "extra_nodes": [
+      "/clock_bridge",
+      "/lifecycle_manager_map_server",
+      "/meal_bot/behavior_server",
+      "/meal_bot/bt_navigator_navigate_through_poses_rclcpp_node",
+      "/meal_bot/bt_navigator_navigate_to_pose_rclcpp_node",
+      "/meal_bot/collision_monitor",
+      "/meal_bot/controller_server",
+      "/meal_bot/docking_server",
+      "/meal_bot/global_costmap/global_costmap",
+      "/meal_bot/lifecycle_manager_amcl",
+      "/meal_bot/lifecycle_manager_navigation",
+      "/meal_bot/local_costmap/local_costmap",
+      "/meal_bot/planner_server",
+      "/meal_bot/smoother_server",
+      "/meal_bot/spawn_urdf_bridge",
+      "/meal_bot/transform_listener_impl_558251742840",
+      "/meal_bot/transform_listener_impl_55f226c1fb20",
+      "/meal_bot/velocity_smoother",
+      "/world_pose_bridge"
+    ],
+    "found": {
+      "connections": [],
+      "nodes": [
+        {
+          "ros1": "/map_server",
+          "ros2": "/map_server"
+        },
+        {
+          "ros1": "/meal_bot/amcl",
+          "ros2": "/meal_bot/amcl"
+        },
+        {
+          "ros1": "/meal_bot/mission_runner",
+          "ros2": "/meal_bot/mission_runner"
+        },
+        {
+          "ros1": "/meal_bot/move_base",
+          "ros2": "/meal_bot/bt_navigator"
+        },
+        {
+          "ros1": "/meal_bot/robot_state_publisher",
+          "ros2": "/meal_bot/robot_state_publisher"
+        }
+      ],
+      "topics": [
+        {
+          "direction": "output",
+          "ros1": "/meal_bot/cmd_vel",
+          "ros2": "/meal_bot/cmd_vel"
+        },
+        {
+          "direction": "output",
+          "ros1": "/meal_bot/mission/ready",
+          "ros2": "/meal_bot/mission/ready"
+        },
+        {
+          "direction": "output",
+          "ros1": "/meal_bot/mission/status",
+          "ros2": "/meal_bot/mission/status"
+        }
+      ]
+    },
+    "missing_connections": [],
+    "missing_nodes": [],
+    "missing_topics": []
+  },
+  "evidence": [
+    "migration/verification/meal_bot/graph.json"
+  ],
+  "failures": [],
+  "robot_id": "meal_bot",
+  "verdict": "PASS"
+}

@@ -1,0 +1,8 @@
+robot_id: meal_bot
+baseline_commit: d138e1eb7f22e8fba3bfc3c3d24b32662ad143b7
+source: none
+bag: null
+bag_sha256: null
+graph: migration/baseline/meal_bot/graph.json
+navigation: migration/baseline/meal_bot/navigation.json
+log_path: migration/baseline/meal_bot/record-log.txt

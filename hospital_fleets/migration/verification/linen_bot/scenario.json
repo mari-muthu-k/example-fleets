@@ -1,0 +1,122 @@
+{
+  "check": "scenario",
+  "criteria": [
+    {
+      "evidence_path": "migration/verification/linen_bot/scenario.json",
+      "expected": "reached",
+      "hard": true,
+      "name": "reached:corridor_west",
+      "observed": "not reached",
+      "passed": false
+    },
+    {
+      "evidence_path": "migration/verification/linen_bot/scenario.json",
+      "expected": "reached",
+      "hard": true,
+      "name": "reached:corridor_east",
+      "observed": "not reached",
+      "passed": false
+    },
+    {
+      "evidence_path": "migration/verification/linen_bot/scenario.json",
+      "expected": "2 goals reached",
+      "hard": true,
+      "name": "reached_count",
+      "observed": "0 goals reached",
+      "passed": false
+    },
+    {
+      "evidence_path": "migration/verification/linen_bot/scenario.json",
+      "expected": "corridor_west -> corridor_east",
+      "hard": true,
+      "name": "order",
+      "observed": "no goals",
+      "passed": false
+    }
+  ],
+  "details": {
+    "assets": [
+      "src/hospital_fleets/hospital_sim.launch.xml"
+    ],
+    "baseline": [
+      {
+        "goal_id": "corridor_west",
+        "order": 1,
+        "path_length_m": 2.7882640052547796,
+        "reached": true,
+        "time_to_goal_s": 9.701
+      },
+      {
+        "goal_id": "corridor_east",
+        "order": 2,
+        "path_length_m": 9.753804335552829,
+        "reached": true,
+        "time_to_goal_s": 24.102
+      }
+    ],
+    "observed": [
+      {
+        "goal_id": "corridor_west",
+        "order": 1,
+        "path_length_m": null,
+        "reached": false,
+        "time_to_goal_s": null
+      },
+      {
+        "goal_id": "corridor_east",
+        "order": 2,
+        "path_length_m": null,
+        "reached": false,
+        "time_to_goal_s": null
+      }
+    ],
+    "unreached_goals": [
+      "corridor_west",
+      "corridor_east"
+    ]
+  },
+  "evidence": [
+    "migration/verification/linen_bot/scenario.json",
+    "src/hospital_fleets/hospital_sim.launch.xml"
+  ],
+  "failures": [
+    {
+      "check": "scenario",
+      "criterion": "reached:corridor_west",
+      "evidence_path": "migration/verification/linen_bot/scenario.json",
+      "expected": "reached",
+      "observed": "not reached",
+      "robot_id": "linen_bot",
+      "severity": "hard"
+    },
+    {
+      "check": "scenario",
+      "criterion": "reached:corridor_east",
+      "evidence_path": "migration/verification/linen_bot/scenario.json",
+      "expected": "reached",
+      "observed": "not reached",
+      "robot_id": "linen_bot",
+      "severity": "hard"
+    },
+    {
+      "check": "scenario",
+      "criterion": "reached_count",
+      "evidence_path": "migration/verification/linen_bot/scenario.json",
+      "expected": "2 goals reached",
+      "observed": "0 goals reached",
+      "robot_id": "linen_bot",
+      "severity": "hard"
+    },
+    {
+      "check": "scenario",
+      "criterion": "order",
+      "evidence_path": "migration/verification/linen_bot/scenario.json",
+      "expected": "corridor_west -> corridor_east",
+      "observed": "no goals",
+      "robot_id": "linen_bot",
+      "severity": "hard"
+    }
+  ],
+  "robot_id": "linen_bot",
+  "verdict": "FAIL"
+}

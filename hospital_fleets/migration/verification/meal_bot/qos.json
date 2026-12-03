@@ -1,0 +1,277 @@
+{
+  "check": "qos",
+  "criteria": [
+    {
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "a RELIABLE subscription needs a RELIABLE publisher",
+      "hard": true,
+      "name": "reliability:/meal_bot/collision_monitor->/meal_bot/spawn_urdf_bridge@/meal_bot/cmd_vel",
+      "observed": "publisher RELIABLE, subscriber RELIABLE",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "a TRANSIENT_LOCAL subscription needs a TRANSIENT_LOCAL publisher",
+      "hard": true,
+      "name": "durability:/meal_bot/collision_monitor->/meal_bot/spawn_urdf_bridge@/meal_bot/cmd_vel",
+      "observed": "publisher VOLATILE, subscriber VOLATILE",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "any history (ROS 2 does not reject on history)",
+      "hard": true,
+      "name": "history:/meal_bot/collision_monitor->/meal_bot/spawn_urdf_bridge@/meal_bot/cmd_vel",
+      "observed": "publisher unknown, subscriber unknown",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "a RELIABLE subscription needs a RELIABLE publisher",
+      "hard": true,
+      "name": "reliability:/meal_bot/docking_server->/meal_bot/spawn_urdf_bridge@/meal_bot/cmd_vel",
+      "observed": "publisher RELIABLE, subscriber RELIABLE",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "a TRANSIENT_LOCAL subscription needs a TRANSIENT_LOCAL publisher",
+      "hard": true,
+      "name": "durability:/meal_bot/docking_server->/meal_bot/spawn_urdf_bridge@/meal_bot/cmd_vel",
+      "observed": "publisher VOLATILE, subscriber VOLATILE",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "any history (ROS 2 does not reject on history)",
+      "hard": true,
+      "name": "history:/meal_bot/docking_server->/meal_bot/spawn_urdf_bridge@/meal_bot/cmd_vel",
+      "observed": "publisher unknown, subscriber unknown",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "a RELIABLE subscription needs a RELIABLE publisher",
+      "hard": true,
+      "name": "reliability:/meal_bot/mission_runner->/meal_bot/spawn_urdf_bridge@/meal_bot/cmd_vel",
+      "observed": "publisher RELIABLE, subscriber RELIABLE",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "a TRANSIENT_LOCAL subscription needs a TRANSIENT_LOCAL publisher",
+      "hard": true,
+      "name": "durability:/meal_bot/mission_runner->/meal_bot/spawn_urdf_bridge@/meal_bot/cmd_vel",
+      "observed": "publisher VOLATILE, subscriber VOLATILE",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "any history (ROS 2 does not reject on history)",
+      "hard": true,
+      "name": "history:/meal_bot/mission_runner->/meal_bot/spawn_urdf_bridge@/meal_bot/cmd_vel",
+      "observed": "publisher unknown, subscriber unknown",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "history KEEP_LAST depth 1",
+      "hard": true,
+      "name": "history:publisher:/meal_bot/collision_monitor@/meal_bot/cmd_vel",
+      "observed": "history unknown",
+      "passed": null
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "durability VOLATILE",
+      "hard": true,
+      "name": "durability:publisher:/meal_bot/collision_monitor@/meal_bot/cmd_vel",
+      "observed": "durability VOLATILE",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "reliability RELIABLE",
+      "hard": true,
+      "name": "reliability:publisher:/meal_bot/collision_monitor@/meal_bot/cmd_vel",
+      "observed": "reliability RELIABLE",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "history KEEP_LAST depth 1",
+      "hard": true,
+      "name": "history:publisher:/meal_bot/docking_server@/meal_bot/cmd_vel",
+      "observed": "history unknown",
+      "passed": null
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "durability VOLATILE",
+      "hard": true,
+      "name": "durability:publisher:/meal_bot/docking_server@/meal_bot/cmd_vel",
+      "observed": "durability VOLATILE",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "reliability RELIABLE",
+      "hard": true,
+      "name": "reliability:publisher:/meal_bot/docking_server@/meal_bot/cmd_vel",
+      "observed": "reliability RELIABLE",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "history KEEP_LAST depth 1",
+      "hard": true,
+      "name": "history:publisher:/meal_bot/mission_runner@/meal_bot/cmd_vel",
+      "observed": "history unknown",
+      "passed": null
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "durability VOLATILE",
+      "hard": true,
+      "name": "durability:publisher:/meal_bot/mission_runner@/meal_bot/cmd_vel",
+      "observed": "durability VOLATILE",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "reliability RELIABLE",
+      "hard": true,
+      "name": "reliability:publisher:/meal_bot/mission_runner@/meal_bot/cmd_vel",
+      "observed": "reliability RELIABLE",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "history KEEP_LAST depth 1",
+      "hard": true,
+      "name": "history:publisher:/meal_bot/mission_runner@/meal_bot/mission/ready",
+      "observed": "history unknown",
+      "passed": null
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "durability TRANSIENT_LOCAL",
+      "hard": true,
+      "name": "durability:publisher:/meal_bot/mission_runner@/meal_bot/mission/ready",
+      "observed": "durability TRANSIENT_LOCAL",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "reliability RELIABLE",
+      "hard": true,
+      "name": "reliability:publisher:/meal_bot/mission_runner@/meal_bot/mission/ready",
+      "observed": "reliability RELIABLE",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "history KEEP_LAST depth 1",
+      "hard": true,
+      "name": "history:publisher:/meal_bot/mission_runner@/meal_bot/mission/status",
+      "observed": "history unknown",
+      "passed": null
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "durability TRANSIENT_LOCAL",
+      "hard": true,
+      "name": "durability:publisher:/meal_bot/mission_runner@/meal_bot/mission/status",
+      "observed": "durability TRANSIENT_LOCAL",
+      "passed": true
+    },
+    {
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "reliability RELIABLE",
+      "hard": true,
+      "name": "reliability:publisher:/meal_bot/mission_runner@/meal_bot/mission/status",
+      "observed": "reliability RELIABLE",
+      "passed": true
+    }
+  ],
+  "details": {
+    "pairs": [
+      {
+        "compatible": true,
+        "publisher": "/meal_bot/collision_monitor",
+        "publisher_qos": "depth=0, durability=VOLATILE, history=UNKNOWN, reliability=RELIABLE",
+        "subscriber": "/meal_bot/spawn_urdf_bridge",
+        "subscriber_qos": "depth=0, durability=VOLATILE, history=UNKNOWN, reliability=RELIABLE",
+        "topic": "/meal_bot/cmd_vel"
+      },
+      {
+        "compatible": true,
+        "publisher": "/meal_bot/docking_server",
+        "publisher_qos": "depth=0, durability=VOLATILE, history=UNKNOWN, reliability=RELIABLE",
+        "subscriber": "/meal_bot/spawn_urdf_bridge",
+        "subscriber_qos": "depth=0, durability=VOLATILE, history=UNKNOWN, reliability=RELIABLE",
+        "topic": "/meal_bot/cmd_vel"
+      },
+      {
+        "compatible": true,
+        "publisher": "/meal_bot/mission_runner",
+        "publisher_qos": "depth=0, durability=VOLATILE, history=UNKNOWN, reliability=RELIABLE",
+        "subscriber": "/meal_bot/spawn_urdf_bridge",
+        "subscriber_qos": "depth=0, durability=VOLATILE, history=UNKNOWN, reliability=RELIABLE",
+        "topic": "/meal_bot/cmd_vel"
+      }
+    ]
+  },
+  "evidence": [
+    "migration/verification/meal_bot/qos.json"
+  ],
+  "failures": [
+    {
+      "check": "qos",
+      "criterion": "history:publisher:/meal_bot/collision_monitor@/meal_bot/cmd_vel",
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "history KEEP_LAST depth 1",
+      "observed": "history unknown",
+      "robot_id": "meal_bot",
+      "severity": "unresolved"
+    },
+    {
+      "check": "qos",
+      "criterion": "history:publisher:/meal_bot/docking_server@/meal_bot/cmd_vel",
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "history KEEP_LAST depth 1",
+      "observed": "history unknown",
+      "robot_id": "meal_bot",
+      "severity": "unresolved"
+    },
+    {
+      "check": "qos",
+      "criterion": "history:publisher:/meal_bot/mission_runner@/meal_bot/cmd_vel",
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "history KEEP_LAST depth 1",
+      "observed": "history unknown",
+      "robot_id": "meal_bot",
+      "severity": "unresolved"
+    },
+    {
+      "check": "qos",
+      "criterion": "history:publisher:/meal_bot/mission_runner@/meal_bot/mission/ready",
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "history KEEP_LAST depth 1",
+      "observed": "history unknown",
+      "robot_id": "meal_bot",
+      "severity": "unresolved"
+    },
+    {
+      "check": "qos",
+      "criterion": "history:publisher:/meal_bot/mission_runner@/meal_bot/mission/status",
+      "evidence_path": "migration/verification/meal_bot/qos.json",
+      "expected": "history KEEP_LAST depth 1",
+      "observed": "history unknown",
+      "robot_id": "meal_bot",
+      "severity": "unresolved"
+    }
+  ],
+  "robot_id": "meal_bot",
+  "verdict": "UNRESOLVED"
+}

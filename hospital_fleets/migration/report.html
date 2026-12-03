@@ -18,13 +18,13 @@ text-align:left;vertical-align:top;font-size:.9rem}th{background:#eef2f5}code{fo
 <tr><th>Source branch</th><th>Migration branch</th><th>Baseline commit</th></tr>
 <tr><td>main</td><td>ros2-jazzy-1.2.5</td><td>d138e1eb7f22e8fba3bfc3c3d24b32662ad143b7</td></tr>
 </table>
-<p>Latest stage: <strong>fleet_config</strong> (success).</p>
+<p>Latest stage: <strong>verify</strong> (failure).</p>
 <table>
 <tr><th>Section</th><th>State</th><th>Outcome</th></tr>
 <tr><td>Analysis</td><td>ok</td><td>success</td></tr>
 <tr><td>Changes</td><td>ok</td><td>success</td></tr>
 <tr><td>Build</td><td>ok</td><td>success</td></tr>
-<tr><td>Verification</td><td>not run</td><td></td></tr>
+<tr><td>Verification</td><td>ok</td><td>FAIL</td></tr>
 <tr><td>Fleet assumptions</td><td>ok</td><td>success</td></tr>
 <tr><td>Rollout plan</td><td>not run</td><td></td></tr>
 </table>
@@ -78,8 +78,37 @@ text-align:left;vertical-align:top;font-size:.9rem}th{background:#eef2f5}code{fo
 <p>None.</p>
 <h2 id="build">Build <span class="state ok">ok</span></h2>
 <p>Latest outcome: <strong>success</strong>. Automatic fix attempts: 0.</p>
-<h2 id="verification">Verification <span class="state not_run">not run</span></h2>
-<p>Not run yet: <code>migration/verification.json</code> does not exist.</p>
+<h2 id="verification">Verification <span class="state ok">ok</span></h2>
+<p>Overall: <strong>FAIL</strong>.</p>
+<table>
+<tr><th>Robot</th><th>graph</th><th>qos</th><th>replay</th><th>scenario</th><th>Overall</th><th>Attempt</th></tr>
+<tr><td>linen_bot</td><td>FAIL</td><td>UNRESOLVED</td><td>UNRESOLVED</td><td>FAIL</td><td>FAIL</td><td>0</td></tr>
+<tr><td>meal_bot</td><td>PASS</td><td>UNRESOLVED</td><td>UNRESOLVED</td><td>FAIL</td><td>FAIL</td><td>0</td></tr>
+</table>
+<h3>Failures</h3>
+<table>
+<tr><th>Robot</th><th>Check</th><th>Criterion</th><th>Expected</th><th>Observed</th><th>Evidence</th></tr>
+<tr><td>linen_bot</td><td>graph</td><td>node:/linen_bot/mission_runner</td><td>ROS 2 node /linen_bot/mission_runner (from ROS 1 /linen_bot/mission_runner)</td><td>not running</td><td>migration/verification/linen_bot/graph.json</td></tr>
+<tr><td>linen_bot</td><td>graph</td><td>topic:/linen_bot/mission/ready</td><td>output topic /linen_bot/mission/ready (std_msgs/msg/Bool) mapped from /linen_bot/mission/ready</td><td>not advertised or subscribed</td><td>migration/verification/linen_bot/graph.json</td></tr>
+<tr><td>linen_bot</td><td>graph</td><td>topic:/linen_bot/mission/status</td><td>output topic /linen_bot/mission/status (std_msgs/msg/String) mapped from /linen_bot/mission/status</td><td>not advertised or subscribed</td><td>migration/verification/linen_bot/graph.json</td></tr>
+<tr><td>linen_bot</td><td>qos</td><td>history:publisher:/linen_bot/collision_monitor@/linen_bot/cmd_vel</td><td>history KEEP_LAST depth 1</td><td>history unknown</td><td>migration/verification/linen_bot/qos.json</td></tr>
+<tr><td>linen_bot</td><td>qos</td><td>history:publisher:/linen_bot/docking_server@/linen_bot/cmd_vel</td><td>history KEEP_LAST depth 1</td><td>history unknown</td><td>migration/verification/linen_bot/qos.json</td></tr>
+<tr><td>linen_bot</td><td>replay</td><td>dependency:baseline</td><td>baseline available</td><td>no baseline bag (source none); add inputs.yaml or import a ROS 1 bag</td><td>migration/baseline/linen_bot/baseline.yaml</td></tr>
+<tr><td>linen_bot</td><td>scenario</td><td>order</td><td>corridor_west -&gt; corridor_east</td><td>no goals</td><td>migration/verification/linen_bot/scenario.json</td></tr>
+<tr><td>linen_bot</td><td>scenario</td><td>reached:corridor_east</td><td>reached</td><td>not reached</td><td>migration/verification/linen_bot/scenario.json</td></tr>
+<tr><td>linen_bot</td><td>scenario</td><td>reached:corridor_west</td><td>reached</td><td>not reached</td><td>migration/verification/linen_bot/scenario.json</td></tr>
+<tr><td>linen_bot</td><td>scenario</td><td>reached_count</td><td>2 goals reached</td><td>0 goals reached</td><td>migration/verification/linen_bot/scenario.json</td></tr>
+<tr><td>meal_bot</td><td>qos</td><td>history:publisher:/meal_bot/collision_monitor@/meal_bot/cmd_vel</td><td>history KEEP_LAST depth 1</td><td>history unknown</td><td>migration/verification/meal_bot/qos.json</td></tr>
+<tr><td>meal_bot</td><td>qos</td><td>history:publisher:/meal_bot/docking_server@/meal_bot/cmd_vel</td><td>history KEEP_LAST depth 1</td><td>history unknown</td><td>migration/verification/meal_bot/qos.json</td></tr>
+<tr><td>meal_bot</td><td>qos</td><td>history:publisher:/meal_bot/mission_runner@/meal_bot/cmd_vel</td><td>history KEEP_LAST depth 1</td><td>history unknown</td><td>migration/verification/meal_bot/qos.json</td></tr>
+<tr><td>meal_bot</td><td>qos</td><td>history:publisher:/meal_bot/mission_runner@/meal_bot/mission/ready</td><td>history KEEP_LAST depth 1</td><td>history unknown</td><td>migration/verification/meal_bot/qos.json</td></tr>
+<tr><td>meal_bot</td><td>qos</td><td>history:publisher:/meal_bot/mission_runner@/meal_bot/mission/status</td><td>history KEEP_LAST depth 1</td><td>history unknown</td><td>migration/verification/meal_bot/qos.json</td></tr>
+<tr><td>meal_bot</td><td>replay</td><td>dependency:baseline</td><td>baseline available</td><td>no baseline bag (source none); add inputs.yaml or import a ROS 1 bag</td><td>migration/baseline/meal_bot/baseline.yaml</td></tr>
+<tr><td>meal_bot</td><td>scenario</td><td>order</td><td>corridor_east -&gt; corridor_west</td><td>no goals</td><td>migration/verification/meal_bot/scenario.json</td></tr>
+<tr><td>meal_bot</td><td>scenario</td><td>reached:corridor_east</td><td>reached</td><td>not reached</td><td>migration/verification/meal_bot/scenario.json</td></tr>
+<tr><td>meal_bot</td><td>scenario</td><td>reached:corridor_west</td><td>reached</td><td>not reached</td><td>migration/verification/meal_bot/scenario.json</td></tr>
+<tr><td>meal_bot</td><td>scenario</td><td>reached_count</td><td>2 goals reached</td><td>0 goals reached</td><td>migration/verification/meal_bot/scenario.json</td></tr>
+</table>
 <h2 id="fleet">Fleet assumptions <span class="state ok">ok</span></h2>
 <p>Outcome: <strong>success</strong>.</p>
 <h3>Value counts</h3>
