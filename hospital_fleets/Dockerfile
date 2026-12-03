@@ -10,6 +10,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         python3-pip \
         ros-jazzy-navigation2 ros-jazzy-nav2-bringup \
         ros-jazzy-dwb-core \
+        ros-jazzy-rmw-zenoh-cpp \
+        ros-jazzy-rmf-traffic-ros2 ros-jazzy-rmf-task-ros2 \
+        ros-jazzy-rmf-fleet-adapter ros-jazzy-rmf-demos-fleet-adapter \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /root/catkin_ws/src
