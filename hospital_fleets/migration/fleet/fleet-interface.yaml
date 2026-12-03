@@ -1,0 +1,265 @@
+topology: shared_ros_master
+robots:
+- robot_id: linen_bot
+  namespace: /linen_bot
+  frames:
+  - map
+  - world
+  capabilities: {}
+  endpoints:
+  - kind: action
+    name: move_base
+    message_type: MoveBaseAction
+    qos: {}
+    robot_id: linen_bot
+    scope: robot
+    source_location:
+      path: src/hospital_fleets/scripts/mission_runner.py
+      line: 42
+      column: 23
+  - kind: topic
+    name: cmd_vel
+    message_type: Twist
+    qos:
+      queue_size: '1'
+    robot_id: linen_bot
+    scope: robot
+    source_location:
+      path: src/hospital_fleets/scripts/mission_runner.py
+      line: 44
+      column: 24
+  - kind: topic
+    name: mission/ready
+    message_type: Bool
+    qos:
+      latch: 'true'
+      queue_size: '1'
+    robot_id: linen_bot
+    scope: robot
+    source_location:
+      path: src/hospital_fleets/scripts/mission_runner.py
+      line: 40
+      column: 30
+  - kind: topic
+    name: mission/status
+    message_type: String
+    qos:
+      latch: 'true'
+      queue_size: '1'
+    robot_id: linen_bot
+    scope: robot
+    source_location:
+      path: src/hospital_fleets/scripts/mission_runner.py
+      line: 36
+      column: 27
+  source_locations:
+  - path: docker-compose.yaml
+    line: null
+    column: null
+  - path: src/hospital_fleets/CMakeLists.txt
+    line: null
+    column: null
+  - path: src/hospital_fleets/build_map.launch
+    line: null
+    column: null
+  - path: src/hospital_fleets/hospital_fleets.launch
+    line: null
+    column: null
+  - path: src/hospital_fleets/hospital_sim.launch
+    line: null
+    column: null
+  - path: src/hospital_fleets/move_base_hospital.launch
+    line: null
+    column: null
+  - path: src/hospital_fleets/msg/CorridorSummary.msg
+    line: null
+    column: null
+  - path: src/hospital_fleets/package.xml
+    line: null
+    column: null
+  - path: src/hospital_fleets/robot.launch
+    line: null
+    column: null
+  - path: src/hospital_fleets/scripts/build_map.py
+    line: null
+    column: null
+  - path: src/hospital_fleets/scripts/check_only_route.py
+    line: null
+    column: null
+  - path: src/hospital_fleets/scripts/check_stations.py
+    line: null
+    column: null
+  - path: src/hospital_fleets/scripts/corridor_axis.py
+    line: null
+    column: null
+  - path: src/hospital_fleets/scripts/corridor_config.py
+    line: null
+    column: null
+  - path: src/hospital_fleets/scripts/corridor_watch.py
+    line: null
+    column: null
+  - path: src/hospital_fleets/scripts/deadlock_tracker.py
+    line: null
+    column: null
+  - path: src/hospital_fleets/scripts/fleet_monitor.py
+    line: null
+    column: null
+  - path: src/hospital_fleets/scripts/footprint_overlap.py
+    line: null
+    column: null
+  - path: src/hospital_fleets/scripts/mission_runner.py
+    line: null
+    column: null
+  - path: src/hospital_fleets/scripts/start_gate.py
+    line: null
+    column: null
+- robot_id: meal_bot
+  namespace: /meal_bot
+  frames:
+  - map
+  - world
+  capabilities: {}
+  endpoints:
+  - kind: action
+    name: move_base
+    message_type: MoveBaseAction
+    qos: {}
+    robot_id: meal_bot
+    scope: robot
+    source_location:
+      path: src/hospital_fleets/scripts/mission_runner.py
+      line: 42
+      column: 23
+  - kind: topic
+    name: cmd_vel
+    message_type: Twist
+    qos:
+      queue_size: '1'
+    robot_id: meal_bot
+    scope: robot
+    source_location:
+      path: src/hospital_fleets/scripts/mission_runner.py
+      line: 44
+      column: 24
+  - kind: topic
+    name: mission/ready
+    message_type: Bool
+    qos:
+      latch: 'true'
+      queue_size: '1'
+    robot_id: meal_bot
+    scope: robot
+    source_location:
+      path: src/hospital_fleets/scripts/mission_runner.py
+      line: 40
+      column: 30
+  - kind: topic
+    name: mission/status
+    message_type: String
+    qos:
+      latch: 'true'
+      queue_size: '1'
+    robot_id: meal_bot
+    scope: robot
+    source_location:
+      path: src/hospital_fleets/scripts/mission_runner.py
+      line: 36
+      column: 27
+  source_locations:
+  - path: docker-compose.yaml
+    line: null
+    column: null
+  - path: src/hospital_fleets/CMakeLists.txt
+    line: null
+    column: null
+  - path: src/hospital_fleets/build_map.launch
+    line: null
+    column: null
+  - path: src/hospital_fleets/hospital_fleets.launch
+    line: null
+    column: null
+  - path: src/hospital_fleets/hospital_sim.launch
+    line: null
+    column: null
+  - path: src/hospital_fleets/move_base_hospital.launch
+    line: null
+    column: null
+  - path: src/hospital_fleets/msg/CorridorSummary.msg
+    line: null
+    column: null
+  - path: src/hospital_fleets/package.xml
+    line: null
+    column: null
+  - path: src/hospital_fleets/robot.launch
+    line: null
+    column: null
+  - path: src/hospital_fleets/scripts/build_map.py
+    line: null
+    column: null
+  - path: src/hospital_fleets/scripts/check_only_route.py
+    line: null
+    column: null
+  - path: src/hospital_fleets/scripts/check_stations.py
+    line: null
+    column: null
+  - path: src/hospital_fleets/scripts/corridor_axis.py
+    line: null
+    column: null
+  - path: src/hospital_fleets/scripts/corridor_config.py
+    line: null
+    column: null
+  - path: src/hospital_fleets/scripts/corridor_watch.py
+    line: null
+    column: null
+  - path: src/hospital_fleets/scripts/deadlock_tracker.py
+    line: null
+    column: null
+  - path: src/hospital_fleets/scripts/fleet_monitor.py
+    line: null
+    column: null
+  - path: src/hospital_fleets/scripts/footprint_overlap.py
+    line: null
+    column: null
+  - path: src/hospital_fleets/scripts/mission_runner.py
+    line: null
+    column: null
+  - path: src/hospital_fleets/scripts/start_gate.py
+    line: null
+    column: null
+fleet_endpoints:
+- kind: topic
+  name: /corridor_watch/summary
+  message_type: CorridorSummary
+  qos:
+    latch: 'true'
+    queue_size: '1'
+  robot_id: null
+  scope: fleet
+  source_location:
+    path: src/hospital_fleets/scripts/corridor_watch.py
+    line: 92
+    column: 20
+- kind: topic
+  name: /gazebo/model_states
+  message_type: ModelStates
+  qos:
+    queue_size: '1'
+  robot_id: null
+  scope: fleet
+  source_location:
+    path: src/hospital_fleets/scripts/corridor_watch.py
+    line: 93
+    column: 9
+- kind: topic
+  name: /start_gate/go
+  message_type: Bool
+  qos:
+    latch: 'true'
+    queue_size: '1'
+  robot_id: null
+  scope: fleet
+  source_location:
+    path: src/hospital_fleets/scripts/start_gate.py
+    line: 34
+    column: 14
+fleet_configuration: []

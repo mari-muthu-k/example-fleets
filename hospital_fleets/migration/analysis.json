@@ -1,0 +1,2137 @@
+{
+  "diagnostics": [],
+  "fleet_interface": {
+    "fleet_configuration": [],
+    "fleet_endpoints": [
+      {
+        "kind": "topic",
+        "message_type": "CorridorSummary",
+        "name": "/corridor_watch/summary",
+        "qos": {
+          "latch": "true",
+          "queue_size": "1"
+        },
+        "robot_id": null,
+        "scope": "fleet",
+        "source_location": {
+          "column": 20,
+          "line": 92,
+          "path": "src/hospital_fleets/scripts/corridor_watch.py"
+        }
+      },
+      {
+        "kind": "topic",
+        "message_type": "ModelStates",
+        "name": "/gazebo/model_states",
+        "qos": {
+          "queue_size": "1"
+        },
+        "robot_id": null,
+        "scope": "fleet",
+        "source_location": {
+          "column": 9,
+          "line": 93,
+          "path": "src/hospital_fleets/scripts/corridor_watch.py"
+        }
+      },
+      {
+        "kind": "topic",
+        "message_type": "Bool",
+        "name": "/start_gate/go",
+        "qos": {
+          "latch": "true",
+          "queue_size": "1"
+        },
+        "robot_id": null,
+        "scope": "fleet",
+        "source_location": {
+          "column": 14,
+          "line": 34,
+          "path": "src/hospital_fleets/scripts/start_gate.py"
+        }
+      }
+    ],
+    "robots": [
+      {
+        "capabilities": {},
+        "endpoints": [
+          {
+            "kind": "action",
+            "message_type": "MoveBaseAction",
+            "name": "move_base",
+            "qos": {},
+            "robot_id": "linen_bot",
+            "scope": "robot",
+            "source_location": {
+              "column": 23,
+              "line": 42,
+              "path": "src/hospital_fleets/scripts/mission_runner.py"
+            }
+          },
+          {
+            "kind": "topic",
+            "message_type": "Twist",
+            "name": "cmd_vel",
+            "qos": {
+              "queue_size": "1"
+            },
+            "robot_id": "linen_bot",
+            "scope": "robot",
+            "source_location": {
+              "column": 24,
+              "line": 44,
+              "path": "src/hospital_fleets/scripts/mission_runner.py"
+            }
+          },
+          {
+            "kind": "topic",
+            "message_type": "Bool",
+            "name": "mission/ready",
+            "qos": {
+              "latch": "true",
+              "queue_size": "1"
+            },
+            "robot_id": "linen_bot",
+            "scope": "robot",
+            "source_location": {
+              "column": 30,
+              "line": 40,
+              "path": "src/hospital_fleets/scripts/mission_runner.py"
+            }
+          },
+          {
+            "kind": "topic",
+            "message_type": "String",
+            "name": "mission/status",
+            "qos": {
+              "latch": "true",
+              "queue_size": "1"
+            },
+            "robot_id": "linen_bot",
+            "scope": "robot",
+            "source_location": {
+              "column": 27,
+              "line": 36,
+              "path": "src/hospital_fleets/scripts/mission_runner.py"
+            }
+          }
+        ],
+        "frames": [
+          "map",
+          "world"
+        ],
+        "namespace": "/linen_bot",
+        "robot_id": "linen_bot",
+        "source_locations": [
+          {
+            "column": null,
+            "line": null,
+            "path": "docker-compose.yaml"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/CMakeLists.txt"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/build_map.launch"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/hospital_fleets.launch"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/hospital_sim.launch"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/move_base_hospital.launch"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/msg/CorridorSummary.msg"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/package.xml"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/robot.launch"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/scripts/build_map.py"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/scripts/check_only_route.py"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/scripts/check_stations.py"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/scripts/corridor_axis.py"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/scripts/corridor_config.py"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/scripts/corridor_watch.py"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/scripts/deadlock_tracker.py"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/scripts/fleet_monitor.py"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/scripts/footprint_overlap.py"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/scripts/mission_runner.py"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/scripts/start_gate.py"
+          }
+        ]
+      },
+      {
+        "capabilities": {},
+        "endpoints": [
+          {
+            "kind": "action",
+            "message_type": "MoveBaseAction",
+            "name": "move_base",
+            "qos": {},
+            "robot_id": "meal_bot",
+            "scope": "robot",
+            "source_location": {
+              "column": 23,
+              "line": 42,
+              "path": "src/hospital_fleets/scripts/mission_runner.py"
+            }
+          },
+          {
+            "kind": "topic",
+            "message_type": "Twist",
+            "name": "cmd_vel",
+            "qos": {
+              "queue_size": "1"
+            },
+            "robot_id": "meal_bot",
+            "scope": "robot",
+            "source_location": {
+              "column": 24,
+              "line": 44,
+              "path": "src/hospital_fleets/scripts/mission_runner.py"
+            }
+          },
+          {
+            "kind": "topic",
+            "message_type": "Bool",
+            "name": "mission/ready",
+            "qos": {
+              "latch": "true",
+              "queue_size": "1"
+            },
+            "robot_id": "meal_bot",
+            "scope": "robot",
+            "source_location": {
+              "column": 30,
+              "line": 40,
+              "path": "src/hospital_fleets/scripts/mission_runner.py"
+            }
+          },
+          {
+            "kind": "topic",
+            "message_type": "String",
+            "name": "mission/status",
+            "qos": {
+              "latch": "true",
+              "queue_size": "1"
+            },
+            "robot_id": "meal_bot",
+            "scope": "robot",
+            "source_location": {
+              "column": 27,
+              "line": 36,
+              "path": "src/hospital_fleets/scripts/mission_runner.py"
+            }
+          }
+        ],
+        "frames": [
+          "map",
+          "world"
+        ],
+        "namespace": "/meal_bot",
+        "robot_id": "meal_bot",
+        "source_locations": [
+          {
+            "column": null,
+            "line": null,
+            "path": "docker-compose.yaml"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/CMakeLists.txt"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/build_map.launch"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/hospital_fleets.launch"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/hospital_sim.launch"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/move_base_hospital.launch"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/msg/CorridorSummary.msg"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/package.xml"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/robot.launch"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/scripts/build_map.py"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/scripts/check_only_route.py"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/scripts/check_stations.py"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/scripts/corridor_axis.py"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/scripts/corridor_config.py"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/scripts/corridor_watch.py"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/scripts/deadlock_tracker.py"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/scripts/fleet_monitor.py"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/scripts/footprint_overlap.py"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/scripts/mission_runner.py"
+          },
+          {
+            "column": null,
+            "line": null,
+            "path": "src/hospital_fleets/scripts/start_gate.py"
+          }
+        ]
+      }
+    ],
+    "topology": "shared_ros_master"
+  },
+  "inventory": [
+    {
+      "category": "compose",
+      "parser": "safe-yaml",
+      "path": "docker-compose.yaml",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "docker-compose.yaml"
+      }
+    },
+    {
+      "category": "source",
+      "parser": "structured-text",
+      "path": "src/hospital_fleets/CMakeLists.txt",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/CMakeLists.txt"
+      }
+    },
+    {
+      "category": "launch",
+      "parser": "namespace-aware-xml",
+      "path": "src/hospital_fleets/build_map.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/build_map.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "debug",
+      "path": "src/hospital_fleets/build_map.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/build_map.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "gui",
+      "path": "src/hospital_fleets/build_map.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/build_map.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "headless",
+      "path": "src/hospital_fleets/build_map.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/build_map.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "paused",
+      "path": "src/hospital_fleets/build_map.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/build_map.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "use_sim_time",
+      "path": "src/hospital_fleets/build_map.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/build_map.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "verbose",
+      "path": "src/hospital_fleets/build_map.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/build_map.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "world_name",
+      "path": "src/hospital_fleets/build_map.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/build_map.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "output",
+      "path": "src/hospital_fleets/build_map.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/build_map.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "resolution",
+      "path": "src/hospital_fleets/build_map.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/build_map.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "step",
+      "path": "src/hospital_fleets/build_map.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/build_map.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "x_max",
+      "path": "src/hospital_fleets/build_map.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/build_map.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "x_min",
+      "path": "src/hospital_fleets/build_map.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/build_map.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "y_max",
+      "path": "src/hospital_fleets/build_map.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/build_map.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "y_min",
+      "path": "src/hospital_fleets/build_map.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/build_map.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "parser": "safe-yaml",
+      "path": "src/hospital_fleets/config/base_local_planner_params.yaml",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/config/base_local_planner_params.yaml"
+      }
+    },
+    {
+      "category": "parameter",
+      "parser": "safe-yaml",
+      "path": "src/hospital_fleets/config/corridor_config.yaml",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/config/corridor_config.yaml"
+      }
+    },
+    {
+      "category": "parameter",
+      "parser": "safe-yaml",
+      "path": "src/hospital_fleets/config/costmap_common_params.yaml",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/config/costmap_common_params.yaml"
+      }
+    },
+    {
+      "category": "parameter",
+      "parser": "safe-yaml",
+      "path": "src/hospital_fleets/config/global_costmap_params.yaml",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/config/global_costmap_params.yaml"
+      }
+    },
+    {
+      "category": "parameter",
+      "parser": "safe-yaml",
+      "path": "src/hospital_fleets/config/local_costmap_params.yaml",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/config/local_costmap_params.yaml"
+      }
+    },
+    {
+      "category": "mission",
+      "parser": "safe-yaml",
+      "path": "src/hospital_fleets/config/missions/linen_bot.yaml",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/config/missions/linen_bot.yaml"
+      }
+    },
+    {
+      "category": "mission",
+      "parser": "safe-yaml",
+      "path": "src/hospital_fleets/config/missions/meal_bot.yaml",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/config/missions/meal_bot.yaml"
+      }
+    },
+    {
+      "category": "launch",
+      "parser": "namespace-aware-xml",
+      "path": "src/hospital_fleets/hospital_fleets.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/hospital_fleets.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "deadlock_timeout",
+      "path": "src/hospital_fleets/hospital_fleets.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/hospital_fleets.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "timeout",
+      "path": "src/hospital_fleets/hospital_fleets.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/hospital_fleets.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "path": "src/hospital_fleets/hospital_fleets.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/hospital_fleets.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "path": "src/hospital_fleets/hospital_fleets.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/hospital_fleets.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "path": "src/hospital_fleets/hospital_fleets.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/hospital_fleets.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "/use_sim_time",
+      "path": "src/hospital_fleets/hospital_fleets.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/hospital_fleets.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "collision_margin",
+      "path": "src/hospital_fleets/hospital_fleets.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/hospital_fleets.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "config",
+      "path": "src/hospital_fleets/hospital_fleets.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/hospital_fleets.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "deadlock_timeout",
+      "path": "src/hospital_fleets/hospital_fleets.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/hospital_fleets.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "timeout",
+      "path": "src/hospital_fleets/hospital_fleets.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/hospital_fleets.launch"
+      }
+    },
+    {
+      "category": "launch",
+      "parser": "namespace-aware-xml",
+      "path": "src/hospital_fleets/hospital_sim.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/hospital_sim.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "debug",
+      "path": "src/hospital_fleets/hospital_sim.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/hospital_sim.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "gui",
+      "path": "src/hospital_fleets/hospital_sim.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/hospital_sim.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "gui",
+      "path": "src/hospital_fleets/hospital_sim.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/hospital_sim.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "headless",
+      "path": "src/hospital_fleets/hospital_sim.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/hospital_sim.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "paused",
+      "path": "src/hospital_fleets/hospital_sim.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/hospital_sim.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "use_sim_time",
+      "path": "src/hospital_fleets/hospital_sim.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/hospital_sim.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "verbose",
+      "path": "src/hospital_fleets/hospital_sim.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/hospital_sim.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "world_name",
+      "path": "src/hospital_fleets/hospital_sim.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/hospital_sim.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "frame_id",
+      "path": "src/hospital_fleets/hospital_sim.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/hospital_sim.launch"
+      }
+    },
+    {
+      "category": "map",
+      "height": 1100,
+      "max_value": 255,
+      "origin": [
+        -15.0,
+        -33.0,
+        0.0
+      ],
+      "parser": "pgm-header",
+      "path": "src/hospital_fleets/maps/hospital.pgm",
+      "resolution": 0.05,
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/maps/hospital.pgm"
+      },
+      "width": 600
+    },
+    {
+      "category": "map",
+      "parser": "safe-yaml",
+      "path": "src/hospital_fleets/maps/hospital.yaml",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/maps/hospital.yaml"
+      }
+    },
+    {
+      "category": "launch",
+      "parser": "namespace-aware-xml",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "footprint",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "initial_x",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "initial_y",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "initial_yaw",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "length",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "localization",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "robot_name",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "width",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "base_frame_id",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "base_local_planner",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "global_costmap/footprint",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "global_costmap/robot_base_frame",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "global_frame_id",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "initial_pose_a",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "initial_pose_x",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "initial_pose_y",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "laser_max_range",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "laser_model_type",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "local_costmap/footprint",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "local_costmap/global_frame",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "local_costmap/robot_base_frame",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "max_particles",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "min_particles",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "odom_frame_id",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "odom_model_type",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "transform_tolerance",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "update_min_a",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "update_min_d",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "remap",
+      "name": "map -> /map",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "remap",
+      "name": "static_map -> /static_map",
+      "path": "src/hospital_fleets/move_base_hospital.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/move_base_hospital.launch"
+      }
+    },
+    {
+      "category": "source",
+      "parser": "structured-text",
+      "path": "src/hospital_fleets/msg/CorridorSummary.msg",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/msg/CorridorSummary.msg"
+      }
+    },
+    {
+      "category": "source",
+      "parser": "namespace-aware-xml",
+      "path": "src/hospital_fleets/package.xml",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/package.xml"
+      }
+    },
+    {
+      "category": "launch",
+      "parser": "namespace-aware-xml",
+      "path": "src/hospital_fleets/robot.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/robot.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "cargo",
+      "path": "src/hospital_fleets/robot.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/robot.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "color",
+      "path": "src/hospital_fleets/robot.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/robot.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "initial_x",
+      "path": "src/hospital_fleets/robot.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/robot.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "initial_y",
+      "path": "src/hospital_fleets/robot.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/robot.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "initial_yaw",
+      "path": "src/hospital_fleets/robot.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/robot.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "length",
+      "path": "src/hospital_fleets/robot.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/robot.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "length",
+      "path": "src/hospital_fleets/robot.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/robot.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "localization",
+      "path": "src/hospital_fleets/robot.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/robot.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "localization",
+      "path": "src/hospital_fleets/robot.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/robot.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "mission",
+      "path": "src/hospital_fleets/robot.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/robot.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "name",
+      "path": "src/hospital_fleets/robot.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/robot.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "robot_name",
+      "path": "src/hospital_fleets/robot.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/robot.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "use_start_gate",
+      "path": "src/hospital_fleets/robot.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/robot.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "width",
+      "path": "src/hospital_fleets/robot.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/robot.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "width",
+      "path": "src/hospital_fleets/robot.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/robot.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "x",
+      "path": "src/hospital_fleets/robot.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/robot.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "y",
+      "path": "src/hospital_fleets/robot.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/robot.launch"
+      }
+    },
+    {
+      "category": "launch_argument",
+      "name": "yaw",
+      "path": "src/hospital_fleets/robot.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/robot.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "/use_sim_time",
+      "path": "src/hospital_fleets/robot.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/robot.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "mission_file",
+      "path": "src/hospital_fleets/robot.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/robot.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "robot_description",
+      "path": "src/hospital_fleets/robot.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/robot.launch"
+      }
+    },
+    {
+      "category": "parameter",
+      "name": "use_start_gate",
+      "path": "src/hospital_fleets/robot.launch",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/robot.launch"
+      }
+    },
+    {
+      "category": "source",
+      "parser": "ast",
+      "path": "src/hospital_fleets/scripts/build_map.py",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/scripts/build_map.py"
+      }
+    },
+    {
+      "category": "source",
+      "parser": "ast",
+      "path": "src/hospital_fleets/scripts/check_only_route.py",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/scripts/check_only_route.py"
+      }
+    },
+    {
+      "category": "source",
+      "parser": "ast",
+      "path": "src/hospital_fleets/scripts/check_stations.py",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/scripts/check_stations.py"
+      }
+    },
+    {
+      "category": "source",
+      "parser": "ast",
+      "path": "src/hospital_fleets/scripts/corridor_axis.py",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/scripts/corridor_axis.py"
+      }
+    },
+    {
+      "category": "source",
+      "parser": "ast",
+      "path": "src/hospital_fleets/scripts/corridor_config.py",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/scripts/corridor_config.py"
+      }
+    },
+    {
+      "category": "qos",
+      "name": "latch",
+      "path": "src/hospital_fleets/scripts/corridor_watch.py",
+      "robot_id": "robot_1",
+      "source_location": {
+        "column": 20,
+        "line": 92,
+        "path": "src/hospital_fleets/scripts/corridor_watch.py"
+      },
+      "value": "true"
+    },
+    {
+      "category": "qos",
+      "name": "queue_size",
+      "path": "src/hospital_fleets/scripts/corridor_watch.py",
+      "robot_id": "robot_1",
+      "source_location": {
+        "column": 20,
+        "line": 92,
+        "path": "src/hospital_fleets/scripts/corridor_watch.py"
+      },
+      "value": "1"
+    },
+    {
+      "category": "qos",
+      "name": "queue_size",
+      "path": "src/hospital_fleets/scripts/corridor_watch.py",
+      "robot_id": "robot_1",
+      "source_location": {
+        "column": 9,
+        "line": 93,
+        "path": "src/hospital_fleets/scripts/corridor_watch.py"
+      },
+      "value": "1"
+    },
+    {
+      "category": "source",
+      "parser": "ast",
+      "path": "src/hospital_fleets/scripts/corridor_watch.py",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/scripts/corridor_watch.py"
+      }
+    },
+    {
+      "category": "topic",
+      "message_type": "CorridorSummary",
+      "name": "/corridor_watch/summary",
+      "path": "src/hospital_fleets/scripts/corridor_watch.py",
+      "robot_id": "robot_1",
+      "source_location": {
+        "column": 20,
+        "line": 92,
+        "path": "src/hospital_fleets/scripts/corridor_watch.py"
+      }
+    },
+    {
+      "category": "topic",
+      "message_type": "ModelStates",
+      "name": "/gazebo/model_states",
+      "path": "src/hospital_fleets/scripts/corridor_watch.py",
+      "robot_id": "robot_1",
+      "source_location": {
+        "column": 9,
+        "line": 93,
+        "path": "src/hospital_fleets/scripts/corridor_watch.py"
+      }
+    },
+    {
+      "category": "topic_template",
+      "name": "/{c}/move_base/goal",
+      "path": "src/hospital_fleets/scripts/corridor_watch.py",
+      "source_location": {
+        "column": 13,
+        "line": 95,
+        "path": "src/hospital_fleets/scripts/corridor_watch.py"
+      },
+      "variables": [
+        "c"
+      ]
+    },
+    {
+      "category": "topic_template",
+      "name": "/{c}/move_base/status",
+      "path": "src/hospital_fleets/scripts/corridor_watch.py",
+      "source_location": {
+        "column": 13,
+        "line": 96,
+        "path": "src/hospital_fleets/scripts/corridor_watch.py"
+      },
+      "variables": [
+        "c"
+      ]
+    },
+    {
+      "category": "source",
+      "parser": "ast",
+      "path": "src/hospital_fleets/scripts/deadlock_tracker.py",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/scripts/deadlock_tracker.py"
+      }
+    },
+    {
+      "category": "source",
+      "parser": "ast",
+      "path": "src/hospital_fleets/scripts/fleet_monitor.py",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/scripts/fleet_monitor.py"
+      }
+    },
+    {
+      "category": "topic_template",
+      "name": "{topic}",
+      "path": "src/hospital_fleets/scripts/fleet_monitor.py",
+      "source_location": {
+        "column": 38,
+        "line": 24,
+        "path": "src/hospital_fleets/scripts/fleet_monitor.py"
+      },
+      "variables": [
+        "topic"
+      ]
+    },
+    {
+      "category": "source",
+      "parser": "ast",
+      "path": "src/hospital_fleets/scripts/footprint_overlap.py",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/scripts/footprint_overlap.py"
+      }
+    },
+    {
+      "category": "action",
+      "message_type": "MoveBaseAction",
+      "name": "move_base",
+      "path": "src/hospital_fleets/scripts/mission_runner.py",
+      "robot_id": "robot_1",
+      "source_location": {
+        "column": 23,
+        "line": 42,
+        "path": "src/hospital_fleets/scripts/mission_runner.py"
+      }
+    },
+    {
+      "category": "qos",
+      "name": "latch",
+      "path": "src/hospital_fleets/scripts/mission_runner.py",
+      "robot_id": "robot_1",
+      "source_location": {
+        "column": 27,
+        "line": 36,
+        "path": "src/hospital_fleets/scripts/mission_runner.py"
+      },
+      "value": "true"
+    },
+    {
+      "category": "qos",
+      "name": "latch",
+      "path": "src/hospital_fleets/scripts/mission_runner.py",
+      "robot_id": "robot_1",
+      "source_location": {
+        "column": 30,
+        "line": 40,
+        "path": "src/hospital_fleets/scripts/mission_runner.py"
+      },
+      "value": "true"
+    },
+    {
+      "category": "qos",
+      "name": "queue_size",
+      "path": "src/hospital_fleets/scripts/mission_runner.py",
+      "robot_id": "robot_1",
+      "source_location": {
+        "column": 27,
+        "line": 36,
+        "path": "src/hospital_fleets/scripts/mission_runner.py"
+      },
+      "value": "1"
+    },
+    {
+      "category": "qos",
+      "name": "queue_size",
+      "path": "src/hospital_fleets/scripts/mission_runner.py",
+      "robot_id": "robot_1",
+      "source_location": {
+        "column": 24,
+        "line": 44,
+        "path": "src/hospital_fleets/scripts/mission_runner.py"
+      },
+      "value": "1"
+    },
+    {
+      "category": "qos",
+      "name": "queue_size",
+      "path": "src/hospital_fleets/scripts/mission_runner.py",
+      "robot_id": "robot_1",
+      "source_location": {
+        "column": 30,
+        "line": 40,
+        "path": "src/hospital_fleets/scripts/mission_runner.py"
+      },
+      "value": "1"
+    },
+    {
+      "category": "source",
+      "parser": "ast",
+      "path": "src/hospital_fleets/scripts/mission_runner.py",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/scripts/mission_runner.py"
+      }
+    },
+    {
+      "category": "topic",
+      "message_type": "Twist",
+      "name": "cmd_vel",
+      "path": "src/hospital_fleets/scripts/mission_runner.py",
+      "robot_id": "robot_1",
+      "source_location": {
+        "column": 24,
+        "line": 44,
+        "path": "src/hospital_fleets/scripts/mission_runner.py"
+      }
+    },
+    {
+      "category": "topic",
+      "message_type": "Bool",
+      "name": "mission/ready",
+      "path": "src/hospital_fleets/scripts/mission_runner.py",
+      "robot_id": "robot_1",
+      "source_location": {
+        "column": 30,
+        "line": 40,
+        "path": "src/hospital_fleets/scripts/mission_runner.py"
+      }
+    },
+    {
+      "category": "topic",
+      "message_type": "String",
+      "name": "mission/status",
+      "path": "src/hospital_fleets/scripts/mission_runner.py",
+      "robot_id": "robot_1",
+      "source_location": {
+        "column": 27,
+        "line": 36,
+        "path": "src/hospital_fleets/scripts/mission_runner.py"
+      }
+    },
+    {
+      "category": "qos",
+      "name": "latch",
+      "path": "src/hospital_fleets/scripts/start_gate.py",
+      "robot_id": "robot_1",
+      "source_location": {
+        "column": 14,
+        "line": 34,
+        "path": "src/hospital_fleets/scripts/start_gate.py"
+      },
+      "value": "true"
+    },
+    {
+      "category": "qos",
+      "name": "queue_size",
+      "path": "src/hospital_fleets/scripts/start_gate.py",
+      "robot_id": "robot_1",
+      "source_location": {
+        "column": 14,
+        "line": 34,
+        "path": "src/hospital_fleets/scripts/start_gate.py"
+      },
+      "value": "1"
+    },
+    {
+      "category": "source",
+      "parser": "ast",
+      "path": "src/hospital_fleets/scripts/start_gate.py",
+      "source_location": {
+        "column": null,
+        "line": null,
+        "path": "src/hospital_fleets/scripts/start_gate.py"
+      }
+    },
+    {
+      "category": "topic",
+      "message_type": "Bool",
+      "name": "/start_gate/go",
+      "path": "src/hospital_fleets/scripts/start_gate.py",
+      "robot_id": "robot_1",
+      "source_location": {
+        "column": 14,
+        "line": 34,
+        "path": "src/hospital_fleets/scripts/start_gate.py"
+      }
+    },
+    {
+      "category": "topic_template",
+      "name": "/{c}/amcl_pose",
+      "path": "src/hospital_fleets/scripts/start_gate.py",
+      "source_location": {
+        "column": 21,
+        "line": 32,
+        "path": "src/hospital_fleets/scripts/start_gate.py"
+      },
+      "variables": [
+        "c"
+      ]
+    },
+    {
+      "category": "topic_template",
+      "name": "/{c}/mission/ready",
+      "path": "src/hospital_fleets/scripts/start_gate.py",
+      "source_location": {
+        "column": 21,
+        "line": 33,
+        "path": "src/hospital_fleets/scripts/start_gate.py"
+      },
+      "variables": [
+        "c"
+      ]
+    }
+  ],
+  "jazzy_dependencies": {
+    "counts": {
+      "not on jazzy": 0,
+      "on jazzy": 6,
+      "renamed": 13,
+      "system key": 2,
+      "vendored": 1,
+      "workspace": 0
+    },
+    "rows": [
+      {
+        "class": "renamed",
+        "dependency": "actionlib",
+        "package": "hospital_fleets",
+        "robots": [
+          "linen_bot",
+          "meal_bot"
+        ],
+        "ros2_target": null
+      },
+      {
+        "class": "renamed",
+        "dependency": "amcl",
+        "package": "hospital_fleets",
+        "robots": [
+          "linen_bot",
+          "meal_bot"
+        ],
+        "ros2_target": "nav2_amcl"
+      },
+      {
+        "class": "vendored",
+        "dependency": "aws_robomaker_hospital_world",
+        "package": "hospital_fleets",
+        "robots": [
+          "linen_bot",
+          "meal_bot"
+        ],
+        "ros2_target": null
+      },
+      {
+        "class": "renamed",
+        "dependency": "catkin",
+        "package": "hospital_fleets",
+        "robots": [
+          "linen_bot",
+          "meal_bot"
+        ],
+        "ros2_target": null
+      },
+      {
+        "class": "renamed",
+        "dependency": "dwa_local_planner",
+        "package": "hospital_fleets",
+        "robots": [
+          "linen_bot",
+          "meal_bot"
+        ],
+        "ros2_target": "dwb_core"
+      },
+      {
+        "class": "renamed",
+        "dependency": "gazebo_msgs",
+        "package": "hospital_fleets",
+        "robots": [
+          "linen_bot",
+          "meal_bot"
+        ],
+        "ros2_target": "ros_gz_interfaces"
+      },
+      {
+        "class": "renamed",
+        "dependency": "gazebo_plugins",
+        "package": "hospital_fleets",
+        "robots": [
+          "linen_bot",
+          "meal_bot"
+        ],
+        "ros2_target": "ros_gz_bridge"
+      },
+      {
+        "class": "renamed",
+        "dependency": "gazebo_ros",
+        "package": "hospital_fleets",
+        "robots": [
+          "linen_bot",
+          "meal_bot"
+        ],
+        "ros2_target": "ros_gz_sim"
+      },
+      {
+        "class": "on jazzy",
+        "dependency": "geometry_msgs",
+        "package": "hospital_fleets",
+        "robots": [
+          "linen_bot",
+          "meal_bot"
+        ],
+        "ros2_target": null
+      },
+      {
+        "class": "renamed",
+        "dependency": "map_server",
+        "package": "hospital_fleets",
+        "robots": [
+          "linen_bot",
+          "meal_bot"
+        ],
+        "ros2_target": "nav2_map_server"
+      },
+      {
+        "class": "renamed",
+        "dependency": "message_generation",
+        "package": "hospital_fleets",
+        "robots": [
+          "linen_bot",
+          "meal_bot"
+        ],
+        "ros2_target": null
+      },
+      {
+        "class": "renamed",
+        "dependency": "message_runtime",
+        "package": "hospital_fleets",
+        "robots": [
+          "linen_bot",
+          "meal_bot"
+        ],
+        "ros2_target": null
+      },
+      {
+        "class": "renamed",
+        "dependency": "move_base",
+        "package": "hospital_fleets",
+        "robots": [
+          "linen_bot",
+          "meal_bot"
+        ],
+        "ros2_target": "nav2_bringup"
+      },
+      {
+        "class": "renamed",
+        "dependency": "move_base_msgs",
+        "package": "hospital_fleets",
+        "robots": [
+          "linen_bot",
+          "meal_bot"
+        ],
+        "ros2_target": "nav2_msgs"
+      },
+      {
+        "class": "system key",
+        "dependency": "python3-numpy",
+        "package": "hospital_fleets",
+        "robots": [
+          "linen_bot",
+          "meal_bot"
+        ],
+        "ros2_target": null
+      },
+      {
+        "class": "system key",
+        "dependency": "python3-yaml",
+        "package": "hospital_fleets",
+        "robots": [
+          "linen_bot",
+          "meal_bot"
+        ],
+        "ros2_target": null
+      },
+      {
+        "class": "on jazzy",
+        "dependency": "robot_state_publisher",
+        "package": "hospital_fleets",
+        "robots": [
+          "linen_bot",
+          "meal_bot"
+        ],
+        "ros2_target": null
+      },
+      {
+        "class": "renamed",
+        "dependency": "rospy",
+        "package": "hospital_fleets",
+        "robots": [
+          "linen_bot",
+          "meal_bot"
+        ],
+        "ros2_target": "rclpy"
+      },
+      {
+        "class": "on jazzy",
+        "dependency": "std_msgs",
+        "package": "hospital_fleets",
+        "robots": [
+          "linen_bot",
+          "meal_bot"
+        ],
+        "ros2_target": null
+      },
+      {
+        "class": "on jazzy",
+        "dependency": "std_srvs",
+        "package": "hospital_fleets",
+        "robots": [
+          "linen_bot",
+          "meal_bot"
+        ],
+        "ros2_target": null
+      },
+      {
+        "class": "on jazzy",
+        "dependency": "tf2_ros",
+        "package": "hospital_fleets",
+        "robots": [
+          "linen_bot",
+          "meal_bot"
+        ],
+        "ros2_target": null
+      },
+      {
+        "class": "on jazzy",
+        "dependency": "xacro",
+        "package": "hospital_fleets",
+        "robots": [
+          "linen_bot",
+          "meal_bot"
+        ],
+        "ros2_target": null
+      }
+    ],
+    "snapshot_date": "2026-11-30"
+  },
+  "migration_branch": "ros2-jazzy",
+  "open_todos": [],
+  "outcome": "success",
+  "schema_version": 1,
+  "topic_templates": [
+    {
+      "template": "/{c}/amcl_pose",
+      "variables": [
+        "c"
+      ]
+    },
+    {
+      "template": "/{c}/mission/ready",
+      "variables": [
+        "c"
+      ]
+    },
+    {
+      "template": "/{c}/move_base/goal",
+      "variables": [
+        "c"
+      ]
+    },
+    {
+      "template": "/{c}/move_base/status",
+      "variables": [
+        "c"
+      ]
+    },
+    {
+      "template": "{topic}",
+      "variables": [
+        "topic"
+      ]
+    }
+  ],
+  "unresolved": [],
+  "unresolved_count": 0
+}

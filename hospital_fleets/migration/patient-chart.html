@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Doctor ROS patient chart</title>
+<style>body{font-family:system-ui,sans-serif;margin:2rem auto;max-width:72rem;padding:0 1rem;background:#123524;color:#EDF2EF}
+h1,h2{color:#4CC38A}h1{font-size:1.6rem}h2{font-size:1.25rem;border-bottom:1px solid #4CC38A;padding-bottom:.25rem;margin-top:2rem}
+h3{font-size:1.05rem;color:#EDF2EF}
+a{color:#8FE3B8}nav a{margin-right:.75rem}
+table{border-collapse:collapse;margin:.5rem 0 1rem;width:100%;background:#1B4A33}
+th,td{border:1px solid #123524;padding:.3rem .5rem;text-align:left;vertical-align:top;font-size:.9rem}
+th{color:#B9CCC1}
+.card{background:#1B4A33;padding:.5rem 1rem;margin:.5rem 0}
+.muted{color:#B9CCC1}
+pre{background:#1B4A33;padding:.5rem;overflow:auto;white-space:pre-wrap}
+.logo svg{height:3rem;width:auto;vertical-align:middle}.logo-text{font-weight:bold;color:#4CC38A}
+.state{font-weight:bold}
+.s-ok{color:#4CC38A}.s-bad{color:#FF9C94}.s-idle{color:#C4CEC8}.s-warn{color:#FFD27A}.s-unres{color:#C9B8FF}.s-undiag{color:#C4CEC8}</style>
+</head>
+<body>
+<h1><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#123524"></rect><path d="M14 51h20" stroke="#EDF2EF" stroke-width="4" stroke-linecap="round" fill="none"></path><path d="M24 46L30 24L46 30V36" stroke="#EDF2EF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><circle cx="24" cy="46" r="4" fill="#123524" stroke="#EDF2EF" stroke-width="2.5"></circle><circle cx="30" cy="24" r="4" fill="#123524" stroke="#EDF2EF" stroke-width="2.5"></circle><circle cx="46" cy="30" r="4" fill="#123524" stroke="#EDF2EF" stroke-width="2.5"></circle><path d="M46 37v11M40.5 42.5h11" stroke="#4CC38A" stroke-width="3.2" stroke-linecap="round" fill="none"></path></svg></span> Patient chart</h1>
+<nav><a href="#pkg-1">hospital_fleets</a></nav>
+<h2 id="header">Patient</h2>
+<table>
+<tr><th>Field</th><th>Value</th></tr>
+<tr><td>Repository or fleet folder</td><td>hospital_fleets</td></tr>
+<tr><td>Migration branch</td><td>ros2-jazzy</td></tr>
+<tr><td>Source branch</td><td>main</td></tr>
+<tr><td>Baseline commit</td><td>d138e1eb7f22e8fba3bfc3c3d24b32662ad143b7</td></tr>
+<tr><td>Current stage</td><td>analyze (success)</td></tr>
+<tr><td>Overall condition</td><td><span class="state s-warn">in progress</span></td></tr>
+</table>
+<h2 id="overall">Overall condition</h2>
+<p>Overall condition: <span class="state s-warn">in progress</span></p>
+<table>
+<tr><th>Stage</th><th>State</th><th>Outcome</th></tr>
+<tr><td>analyze</td><td><span class="state s-ok">ok</span></td><td>success</td></tr>
+<tr><td>migrate</td><td><span class="state s-idle">not run</span></td><td>-</td></tr>
+<tr><td>build</td><td><span class="state s-idle">not run</span></td><td>-</td></tr>
+<tr><td>verify</td><td><span class="state s-idle">not run</span></td><td>-</td></tr>
+<tr><td>fleet_config</td><td><span class="state s-idle">not run</span></td><td>-</td></tr>
+<tr><td>deploy</td><td><span class="state s-idle">not run</span></td><td>-</td></tr>
+</table>
+<h2 id="diagnoses">Diagnosis</h2>
+<h3 id="pkg-1">hospital_fleets</h3>
+<p>Manifest: src/hospital_fleets/package.xml. Robots: linen_bot, meal_bot.</p>
+<table>
+<tr><th>Condition</th><th>State</th><th>Evidence</th><th>Changed files</th><th>Rules applied</th><th>Changes</th></tr>
+<tr><td>rospy -&gt; rclpy</td><td><span class="state s-undiag">not diagnosed yet</span></td><td>none</td><td>-</td><td>-</td><td>0</td></tr>
+<tr><td>roscpp -&gt; rclcpp</td><td><span class="state s-undiag">not diagnosed yet</span></td><td>none</td><td>-</td><td>-</td><td>0</td></tr>
+<tr><td>catkin -&gt; ament</td><td><span class="state s-undiag">not diagnosed yet</span></td><td>none</td><td>-</td><td>-</td><td>0</td></tr>
+<tr><td>XML launch (ROS 1) -&gt; ROS 2 launch (XML)</td><td><span class="state s-undiag">not diagnosed yet</span></td><td>none</td><td>-</td><td>-</td><td>0</td></tr>
+</table>
+<p>Change details and TODO markers: <span class="state s-idle">not run</span></p>
+<p>Build: <span class="state s-idle">not run</span></p>
+<p>Unit tests: <span class="state s-idle">not run</span></p>
+<h2 id="build">Build</h2>
+<p>Build: <span class="state s-idle">not run</span></p>
+<table>
+<tr><th>Package</th><th>Result</th></tr>
+<tr><td>hospital_fleets</td><td><span class="state s-idle">not run</span></td></tr>
+</table>
+<h2 id="tests">Tests</h2>
+<p>Verification: <span class="state s-idle">not run</span></p>
+<table>
+<tr><th>Robot</th><th>Verdict</th><th>Packages</th></tr>
+<tr><td>linen_bot</td><td><span class="state s-idle">not run</span></td><td>hospital_fleets</td></tr>
+<tr><td>meal_bot</td><td><span class="state s-idle">not run</span></td><td>hospital_fleets</td></tr>
+</table>
+<p>Package unit tests: <span class="state s-idle">not run</span></p>
+</body>
+</html>
