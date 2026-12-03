@@ -55,16 +55,6 @@
       <arg name="params_file" value="$(find-pkg-share hospital_fleets)/config/move_base_hospital_nav2_params.yaml" />
       <arg name="use_sim_time" value="$(var use_sim_time)" />
     </include>
-    <!-- TODO(doctor-ros): move_base key DWAPlannerROS/holonomic_robot from src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from src/hospital_fleets/config/move_base_hospital_nav2_params.yaml -->
-    <!-- TODO(doctor-ros): move_base key planner_patience from src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from src/hospital_fleets/config/move_base_hospital_nav2_params.yaml -->
-    <!-- TODO(doctor-ros): move_base key controller_patience from src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from src/hospital_fleets/config/move_base_hospital_nav2_params.yaml -->
-    <!-- TODO(doctor-ros): move_base key recovery_behavior_enabled from src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from src/hospital_fleets/config/move_base_hospital_nav2_params.yaml -->
-    <!-- TODO(doctor-ros): move_base key clearing_rotation_allowed from src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from src/hospital_fleets/config/move_base_hospital_nav2_params.yaml -->
-    <!-- TODO(doctor-ros): move_base key DWAPlannerROS/holonomic_robot from hospital_fleets/src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from hospital_fleets/src/hospital_fleets/config/move_base_hospital_nav2_params.yaml -->
-    <!-- TODO(doctor-ros): move_base key planner_patience from hospital_fleets/src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from hospital_fleets/src/hospital_fleets/config/move_base_hospital_nav2_params.yaml -->
-    <!-- TODO(doctor-ros): move_base key controller_patience from hospital_fleets/src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from hospital_fleets/src/hospital_fleets/config/move_base_hospital_nav2_params.yaml -->
-    <!-- TODO(doctor-ros): move_base key recovery_behavior_enabled from hospital_fleets/src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from hospital_fleets/src/hospital_fleets/config/move_base_hospital_nav2_params.yaml -->
-    <!-- TODO(doctor-ros): move_base key clearing_rotation_allowed from hospital_fleets/src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from hospital_fleets/src/hospital_fleets/config/move_base_hospital_nav2_params.yaml -->
     <!-- move_base keys with no direct Nav2 parameter (decided on jazzy):
          - DWAPlannerROS/holonomic_robot (false): DWB has no flag; max_vel_y and acc_lim_y are 0 in the params file.
          - controller_patience (15 s): controller_server failure_tolerance in the params file.
