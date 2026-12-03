@@ -88,11 +88,13 @@ text-align:left;vertical-align:top;font-size:.9rem}th{background:#eef2f5}code{fo
 <h3>Failures</h3>
 <table>
 <tr><th>Robot</th><th>Check</th><th>Criterion</th><th>Expected</th><th>Observed</th><th>Evidence</th></tr>
-<tr><td>linen_bot</td><td>graph</td><td>node:/linen_bot/mission_runner</td><td>ROS 2 node /linen_bot/mission_runner (from ROS 1 /linen_bot/mission_runner)</td><td>not running</td><td>migration/verification/linen_bot/graph.json</td></tr>
-<tr><td>linen_bot</td><td>graph</td><td>topic:/linen_bot/mission/ready</td><td>output topic /linen_bot/mission/ready (std_msgs/msg/Bool) mapped from /linen_bot/mission/ready</td><td>not advertised or subscribed</td><td>migration/verification/linen_bot/graph.json</td></tr>
-<tr><td>linen_bot</td><td>graph</td><td>topic:/linen_bot/mission/status</td><td>output topic /linen_bot/mission/status (std_msgs/msg/String) mapped from /linen_bot/mission/status</td><td>not advertised or subscribed</td><td>migration/verification/linen_bot/graph.json</td></tr>
+<tr><td>linen_bot</td><td>graph</td><td>node:/linen_bot/robot_state_publisher</td><td>ROS 2 node /linen_bot/robot_state_publisher (from ROS 1 /linen_bot/robot_state_publisher)</td><td>not running</td><td>migration/verification/linen_bot/graph.json</td></tr>
+<tr><td>linen_bot</td><td>graph</td><td>node:/map_server</td><td>ROS 2 node /map_server (from ROS 1 /map_server)</td><td>not running</td><td>migration/verification/linen_bot/graph.json</td></tr>
 <tr><td>linen_bot</td><td>qos</td><td>history:publisher:/linen_bot/collision_monitor@/linen_bot/cmd_vel</td><td>history KEEP_LAST depth 1</td><td>history unknown</td><td>migration/verification/linen_bot/qos.json</td></tr>
 <tr><td>linen_bot</td><td>qos</td><td>history:publisher:/linen_bot/docking_server@/linen_bot/cmd_vel</td><td>history KEEP_LAST depth 1</td><td>history unknown</td><td>migration/verification/linen_bot/qos.json</td></tr>
+<tr><td>linen_bot</td><td>qos</td><td>history:publisher:/linen_bot/mission_runner@/linen_bot/cmd_vel</td><td>history KEEP_LAST depth 1</td><td>history unknown</td><td>migration/verification/linen_bot/qos.json</td></tr>
+<tr><td>linen_bot</td><td>qos</td><td>history:publisher:/linen_bot/mission_runner@/linen_bot/mission/ready</td><td>history KEEP_LAST depth 1</td><td>history unknown</td><td>migration/verification/linen_bot/qos.json</td></tr>
+<tr><td>linen_bot</td><td>qos</td><td>history:publisher:/linen_bot/mission_runner@/linen_bot/mission/status</td><td>history KEEP_LAST depth 1</td><td>history unknown</td><td>migration/verification/linen_bot/qos.json</td></tr>
 <tr><td>linen_bot</td><td>replay</td><td>dependency:baseline</td><td>baseline available</td><td>no baseline bag (source none); add inputs.yaml or import a ROS 1 bag</td><td>migration/baseline/linen_bot/baseline.yaml</td></tr>
 <tr><td>linen_bot</td><td>scenario</td><td>order</td><td>corridor_west -&gt; corridor_east</td><td>no goals</td><td>migration/verification/linen_bot/scenario.json</td></tr>
 <tr><td>linen_bot</td><td>scenario</td><td>reached:corridor_east</td><td>reached</td><td>not reached</td><td>migration/verification/linen_bot/scenario.json</td></tr>
