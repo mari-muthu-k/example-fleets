@@ -16,6 +16,8 @@ x-robot-sim-command: &robot-sim-command
   - -c
   - >-
     source /root/catkin_ws/install/setup.bash &&
+    until gz service -s /gui/move_to/pose --reqtype gz.msgs.GUICamera --reptype gz.msgs.Boolean --timeout 2000 --req 'pose { position { x: 0 y: -14.6 z: 9 } orientation { x: 0 y: 0.7071 z: 0 w: 0.7071 } }' | grep -q 'data: true';
+    do echo "waiting for the Gazebo GUI"; sleep 2; done &&
     ros2 launch hospital_fleets robot.launch.xml part:=sim
     name:=$$ROBOT_NAME x:=$$ROBOT_X y:=$$ROBOT_Y yaw:=$$ROBOT_YAW
     length:=$$ROBOT_LENGTH width:=$$ROBOT_WIDTH color:="$$ROBOT_COLOR" cargo:=$$ROBOT_CARGO
