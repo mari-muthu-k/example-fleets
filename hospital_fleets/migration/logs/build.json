@@ -1,0 +1,413 @@
+{
+  "automatic_fix_attempts": 0,
+  "build_runs": [
+    {
+      "attempt": 0,
+      "colcon": {
+        "argv": [
+          "exec",
+          "955ed20e24756a1a07c543bb458f8936d3cc9ed7077b93c18f8bceb4fb1f6fc9",
+          "bash",
+          "-lc",
+          "source /opt/ros/jazzy/setup.bash && colcon build"
+        ],
+        "canceled": false,
+        "display_command": "docker exec 955ed20e24756a1a07c543bb458f8936d3cc9ed7077b93c18f8bceb4fb1f6fc9 bash -lc 'source /opt/ros/jazzy/setup.bash && colcon build'",
+        "duration_seconds": 111.98399999993853,
+        "executable": "docker",
+        "exit_code": 0,
+        "missing_executable": false,
+        "stderr": "",
+        "stdout": "Starting >>> aws_robomaker_hospital_world\n[Processing: aws_robomaker_hospital_world]\n[Processing: aws_robomaker_hospital_world]\n[Processing: aws_robomaker_hospital_world]\nFinished <<< aws_robomaker_hospital_world [1min 49s]\nStarting >>> hospital_fleets\nFinished <<< hospital_fleets [2.02s]\n\nSummary: 2 packages finished [1min 51s]\n",
+        "succeeded": true,
+        "timed_out": false
+      },
+      "rosdep": {
+        "argv": [
+          "exec",
+          "955ed20e24756a1a07c543bb458f8936d3cc9ed7077b93c18f8bceb4fb1f6fc9",
+          "bash",
+          "-lc",
+          "source /opt/ros/jazzy/setup.bash && rosdep install --from-paths src vendor --ignore-src -y --dependency-types build --dependency-types buildtool --dependency-types build_export --dependency-types buildtool_export --dependency-types test"
+        ],
+        "canceled": false,
+        "display_command": "docker exec 955ed20e24756a1a07c543bb458f8936d3cc9ed7077b93c18f8bceb4fb1f6fc9 bash -lc 'source /opt/ros/jazzy/setup.bash && rosdep install --from-paths src vendor --ignore-src -y --dependency-types build --dependency-types buildtool --dependency-types build_export --dependency-types buildtool_export --dependency-types test'",
+        "duration_seconds": 0.625,
+        "executable": "docker",
+        "exit_code": 0,
+        "missing_executable": false,
+        "stderr": "",
+        "stdout": "#All required rosdeps installed successfully\n",
+        "succeeded": true,
+        "timed_out": false
+      }
+    }
+  ],
+  "colcon": {
+    "argv": [
+      "exec",
+      "955ed20e24756a1a07c543bb458f8936d3cc9ed7077b93c18f8bceb4fb1f6fc9",
+      "bash",
+      "-lc",
+      "source /opt/ros/jazzy/setup.bash && colcon build"
+    ],
+    "canceled": false,
+    "display_command": "docker exec 955ed20e24756a1a07c543bb458f8936d3cc9ed7077b93c18f8bceb4fb1f6fc9 bash -lc 'source /opt/ros/jazzy/setup.bash && colcon build'",
+    "duration_seconds": 111.98399999993853,
+    "executable": "docker",
+    "exit_code": 0,
+    "missing_executable": false,
+    "stderr": "",
+    "stdout": "Starting >>> aws_robomaker_hospital_world\n[Processing: aws_robomaker_hospital_world]\n[Processing: aws_robomaker_hospital_world]\n[Processing: aws_robomaker_hospital_world]\nFinished <<< aws_robomaker_hospital_world [1min 49s]\nStarting >>> hospital_fleets\nFinished <<< hospital_fleets [2.02s]\n\nSummary: 2 packages finished [1min 51s]\n",
+    "succeeded": true,
+    "timed_out": false
+  },
+  "colcon_command": "docker exec 955ed20e24756a1a07c543bb458f8936d3cc9ed7077b93c18f8bceb4fb1f6fc9 bash -lc 'source /opt/ros/jazzy/setup.bash && colcon build'",
+  "container_source_path": "/ws/src",
+  "detected_layout": {
+    "container_source_path": "/ws/src",
+    "kind": "catkin_workspace",
+    "package_name": null,
+    "source_root": "C:\\Users\\marim\\Documents\\example-fleets\\hospital_fleets"
+  },
+  "diagnostics": [],
+  "environment": {},
+  "fix_attempts": [],
+  "image": "doctor-ros-jazzy:latest",
+  "image_operations": [
+    {
+      "operation": "image_inspect",
+      "result": {
+        "argv": [
+          "image",
+          "inspect",
+          "doctor-ros-jazzy:latest"
+        ],
+        "canceled": false,
+        "display_command": "docker image inspect doctor-ros-jazzy:latest",
+        "duration_seconds": 0.125,
+        "executable": "docker",
+        "exit_code": 0,
+        "missing_executable": false,
+        "stderr": "",
+        "stdout": "[\n    {\n        \"Id\": \"sha256:4eb2bb61477597490ea45899963e99611d66cc0ed7f08982d5655acd36e74012\",\n        \"RepoTags\": [\n            \"doctor-ros-jazzy:latest\"\n        ],\n        \"RepoDigests\": [\n            \"doctor-ros-jazzy@sha256:4eb2bb61477597490ea45899963e99611d66cc0ed7f08982d5655acd36e74012\"\n        ],\n        \"Parent\": \"\",\n        \"Comment\": \"buildkit.dockerfile.v0\",\n        \"Created\": \"2026-12-02T05:26:08.269831511Z\",\n        \"DockerVersion\": \"27.2.0\",\n        \"Author\": \"\",\n        \"Config\": {\n            \"Hostname\": \"\",\n            \"Domainname\": \"\",\n            \"User\": \"\",\n            \"AttachStdin\": false,\n            \"AttachStdout\": false,\n            \"AttachStderr\": false,\n            \"Tty\": false,\n            \"OpenStdin\": false,\n            \"StdinOnce\": false,\n            \"Env\": [\n                \"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\",\n                \"LANG=C.UTF-8\",\n                \"LC_ALL=C.UTF-8\",\n                \"ROS_DISTRO=jazzy\",\n                \"DEBIAN_FRONTEND=noninteractive\"\n            ],\n            \"Cmd\": [\n                \"bash\"\n            ],\n            \"ArgsEscaped\": true,\n            \"Image\": \"\",\n            \"Volumes\": null,\n            \"WorkingDir\": \"/ws\",\n            \"Entrypoint\": [\n                \"/ros_entrypoint.sh\"\n            ],\n            \"OnBuild\": null,\n            \"Labels\": {\n                \"org.opencontainers.image.version\": \"24.04\"\n            }\n        },\n        \"Architecture\": \"amd64\",\n        \"Os\": \"linux\",\n        \"Size\": 357462824,\n        \"GraphDriver\": {\n            \"Data\": null,\n            \"Name\": \"overlayfs\"\n        },\n        \"RootFS\": {\n            \"Type\": \"layers\",\n            \"Layers\": [\n                \"sha256:369ede38a92da8cd72a76f15f37e496def401830f3c8b7d39c0c7695682a51ce\",\n                \"sha256:aa13b646d151062fe24ec02e9dcd7d8683cba8c1b257efa1fa26a35f485e11d1\",\n                \"sha256:9b50dd19a8040e1c4feb86da20bd7e4886b13bf8383af8dcb9fa58de79a93e16\",\n                \"sha256:9c851cb723ecde97ccc166b8298d5f75692a9d5c05807fc5fd373fa7b702c593\",\n                \"sha256:f5a722e8c2148a8f3492861207a3bd0ff9bd28e2a87722c7b11ce772627b29ca\",\n                \"sha256:20c3a271c063a1dd47a554db6f1375bcee63964f720da4cd6500141ebff3af0a\",\n                \"sha256:a54b24ec92a6957e18c3fbb66337f0801fc42abf25406ec2dbe6e9876235fabb\",\n                \"sha256:d8f09a3320412203993d323cbfe4d009c04d8b371308b363178b062e84b784d4\",\n                \"sha256:6f1ab742a725d5ef9ed4a0ff08faa74d5cfc83d15332d65b593c7904f180bb22\",\n                \"sha256:ca550d83f8a6681b8fd57511ace644c3d61dcb0b6eb8d79e7830718eb0a360a0\",\n                \"sha256:463aebc76002fa93b42c5c58d19983c762b8f8370c784b20ad6203bbcbd4ec34\",\n                \"sha256:e9e6bbf2f5e7a12e0bbe118b0dab605ef6e5b3238b909a4fd5baa6738738df1c\"\n            ]\n        },\n        \"Metadata\": {\n            \"LastTagTime\": \"2026-12-02T05:26:12.403672704Z\"\n        }\n    }\n]\n",
+        "succeeded": true,
+        "timed_out": false
+      }
+    }
+  ],
+  "layout": {
+    "container_source_path": "/ws/src",
+    "kind": "catkin_workspace",
+    "package_name": null,
+    "source_root": "C:\\Users\\marim\\Documents\\example-fleets\\hospital_fleets"
+  },
+  "migration_branch": "ros2-jazzy-1.2.5",
+  "outcome": "success",
+  "output_location": {
+    "build": "external container volume",
+    "install": "external container volume",
+    "log": "external container volume",
+    "mode": "external_volume"
+  },
+  "output_mode": "external_volume",
+  "permitted_changed_source_paths": [],
+  "rosdep": {
+    "argv": [
+      "exec",
+      "955ed20e24756a1a07c543bb458f8936d3cc9ed7077b93c18f8bceb4fb1f6fc9",
+      "bash",
+      "-lc",
+      "source /opt/ros/jazzy/setup.bash && rosdep install --from-paths src vendor --ignore-src -y --dependency-types build --dependency-types buildtool --dependency-types build_export --dependency-types buildtool_export --dependency-types test"
+    ],
+    "canceled": false,
+    "display_command": "docker exec 955ed20e24756a1a07c543bb458f8936d3cc9ed7077b93c18f8bceb4fb1f6fc9 bash -lc 'source /opt/ros/jazzy/setup.bash && rosdep install --from-paths src vendor --ignore-src -y --dependency-types build --dependency-types buildtool --dependency-types build_export --dependency-types buildtool_export --dependency-types test'",
+    "duration_seconds": 0.625,
+    "executable": "docker",
+    "exit_code": 0,
+    "missing_executable": false,
+    "stderr": "",
+    "stdout": "#All required rosdeps installed successfully\n",
+    "succeeded": true,
+    "timed_out": false
+  },
+  "rosdep_command": "docker exec 955ed20e24756a1a07c543bb458f8936d3cc9ed7077b93c18f8bceb4fb1f6fc9 bash -lc 'source /opt/ros/jazzy/setup.bash && rosdep install --from-paths src vendor --ignore-src -y --dependency-types build --dependency-types buildtool --dependency-types build_export --dependency-types buildtool_export --dependency-types test'",
+  "runtime": "docker",
+  "schema_version": 1,
+  "vendored_packages": [
+    {
+      "commit": "7161eb8448f5cba6a469da7a79ae5d660b0b7f58",
+      "git_url": "https://github.com/aws-robotics/aws-robomaker-hospital-world",
+      "name": "aws_robomaker_hospital_world"
+    }
+  ],
+  "vendored_steps": [
+    {
+      "package": "aws_robomaker_hospital_world",
+      "process": {
+        "argv": [
+          "exec",
+          "955ed20e24756a1a07c543bb458f8936d3cc9ed7077b93c18f8bceb4fb1f6fc9",
+          "bash",
+          "-lc",
+          "mkdir -p /ws/vendor && git clone --quiet --no-checkout --branch ros2 https://github.com/aws-robotics/aws-robomaker-hospital-world /ws/vendor/aws_robomaker_hospital_world"
+        ],
+        "canceled": false,
+        "display_command": "docker exec 955ed20e24756a1a07c543bb458f8936d3cc9ed7077b93c18f8bceb4fb1f6fc9 bash -lc 'mkdir -p /ws/vendor && git clone --quiet --no-checkout --branch ros2 https://github.com/aws-robotics/aws-robomaker-hospital-world /ws/vendor/aws_robomaker_hospital_world'",
+        "duration_seconds": 6.562999999965541,
+        "executable": "docker",
+        "exit_code": 0,
+        "missing_executable": false,
+        "stderr": "",
+        "stdout": "",
+        "succeeded": true,
+        "timed_out": false
+      },
+      "step": "clone"
+    },
+    {
+      "package": "aws_robomaker_hospital_world",
+      "process": {
+        "argv": [
+          "exec",
+          "955ed20e24756a1a07c543bb458f8936d3cc9ed7077b93c18f8bceb4fb1f6fc9",
+          "bash",
+          "-lc",
+          "git -C /ws/vendor/aws_robomaker_hospital_world checkout --quiet --detach 7161eb8448f5cba6a469da7a79ae5d660b0b7f58"
+        ],
+        "canceled": false,
+        "display_command": "docker exec 955ed20e24756a1a07c543bb458f8936d3cc9ed7077b93c18f8bceb4fb1f6fc9 bash -lc 'git -C /ws/vendor/aws_robomaker_hospital_world checkout --quiet --detach 7161eb8448f5cba6a469da7a79ae5d660b0b7f58'",
+        "duration_seconds": 0.4220000000204891,
+        "executable": "docker",
+        "exit_code": 0,
+        "missing_executable": false,
+        "stderr": "",
+        "stdout": "",
+        "succeeded": true,
+        "timed_out": false
+      },
+      "step": "checkout"
+    },
+    {
+      "package": "aws_robomaker_hospital_world",
+      "process": {
+        "argv": [
+          "cp",
+          "C:\\Users\\marim\\AppData\\Local\\Temp\\tmpbp5ts9ir\\.",
+          "955ed20e24756a1a07c543bb458f8936d3cc9ed7077b93c18f8bceb4fb1f6fc9:/ws/vendor/aws_robomaker_hospital_world"
+        ],
+        "canceled": false,
+        "display_command": "docker cp 'C:\\Users\\marim\\AppData\\Local\\Temp\\tmpbp5ts9ir\\.' 955ed20e24756a1a07c543bb458f8936d3cc9ed7077b93c18f8bceb4fb1f6fc9:/ws/vendor/aws_robomaker_hospital_world",
+        "duration_seconds": 0.06299999996554106,
+        "executable": "docker",
+        "exit_code": 0,
+        "missing_executable": false,
+        "stderr": "",
+        "stdout": "",
+        "succeeded": true,
+        "timed_out": false
+      },
+      "step": "overlay"
+    }
+  ],
+  "verification": {
+    "failure_counts": {
+      "banned_references": 0,
+      "crlf_scripts": 0,
+      "launch_parse": 0,
+      "py_compile": 0,
+      "rosdep": 0
+    },
+    "process": {
+      "argv": [
+        "exec",
+        "955ed20e24756a1a07c543bb458f8936d3cc9ed7077b93c18f8bceb4fb1f6fc9",
+        "bash",
+        "-lc",
+        "source /opt/ros/jazzy/setup.bash && { [ ! -f /ws/install/setup.bash ] || source /ws/install/setup.bash; } && python3 /ws/verify_fleet.py --src /ws/src --install /ws/install --exclude aws_robomaker_hospital_world"
+      ],
+      "canceled": false,
+      "display_command": "docker exec 955ed20e24756a1a07c543bb458f8936d3cc9ed7077b93c18f8bceb4fb1f6fc9 bash -lc 'source /opt/ros/jazzy/setup.bash && { [ ! -f /ws/install/setup.bash ] || source /ws/install/setup.bash; } && python3 /ws/verify_fleet.py --src /ws/src --install /ws/install --exclude aws_robomaker_hospital_world'",
+      "duration_seconds": 1.6099999999860302,
+      "executable": "docker",
+      "exit_code": 0,
+      "missing_executable": false,
+      "stderr": "",
+      "stdout": "{\"banned_references\": {\"checked\": 18, \"failures\": []}, \"crlf_scripts\": {\"failures\": []}, \"excluded_packages\": [\"aws_robomaker_hospital_world\"], \"failure_count\": 0, \"fleet_packages\": [\"hospital_fleets\"], \"launch_parse\": {\"checked\": 5, \"failures\": [], \"loaded\": [{\"arguments\": [], \"path\": \"/ws/src/hospital_fleets/build_map.launch.xml\"}, {\"arguments\": [{\"has_default\": true, \"name\": \"deadlock_timeout\"}, {\"has_default\": true, \"name\": \"timeout\"}], \"path\": \"/ws/src/hospital_fleets/hospital_fleets.launch.xml\"}, {\"arguments\": [{\"has_default\": true, \"name\": \"gui\"}], \"path\": \"/ws/src/hospital_fleets/hospital_sim.launch.xml\"}, {\"arguments\": [{\"has_default\": true, \"name\": \"use_sim_time\"}, {\"has_default\": false, \"name\": \"robot_name\"}, {\"has_default\": false, \"name\": \"initial_x\"}, {\"has_default\": false, \"name\": \"initial_y\"}, {\"has_default\": true, \"name\": \"initial_yaw\"}, {\"has_default\": false, \"name\": \"length\"}, {\"has_default\": false, \"name\": \"width\"}, {\"has_default\": true, \"name\": \"localization\"}, {\"has_default\": true, \"name\": \"footprint\"}], \"path\": \"/ws/src/hospital_fleets/move_base_hospital.launch.xml\"}, {\"arguments\": [{\"has_default\": false, \"name\": \"name\"}, {\"has_default\": false, \"name\": \"x\"}, {\"has_default\": false, \"name\": \"y\"}, {\"has_default\": true, \"name\": \"yaw\"}, {\"has_default\": false, \"name\": \"length\"}, {\"has_default\": false, \"name\": \"width\"}, {\"has_default\": false, \"name\": \"color\"}, {\"has_default\": true, \"name\": \"cargo\"}, {\"has_default\": true, \"name\": \"use_start_gate\"}, {\"has_default\": true, \"name\": \"mission\"}, {\"has_default\": true, \"name\": \"localization\"}, {\"has_default\": true, \"name\": \"use_sim_time\"}, {\"has_default\": false, \"name\": \"robot_name\"}, {\"has_default\": false, \"name\": \"initial_x\"}, {\"has_default\": false, \"name\": \"initial_y\"}, {\"has_default\": true, \"name\": \"initial_yaw\"}, {\"has_default\": true, \"name\": \"footprint\"}], \"path\": \"/ws/src/hospital_fleets/robot.launch.xml\"}]}, \"py_compile\": {\"checked\": 14, \"failures\": []}, \"schema_version\": 1}\n",
+      "succeeded": true,
+      "timed_out": false
+    },
+    "report": {
+      "banned_references": {
+        "checked": 18,
+        "failures": []
+      },
+      "crlf_scripts": {
+        "failures": []
+      },
+      "excluded_packages": [
+        "aws_robomaker_hospital_world"
+      ],
+      "failure_count": 0,
+      "fleet_packages": [
+        "hospital_fleets"
+      ],
+      "launch_parse": {
+        "checked": 5,
+        "failures": [],
+        "loaded": [
+          {
+            "arguments": [],
+            "path": "/ws/src/hospital_fleets/build_map.launch.xml"
+          },
+          {
+            "arguments": [
+              {
+                "has_default": true,
+                "name": "deadlock_timeout"
+              },
+              {
+                "has_default": true,
+                "name": "timeout"
+              }
+            ],
+            "path": "/ws/src/hospital_fleets/hospital_fleets.launch.xml"
+          },
+          {
+            "arguments": [
+              {
+                "has_default": true,
+                "name": "gui"
+              }
+            ],
+            "path": "/ws/src/hospital_fleets/hospital_sim.launch.xml"
+          },
+          {
+            "arguments": [
+              {
+                "has_default": true,
+                "name": "use_sim_time"
+              },
+              {
+                "has_default": false,
+                "name": "robot_name"
+              },
+              {
+                "has_default": false,
+                "name": "initial_x"
+              },
+              {
+                "has_default": false,
+                "name": "initial_y"
+              },
+              {
+                "has_default": true,
+                "name": "initial_yaw"
+              },
+              {
+                "has_default": false,
+                "name": "length"
+              },
+              {
+                "has_default": false,
+                "name": "width"
+              },
+              {
+                "has_default": true,
+                "name": "localization"
+              },
+              {
+                "has_default": true,
+                "name": "footprint"
+              }
+            ],
+            "path": "/ws/src/hospital_fleets/move_base_hospital.launch.xml"
+          },
+          {
+            "arguments": [
+              {
+                "has_default": false,
+                "name": "name"
+              },
+              {
+                "has_default": false,
+                "name": "x"
+              },
+              {
+                "has_default": false,
+                "name": "y"
+              },
+              {
+                "has_default": true,
+                "name": "yaw"
+              },
+              {
+                "has_default": false,
+                "name": "length"
+              },
+              {
+                "has_default": false,
+                "name": "width"
+              },
+              {
+                "has_default": false,
+                "name": "color"
+              },
+              {
+                "has_default": true,
+                "name": "cargo"
+              },
+              {
+                "has_default": true,
+                "name": "use_start_gate"
+              },
+              {
+                "has_default": true,
+                "name": "mission"
+              },
+              {
+                "has_default": true,
+                "name": "localization"
+              },
+              {
+                "has_default": true,
+                "name": "use_sim_time"
+              },
+              {
+                "has_default": false,
+                "name": "robot_name"
+              },
+              {
+                "has_default": false,
+                "name": "initial_x"
+              },
+              {
+                "has_default": false,
+                "name": "initial_y"
+              },
+              {
+                "has_default": true,
+                "name": "initial_yaw"
+              },
+              {
+                "has_default": true,
+                "name": "footprint"
+              }
+            ],
+            "path": "/ws/src/hospital_fleets/robot.launch.xml"
+          }
+        ]
+      },
+      "py_compile": {
+        "checked": 14,
+        "failures": []
+      },
+      "schema_version": 1
+    },
+    "rosdep": {
+      "failures": []
+    },
+    "status": "passed"
+  },
+  "workspace_mount": "C:\\Users\\marim\\Documents\\example-fleets\\hospital_fleets"
+}
