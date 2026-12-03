@@ -21,8 +21,11 @@
   <!-- config/missions/<mission>.yaml -->
   <arg name="localization" default="amcl" />
   <!-- amcl | fake (Gazebo ground truth) -->
+  <arg name="part" default="all" />
+  <!-- all | sim | nav. Splits the robot across two machines (compose.windows.yaml / compose.mac.yaml):
+       sim = spawn into Gazebo, ros_gz_bridge, robot_state_publisher; nav = AMCL, Nav2, mission_runner. -->
   <set_parameter name="use_sim_time" value="true" />
-  <group>
+  <group if="$(eval &quot;'$(var part)' in ('all', 'sim')&quot;)">
     <push-ros-namespace namespace="$(var name)" />
     <node pkg="ros_gz_sim" exec="create" name="spawn_urdf" args="-name $(var name) -x $(var x) -y $(var y) -z 0.05 -Y $(var yaw) -topic robot_description" />
     <node pkg="ros_gz_bridge" exec="parameter_bridge" name="spawn_urdf_bridge">
@@ -34,12 +37,15 @@
       <remap from="/tf" to="tf" />
       <remap from="/tf_static" to="tf_static" />
     </node>
+  </group>
+  <group if="$(eval &quot;'$(var part)' in ('all', 'nav')&quot;)">
+    <push-ros-namespace namespace="$(var name)" />
     <node pkg="hospital_fleets" exec="mission_runner.py" name="mission_runner" output="screen">
       <param name="mission_file" value="$(find-pkg-share hospital_fleets)/config/missions/$(var mission).yaml" />
       <param name="use_start_gate" value="$(var use_start_gate)" />
     </node>
   </group>
-  <include file="$(find-pkg-share hospital_fleets)/move_base_hospital.launch.xml">
+  <include file="$(find-pkg-share hospital_fleets)/move_base_hospital.launch.xml" if="$(eval &quot;'$(var part)' in ('all', 'nav')&quot;)">
     <arg name="robot_name" value="$(var name)" />
     <arg name="initial_x" value="$(var x)" />
     <arg name="initial_y" value="$(var y)" />

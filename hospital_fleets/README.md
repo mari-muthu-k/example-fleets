@@ -43,6 +43,28 @@ GUI=false docker compose up --build   # PowerShell: $env:GUI="false"; docker com
 
 Stop and remove the containers with `docker compose down`.
 
+## Two-machine demo (Windows + Mac)
+
+All containers use `rmw_zenoh_cpp`. The Windows machine runs Gazebo Harmonic (server and GUI), the
+`ros_gz_bridge` of each robot and the `rmw_zenohd` router on port 7447. The Mac runs Nav2 and the
+mission of `linen_bot` and `meal_bot`, Open-RMF (schedule, fleet adapter from `migration/fleet/rmf`,
+dispatcher) and `corridor_watch`, and connects to `tcp/${WINDOWS_IP}:7447`. Needs Docker Compose 2.24 or newer.
+
+1. Windows: allow inbound TCP 7447 in the firewall, then start it first:
+
+   ```powershell
+   docker compose -f docker-compose.yaml -f compose.windows.yaml up --build
+   ```
+
+2. Mac: start with the Windows machine's LAN address:
+
+   ```bash
+   WINDOWS_IP=192.168.1.50 docker compose -f docker-compose.yaml -f compose.mac.yaml up --build
+   ```
+
+3. Check the link from the Mac: `docker exec hospital_fleets_corridor_watch bash -c "source /opt/ros/jazzy/setup.bash && ros2 topic list"` lists `/clock` and `/map`.
+   Watch the corridor with `docker logs -f hospital_fleets_corridor_watch`.
+
 ## Point the Gazebo camera at the corridor
 
 The corridor centre is at about (0, -14.6) in the world and runs along x from -3.5 to 3.5.

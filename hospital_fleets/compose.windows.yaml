@@ -1,0 +1,57 @@
+# Windows side of the two-machine demo: Gazebo Harmonic (server + GUI), the
+# ros_gz_bridge of every robot, and the rmw_zenoh router that the Mac connects to.
+#   docker compose -f docker-compose.yaml -f compose.windows.yaml up --build
+# The Mac side is compose.mac.yaml.
+
+# Every container uses rmw_zenoh_cpp and reaches the router as a client.
+x-zenoh-env: &zenoh-env
+  RMW_IMPLEMENTATION: rmw_zenoh_cpp
+  ZENOH_ROUTER_CHECK_ATTEMPTS: "30"
+  ZENOH_CONFIG_OVERRIDE: 'mode="client";connect/endpoints=["tcp/rmw-zenohd:7447"]'
+
+# Per-robot spawn + ros_gz_bridge + robot_state_publisher (robot.launch.xml part:=sim).
+# Nav2 and the mission run on the Mac.
+x-robot-sim-command: &robot-sim-command
+  - bash
+  - -c
+  - >-
+    source /root/catkin_ws/install/setup.bash &&
+    ros2 launch hospital_fleets robot.launch.xml part:=sim
+    name:=$$ROBOT_NAME x:=$$ROBOT_X y:=$$ROBOT_Y yaw:=$$ROBOT_YAW
+    length:=$$ROBOT_LENGTH width:=$$ROBOT_WIDTH color:="$$ROBOT_COLOR" cargo:=$$ROBOT_CARGO
+
+services:
+  rmw-zenohd:
+    build:
+      context: .
+    image: hospital_fleets:jazzy
+    container_name: hospital_fleets_rmw_zenohd
+    networks:
+      - hospital_fleets_net
+    environment:
+      RMW_IMPLEMENTATION: rmw_zenoh_cpp
+    ports:
+      - "7447:7447"
+    restart: unless-stopped
+    command:
+      - bash
+      - -c
+      - source /opt/ros/jazzy/setup.bash && ros2 run rmw_zenoh_cpp rmw_zenohd
+
+  gazebo-hospital-sim:
+    environment: *zenoh-env
+    depends_on:
+      rmw-zenohd:
+        condition: service_started
+
+  linen-bot:
+    environment: *zenoh-env
+    command: *robot-sim-command
+
+  meal-bot:
+    environment: *zenoh-env
+    command: *robot-sim-command
+
+  # Runs on the Mac.
+  corridor-watch:
+    profiles: ["mac-only"]
