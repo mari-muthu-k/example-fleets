@@ -216,12 +216,33 @@ def _doctor_ros_wait_for_shutdown():
 
 
 def _doctor_ros_wait_for_message(node, topic, msg_type, timeout=None):
-    """ROS 1 wait_for_message: return the next message, raise TimeoutError after ``timeout`` seconds."""
-    seconds = -1.0 if timeout is None else _doctor_ros_seconds(timeout)
-    received, message = _doctor_ros_rclpy_wait_for_message(msg_type, node, topic, qos_profile=QoSProfile(depth=1, durability=QoSDurabilityPolicy.TRANSIENT_LOCAL), time_to_wait=seconds)
-    if not received:
+    """ROS 1 wait_for_message: return the next message, raise TimeoutError after ``timeout`` seconds.
+
+    The node is already spun by a background executor, so rclpy's wait_for_message would race
+    that executor for the message. Use a normal subscription callback instead, TRANSIENT_LOCAL
+    so a latched message published before we subscribed is still delivered.
+    """
+    seconds = None if timeout is None else _doctor_ros_seconds(timeout)
+    got = threading.Event()
+    box = []
+
+    def _cb(msg):
+        if not box:
+            box.append(msg)
+            got.set()
+
+    sub = node.create_subscription(msg_type, topic, _cb, QoSProfile(depth=1, durability=QoSDurabilityPolicy.TRANSIENT_LOCAL))
+    try:
+        waited = 0.0
+        while rclpy.ok() and not got.wait(0.1):
+            waited += 0.1
+            if seconds is not None and seconds > 0 and waited >= seconds:
+                break
+    finally:
+        node.destroy_subscription(sub)
+    if not box:
         raise TimeoutError("timed out waiting for a message on %s" % topic)
-    return message
+    return box[0]
 
 
 
@@ -308,9 +329,31 @@ class MissionRunner(Node):
         return False
 
     # ------------------------------------------------------------------
+    def _wait_for_nav2_active(self):
+        """ROS 1 move_base only offered its action once it could take goals. Nav2 offers
+        navigate_to_pose before its lifecycle manager activates it, and rejects goals until then,
+        so also wait for bt_navigator to be ACTIVE."""
+        from lifecycle_msgs.msg import State
+        from lifecycle_msgs.srv import GetState
+        client = self.create_client(GetState, "bt_navigator/get_state")
+        try:
+            while rclpy.ok():
+                if client.wait_for_service(timeout_sec=1.0):
+                    future = client.call_async(GetState.Request())
+                    done = threading.Event()
+                    future.add_done_callback(lambda _f: done.set())
+                    done.wait(5.0)
+                    result = future.result() if future.done() else None
+                    if result is not None and result.current_state.id == State.PRIMARY_STATE_ACTIVE:
+                        return
+                threading.Event().wait(1.0)
+        finally:
+            self.destroy_client(client)
+
     def run(self):
         self.status("waiting for move_base")
         self.client.wait_for_server()
+        self._wait_for_nav2_active()
         if self.use_start_gate:
             self.ready_pub.publish(_doctor_ros_message(Bool, True))
             self.status("ready, waiting for /start_gate/go")
