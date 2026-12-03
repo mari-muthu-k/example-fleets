@@ -1,0 +1,25 @@
+<!-- One-off: regenerate maps/hospital.{pgm,yaml} from the Gazebo world (no robots spawned),
+     i.e. the AWS hospital plus the Corridor liners and renovation barriers.
+     The exact docker command is in the fleet README ("Rebuilding the map"). -->
+<launch>
+  <set_parameter name="use_sim_time" value="true" />
+  <append_env name="GZ_SIM_RESOURCE_PATH" value="$(find-pkg-share aws_robomaker_hospital_world)/models" />
+  <append_env name="GZ_SIM_RESOURCE_PATH" value="$(find-pkg-share aws_robomaker_hospital_world)/fuel_models" />
+  <include file="$(find-pkg-share ros_gz_sim)/launch/gz_sim.launch.py">
+    <arg name="gz_args" value="-r -s -v 4 $(find-pkg-share hospital_fleets)/worlds/hospital_fleets.world" />
+  </include>
+  <node pkg="ros_gz_bridge" exec="parameter_bridge" name="clock_bridge" args="/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock">
+    <param name="use_sim_time" value="true" />
+  </node>
+  <node pkg="ros_gz_sim" exec="create" name="spawn_probe" args="-name map_probe -file $(find-pkg-share hospital_fleets)/urdf/map_probe.sdf -x 0 -y 0 -z 0" />
+  <!-- Bounds cover the whole hospital floor plan -->
+  <node pkg="hospital_fleets" exec="build_map.py" name="build_map" output="screen" on_exit="shutdown">
+    <param name="x_min" value="-15.0" />
+    <param name="x_max" value="15.0" />
+    <param name="y_min" value="-33.0" />
+    <param name="y_max" value="22.0" />
+    <param name="step" value="1.0" />
+    <param name="resolution" value="0.05" />
+    <param name="output" value="$(find-pkg-share hospital_fleets)/maps/hospital" />
+  </node>
+</launch>

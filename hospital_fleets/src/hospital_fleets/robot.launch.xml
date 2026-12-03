@@ -1,0 +1,51 @@
+<!-- Everything for ONE service robot: spawn it into Gazebo, run its navigation stack,
+     and start its autonomous mission loop. Each robot container runs this once. -->
+<launch>
+  <arg name="name" />
+  <!-- also the ROS namespace and TF prefix -->
+  <arg name="x" />
+  <!-- spawn pose = the robot's home station -->
+  <arg name="y" />
+  <arg name="yaw" default="0.0" />
+  <!-- radians -->
+  <arg name="length" />
+  <!-- body footprint, metres -->
+  <arg name="width" />
+  <arg name="color" />
+  <!-- "r g b", 0..1 -->
+  <arg name="cargo" default="linen" />
+  <!-- linen | meal | waste: carrier body look in the xacro only -->
+  <arg name="use_start_gate" default="false" />
+  <!-- true: wait for /start_gate/go before the first goal -->
+  <arg name="mission" default="$(var name)" />
+  <!-- config/missions/<mission>.yaml -->
+  <arg name="localization" default="amcl" />
+  <!-- amcl | fake (Gazebo ground truth) -->
+  <set_parameter name="use_sim_time" value="true" />
+  <group>
+    <push-ros-namespace namespace="$(var name)" />
+    <node pkg="ros_gz_sim" exec="create" name="spawn_urdf" args="-name $(var name) -x $(var x) -y $(var y) -z 0.05 -Y $(var yaw) -topic robot_description" />
+    <node pkg="ros_gz_bridge" exec="parameter_bridge" name="spawn_urdf_bridge">
+      <param name="config_file" value="$(find-pkg-share hospital_fleets)/config/medical_bot_bridge.yaml" />
+      <param name="expand_gz_topic_names" value="true" />
+    </node>
+    <node pkg="robot_state_publisher" exec="robot_state_publisher" name="robot_state_publisher">
+      <param name="robot_description" value="$(command &quot;xacro '$(find-pkg-share hospital_fleets)/urdf/medical_bot.urdf.xacro' prefix:=$(var name) length:=$(var length) width:=$(var width) color:='$(var color)' cargo:=$(var cargo) gz_topic_prefix:=/$(var name)&quot;)" type="str" />
+      <remap from="/tf" to="tf" />
+      <remap from="/tf_static" to="tf_static" />
+    </node>
+    <node pkg="hospital_fleets" exec="mission_runner.py" name="mission_runner" output="screen">
+      <param name="mission_file" value="$(find-pkg-share hospital_fleets)/config/missions/$(var mission).yaml" />
+      <param name="use_start_gate" value="$(var use_start_gate)" />
+    </node>
+  </group>
+  <include file="$(find-pkg-share hospital_fleets)/move_base_hospital.launch.xml">
+    <arg name="robot_name" value="$(var name)" />
+    <arg name="initial_x" value="$(var x)" />
+    <arg name="initial_y" value="$(var y)" />
+    <arg name="initial_yaw" value="$(var yaw)" />
+    <arg name="length" value="$(var length)" />
+    <arg name="width" value="$(var width)" />
+    <arg name="localization" value="$(var localization)" />
+  </include>
+</launch>

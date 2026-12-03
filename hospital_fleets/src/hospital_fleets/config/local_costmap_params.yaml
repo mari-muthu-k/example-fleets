@@ -1,5 +1,5 @@
 local_costmap:
-  # global_frame is set per robot (<robot_name>/odom) in move_base_hospital.launch
+  # global_frame is set per robot (<robot_name>/odom) in move_base_hospital.launch.xml
   update_frequency: 5.0
   publish_frequency: 2.0
   rolling_window: true

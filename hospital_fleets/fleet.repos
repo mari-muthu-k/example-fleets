@@ -1,0 +1,5 @@
+repositories:
+  aws_robomaker_hospital_world:
+    type: git
+    url: https://github.com/aws-robotics/aws-robomaker-hospital-world
+    version: 7161eb8448f5cba6a469da7a79ae5d660b0b7f58

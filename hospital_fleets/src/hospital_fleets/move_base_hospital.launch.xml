@@ -1,0 +1,64 @@
+<launch>
+  <arg name="use_sim_time" default="true" />
+  <arg name="robot_name" />
+  <arg name="initial_x" />
+  <arg name="initial_y" />
+  <arg name="initial_yaw" default="0.0" />
+  <arg name="length" />
+  <arg name="width" />
+  <!-- "amcl": localize against the shared hospital map (default).
+       "fake": Gazebo ground truth. The diff-drive plugin publishes world-frame odometry,
+               so map -> odom is identity. -->
+  <arg name="localization" default="amcl" />
+  <!-- Rectangular footprint from the body size, plus 5 cm for the front lidar bumper -->
+  <arg name="footprint" default="$(eval &quot;'[[{0},{2}],[{0},-{2}],[-{1},-{2}],[-{1},{2}]]'.format( float('$(var length)')/2 + 0.05, float('$(var length)')/2, float('$(var width)')/2 + 0.02)&quot;)" />
+  <group>
+    <push-ros-namespace namespace="$(var robot_name)" />
+    <!-- Frames are namespaced explicitly (linen_bot/odom, linen_bot/base_footprint, ...);
+         tf_prefix is ignored by Noetic's tf2-based nodes, so it is not used. -->
+    <node pkg="tf2_ros" exec="static_transform_publisher" if="$(eval &quot;'$(var localization)' == 'fake'&quot;)" name="map_to_odom" args="0 0 0 0 0 0 map $(var robot_name)/odom">
+      <remap from="/tf" to="tf" />
+      <remap from="/tf_static" to="tf_static" />
+    </node>
+    <!-- Localize this specific robot relative to the global hospital occupancy map -->
+    <node pkg="nav2_amcl" exec="amcl" if="$(eval &quot;'$(var localization)' == 'amcl'&quot;)" name="amcl">
+      <remap from="map" to="/map" />
+      <remap from="static_map" to="/static_map" />
+      <param name="robot_model_type" value="nav2_amcl::DifferentialMotionModel" />
+      <param name="odom_frame_id" value="$(var robot_name)/odom" />
+      <param name="base_frame_id" value="$(var robot_name)/base_footprint" />
+      <param name="global_frame_id" value="map" />
+      <!-- Shared hospital map -->
+      <param name="initial_pose.x" value="$(var initial_x)" />
+      <param name="initial_pose.y" value="$(var initial_y)" />
+      <param name="initial_pose.yaw" value="$(var initial_yaw)" />
+      <param name="laser_max_range" value="10.0" />
+      <param name="laser_model_type" value="likelihood_field" />
+      <param name="min_particles" value="300" />
+      <param name="max_particles" value="2000" />
+      <param name="update_min_d" value="0.1" />
+      <param name="update_min_a" value="0.15" />
+      <!-- Post-date map->odom so move_base doesn't hit TF extrapolation errors -->
+      <param name="transform_tolerance" value="0.5" />
+      <param name="scan_topic" value="scan" />
+      <param name="set_initial_pose" value="true" />
+      <remap from="/tf" to="tf" />
+      <remap from="/tf_static" to="tf_static" />
+    </node>
+    <node pkg="nav2_lifecycle_manager" exec="lifecycle_manager" name="lifecycle_manager_amcl" if="$(eval &quot;'$(var localization)' == 'amcl'&quot;)">
+      <param name="autostart" value="true" />
+      <param name="node_names" value="[amcl]" />
+    </node>
+    <!-- Navigation Stack (move_base) -->
+    <include file="$(find-pkg-share nav2_bringup)/launch/navigation_launch.py">
+      <arg name="namespace" value="$(var robot_name)" />
+      <arg name="params_file" value="$(find-pkg-share hospital_fleets)/config/move_base_hospital_nav2_params.yaml" />
+      <arg name="use_sim_time" value="$(var use_sim_time)" />
+    </include>
+    <!-- TODO(doctor-ros): move_base key DWAPlannerROS/holonomic_robot from src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from src/hospital_fleets/config/move_base_hospital_nav2_params.yaml -->
+    <!-- TODO(doctor-ros): move_base key planner_patience from src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from src/hospital_fleets/config/move_base_hospital_nav2_params.yaml -->
+    <!-- TODO(doctor-ros): move_base key controller_patience from src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from src/hospital_fleets/config/move_base_hospital_nav2_params.yaml -->
+    <!-- TODO(doctor-ros): move_base key recovery_behavior_enabled from src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from src/hospital_fleets/config/move_base_hospital_nav2_params.yaml -->
+    <!-- TODO(doctor-ros): move_base key clearing_rotation_allowed from src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from src/hospital_fleets/config/move_base_hospital_nav2_params.yaml -->
+  </group>
+</launch>

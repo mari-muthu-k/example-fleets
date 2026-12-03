@@ -1,0 +1,26 @@
+<!-- Start gate and corridor watch (runs in the corridor-watch container).
+     check_stations.py is a one-shot check, so it runs before this launch (see the corridor-watch
+     command in docker-compose.yaml); a required node that exits would end the launch.
+     corridor_watch is required: it exits non-zero on an invalid corridor_config.yaml and there
+     are no defaults. -->
+<launch>
+  <arg name="deadlock_timeout" default="30" />
+  <!-- sim seconds without progress before a cart is stuck -->
+  <arg name="timeout" default="120" />
+  <!-- sim seconds start_gate waits for all carts -->
+  <set_parameter name="use_sim_time" value="true" />
+  <node pkg="hospital_fleets" exec="start_gate.py" name="start_gate" output="screen">
+    <param name="carts" value="[linen_bot, meal_bot]" />
+    <param name="timeout" value="$(var timeout)" />
+  </node>
+  <node pkg="hospital_fleets" exec="corridor_watch.py" name="corridor_watch" on_exit="shutdown" output="screen">
+    <param name="config" value="$(find-pkg-share hospital_fleets)/config/corridor_config.yaml" />
+    <param name="deadlock_timeout" value="$(var deadlock_timeout)" />
+    <param name="carts" value="[linen_bot, meal_bot]" />
+    <param name="sizes">
+      <param name="linen_bot" value="[0.7, 0.5]" />
+      <param name="meal_bot" value="[0.6, 0.48]" />
+    </param>
+    <param name="collision_margin" value="0.02" />
+  </node>
+</launch>

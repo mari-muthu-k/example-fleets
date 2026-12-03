@@ -8,7 +8,7 @@ networks:
 x-fleet-image: &fleet-image
   build:
     context: .
-  image: hospital_fleets:noetic
+  image: hospital_fleets:jazzy
   networks:
     - hospital_fleets_net
   volumes:
@@ -26,43 +26,19 @@ x-service-robot: &service-robot
     - bash
     - -c
     - >-
-      source /root/catkin_ws/devel/setup.bash &&
-      roslaunch hospital_fleets robot.launch
+      source /root/catkin_ws/install/setup.bash &&
+      ros2 launch hospital_fleets robot.launch.xml
       name:=$$ROBOT_NAME x:=$$ROBOT_X y:=$$ROBOT_Y yaw:=$$ROBOT_YAW
       length:=$$ROBOT_LENGTH width:=$$ROBOT_WIDTH color:="$$ROBOT_COLOR" cargo:=$$ROBOT_CARGO
       use_start_gate:=true localization:=$${LOCALIZATION:-amcl}
 services:
-  # ------------------------------------------------------------------
-  # Central Master Node
-  # ------------------------------------------------------------------
-  ros-master:
-    image: ros:noetic-ros-core
-    container_name: hospital_fleets_ros_master
-    networks:
-      - hospital_fleets_net
-    environment:
-      - "ROS_MASTER_URI=http://ros-master:11311"
-      - "ROS_HOSTNAME=ros-master"
-    command: roscore
-    # depends_on only waits for the container to start, not for roscore to accept
-    # connections; this lets the other services wait until the master is reachable.
-    healthcheck:
-      test: ["CMD-SHELL", "bash -c 'source /opt/ros/noetic/setup.bash && rosparam get /run_id'"]
-      interval: 3s
-      timeout: 5s
-      retries: 20
   # ------------------------------------------------------------------
   # Centralized Gazebo Simulator (Hospital Environment) + shared map
   # ------------------------------------------------------------------
   gazebo-hospital-sim:
     <<: *fleet-image
     container_name: hospital_fleets_gazebo_sim
-    depends_on:
-      ros-master:
-        condition: service_healthy
     environment:
-      - "ROS_MASTER_URI=http://ros-master:11311"
-      - "ROS_HOSTNAME=gazebo-hospital-sim"
       - "DISPLAY=${DISPLAY:-:0}"
       - "QT_X11_NO_MITSHM=1"
       - "GUI=${GUI:-true}"
@@ -77,11 +53,11 @@ services:
               count: all
               capabilities: [gpu]
     command: >
-      bash -c "source /root/catkin_ws/devel/setup.bash &&
-               roslaunch hospital_fleets hospital_sim.launch gui:=$${GUI}"
+      bash -c "source /root/catkin_ws/install/setup.bash &&
+               ros2 launch hospital_fleets hospital_sim.launch.xml gui:=$${GUI}"
     # Carts may spawn once Gazebo's spawn service and the map are up
     healthcheck:
-      test: ["CMD-SHELL", "bash -c 'source /opt/ros/noetic/setup.bash && rosservice list | grep -q /gazebo/spawn_urdf_model && rostopic list | grep -qx /map'"]
+      test: ["CMD-SHELL", "bash -c 'source /opt/ros/jazzy/setup.bash && gz service -l | grep -q /create && ros2 topic list | grep -qx /map'"]
       interval: 5s
       timeout: 10s
       retries: 60
@@ -96,8 +72,6 @@ services:
     <<: *service-robot
     container_name: hospital_fleets_linen_bot
     environment:
-      - "ROS_MASTER_URI=http://ros-master:11311"
-      - "ROS_HOSTNAME=linen-bot"
       - "ROBOT_NAME=linen_bot"
       - "ROBOT_X=-5.00"         # home: west of the corridor, facing east
       - "ROBOT_Y=-17.50"
@@ -112,8 +86,6 @@ services:
     <<: *service-robot
     container_name: hospital_fleets_meal_bot
     environment:
-      - "ROS_MASTER_URI=http://ros-master:11311"
-      - "ROS_HOSTNAME=meal-bot"
       - "ROBOT_NAME=meal_bot"
       - "ROBOT_X=5.00"          # home: east of the corridor, facing south towards corridor_east
       - "ROBOT_Y=-9.00"
@@ -135,15 +107,13 @@ services:
       gazebo-hospital-sim:
         condition: service_healthy
     environment:
-      - "ROS_MASTER_URI=http://ros-master:11311"
-      - "ROS_HOSTNAME=corridor-watch"
       - "PYTHONUNBUFFERED=1"   # no TTY: without this the log lines sit in Python's buffer
     command:
       - bash
       - -c
       - >-
-        source /root/catkin_ws/devel/setup.bash &&
-        P=$$(rospack find hospital_fleets) &&
-        rosrun hospital_fleets check_stations.py $$P/config/corridor_config.yaml
+        source /root/catkin_ws/install/setup.bash &&
+        P=$$(ros2 pkg prefix --share hospital_fleets) &&
+        ros2 run hospital_fleets check_stations.py $$P/config/corridor_config.yaml
         $$P/config/missions/linen_bot.yaml $$P/config/missions/meal_bot.yaml &&
-        roslaunch hospital_fleets hospital_fleets.launch
+        ros2 launch hospital_fleets hospital_fleets.launch.xml

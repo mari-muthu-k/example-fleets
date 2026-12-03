@@ -120,7 +120,7 @@ The map in `maps/` already includes the corridor. Rebuild it only if you change 
 ```bash
 docker compose stop gazebo-hospital-sim linen-bot meal-bot corridor-watch
 docker compose run --rm --use-aliases --no-deps gazebo-hospital-sim \
-  bash -c "source /root/catkin_ws/devel/setup.bash && roslaunch hospital_fleets build_map.launch"
+  bash -c "source /root/catkin_ws/devel/setup.bash && roslaunch hospital_fleets build_map.launch.xml"
 ```
 
 The run ends with `REQUIRED process ... has died!`, which is expected once the map is written.

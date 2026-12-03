@@ -1,5 +1,5 @@
 # Shared by global_costmap and local_costmap of every robot.
-# Frame names and the footprint are set per robot in move_base_hospital.launch.
+# Frame names and the footprint are set per robot in move_base_hospital.launch.xml.
 transform_tolerance: 0.5
 footprint_padding: 0.03    # safety margin around every cart
 

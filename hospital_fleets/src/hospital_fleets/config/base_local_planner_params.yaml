@@ -1,4 +1,4 @@
-# Planner settings shared by every robot (selected in move_base_hospital.launch)
+# Planner settings shared by every robot (selected in move_base_hospital.launch.xml)
 controller_frequency: 10.0
 planner_frequency: 0.5
 planner_patience: 10.0
