@@ -82,16 +82,12 @@ text-align:left;vertical-align:top;font-size:.9rem}th{background:#eef2f5}code{fo
 <p>Overall: <strong>FAIL</strong>.</p>
 <table>
 <tr><th>Robot</th><th>graph</th><th>qos</th><th>replay</th><th>scenario</th><th>Overall</th><th>Attempt</th></tr>
-<tr><td>linen_bot</td><td>FAIL</td><td>UNRESOLVED</td><td>UNRESOLVED</td><td>FAIL</td><td>FAIL</td><td>0</td></tr>
+<tr><td>linen_bot</td><td>PASS</td><td>UNRESOLVED</td><td>UNRESOLVED</td><td>FAIL</td><td>FAIL</td><td>0</td></tr>
 <tr><td>meal_bot</td><td>PASS</td><td>UNRESOLVED</td><td>UNRESOLVED</td><td>FAIL</td><td>FAIL</td><td>0</td></tr>
 </table>
 <h3>Failures</h3>
 <table>
 <tr><th>Robot</th><th>Check</th><th>Criterion</th><th>Expected</th><th>Observed</th><th>Evidence</th></tr>
-<tr><td>linen_bot</td><td>graph</td><td>node:/linen_bot/robot_state_publisher</td><td>ROS 2 node /linen_bot/robot_state_publisher (from ROS 1 /linen_bot/robot_state_publisher)</td><td>not running</td><td>migration/verification/linen_bot/graph.json</td></tr>
-<tr><td>linen_bot</td><td>graph</td><td>node:/map_server</td><td>ROS 2 node /map_server (from ROS 1 /map_server)</td><td>not running</td><td>migration/verification/linen_bot/graph.json</td></tr>
-<tr><td>linen_bot</td><td>qos</td><td>history:publisher:/linen_bot/collision_monitor@/linen_bot/cmd_vel</td><td>history KEEP_LAST depth 1</td><td>history unknown</td><td>migration/verification/linen_bot/qos.json</td></tr>
-<tr><td>linen_bot</td><td>qos</td><td>history:publisher:/linen_bot/docking_server@/linen_bot/cmd_vel</td><td>history KEEP_LAST depth 1</td><td>history unknown</td><td>migration/verification/linen_bot/qos.json</td></tr>
 <tr><td>linen_bot</td><td>qos</td><td>history:publisher:/linen_bot/mission_runner@/linen_bot/cmd_vel</td><td>history KEEP_LAST depth 1</td><td>history unknown</td><td>migration/verification/linen_bot/qos.json</td></tr>
 <tr><td>linen_bot</td><td>qos</td><td>history:publisher:/linen_bot/mission_runner@/linen_bot/mission/ready</td><td>history KEEP_LAST depth 1</td><td>history unknown</td><td>migration/verification/linen_bot/qos.json</td></tr>
 <tr><td>linen_bot</td><td>qos</td><td>history:publisher:/linen_bot/mission_runner@/linen_bot/mission/status</td><td>history KEEP_LAST depth 1</td><td>history unknown</td><td>migration/verification/linen_bot/qos.json</td></tr>

@@ -30,16 +30,16 @@
       "expected": "ROS 2 node /linen_bot/robot_state_publisher (from ROS 1 /linen_bot/robot_state_publisher)",
       "hard": true,
       "name": "node:/linen_bot/robot_state_publisher",
-      "observed": "not running",
-      "passed": false
+      "observed": "running",
+      "passed": true
     },
     {
       "evidence_path": "migration/verification/linen_bot/graph.json",
       "expected": "ROS 2 node /map_server (from ROS 1 /map_server)",
       "hard": true,
       "name": "node:/map_server",
-      "observed": "not running",
-      "passed": false
+      "observed": "running",
+      "passed": true
     },
     {
       "evidence_path": "migration/verification/linen_bot/graph.json",
@@ -68,24 +68,23 @@
   ],
   "details": {
     "extra_nodes": [
+      "/clock_bridge",
+      "/lifecycle_manager_map_server",
       "/linen_bot/behavior_server",
       "/linen_bot/bt_navigator_navigate_through_poses_rclcpp_node",
       "/linen_bot/bt_navigator_navigate_to_pose_rclcpp_node",
-      "/linen_bot/collision_monitor",
       "/linen_bot/controller_server",
-      "/linen_bot/docking_server",
       "/linen_bot/global_costmap/global_costmap",
       "/linen_bot/lifecycle_manager_amcl",
-      "/linen_bot/lifecycle_manager_navigation",
       "/linen_bot/local_costmap/local_costmap",
       "/linen_bot/planner_server",
       "/linen_bot/route_server",
       "/linen_bot/smoother_server",
       "/linen_bot/spawn_urdf_bridge",
-      "/linen_bot/transform_listener_impl_55c0a7d3f9f0",
-      "/linen_bot/transform_listener_impl_5613d3c01c10",
-      "/linen_bot/velocity_smoother",
-      "/linen_bot/waypoint_follower"
+      "/linen_bot/transform_listener_impl_55cf49fc6f50",
+      "/linen_bot/transform_listener_impl_55e86132afd0",
+      "/linen_bot/waypoint_follower",
+      "/world_pose_bridge"
     ],
     "found": {
       "connections": [],
@@ -101,6 +100,14 @@
         {
           "ros1": "/linen_bot/move_base",
           "ros2": "/linen_bot/bt_navigator"
+        },
+        {
+          "ros1": "/linen_bot/robot_state_publisher",
+          "ros2": "/linen_bot/robot_state_publisher"
+        },
+        {
+          "ros1": "/map_server",
+          "ros2": "/map_server"
         }
       ],
       "topics": [
@@ -122,41 +129,13 @@
       ]
     },
     "missing_connections": [],
-    "missing_nodes": [
-      {
-        "ros1": "/linen_bot/robot_state_publisher",
-        "ros2": "/linen_bot/robot_state_publisher"
-      },
-      {
-        "ros1": "/map_server",
-        "ros2": "/map_server"
-      }
-    ],
+    "missing_nodes": [],
     "missing_topics": []
   },
   "evidence": [
     "migration/verification/linen_bot/graph.json"
   ],
-  "failures": [
-    {
-      "check": "graph",
-      "criterion": "node:/linen_bot/robot_state_publisher",
-      "evidence_path": "migration/verification/linen_bot/graph.json",
-      "expected": "ROS 2 node /linen_bot/robot_state_publisher (from ROS 1 /linen_bot/robot_state_publisher)",
-      "observed": "not running",
-      "robot_id": "linen_bot",
-      "severity": "hard"
-    },
-    {
-      "check": "graph",
-      "criterion": "node:/map_server",
-      "evidence_path": "migration/verification/linen_bot/graph.json",
-      "expected": "ROS 2 node /map_server (from ROS 1 /map_server)",
-      "observed": "not running",
-      "robot_id": "linen_bot",
-      "severity": "hard"
-    }
-  ],
+  "failures": [],
   "robot_id": "linen_bot",
-  "verdict": "FAIL"
+  "verdict": "PASS"
 }

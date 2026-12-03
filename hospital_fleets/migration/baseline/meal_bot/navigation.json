@@ -3,16 +3,16 @@
     {
       "goal_id": "corridor_east",
       "order": 1,
-      "path_length_m": 5.358344892339425,
+      "path_length_m": 5.364542441228884,
       "reached": true,
       "time_to_goal_s": 14.001
     },
     {
       "goal_id": "corridor_west",
       "order": 2,
-      "path_length_m": 9.732079125142828,
+      "path_length_m": 9.762214932908766,
       "reached": true,
-      "time_to_goal_s": 24.002
+      "time_to_goal_s": 24.101
     }
   ]
 }

@@ -11,24 +11,51 @@ Starting >>> aws_robomaker_hospital_world
 [Processing: aws_robomaker_hospital_world]
 [Processing: aws_robomaker_hospital_world]
 [Processing: aws_robomaker_hospital_world]
-Finished <<< aws_robomaker_hospital_world [1min 51s]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+Finished <<< aws_robomaker_hospital_world [15min 14s]
 Starting >>> hospital_fleets
-Finished <<< hospital_fleets [0.70s]
+Finished <<< hospital_fleets [2.32s]
 
-Summary: 2 packages finished [1min 52s]
+Summary: 2 packages finished [15min 17s]
 $ source /opt/ros/jazzy/setup.bash && source /ws/install/setup.bash && xvfb-run -a ros2 launch /repo/src/hospital_fleets/hospital_sim.launch.xml > /out/gz.log 2>&1
 exit=0
 $ sleep 5; pgrep -f 'gz sim'
 exit=0
-290
-292
-369
-370
-$ source /opt/ros/jazzy/setup.bash && source /ws/install/setup.bash && ros2 run ros_gz_bridge parameter_bridge /clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock > /out/bridge.log 2>&1
+307
+309
+387
+388
+$ source /opt/ros/jazzy/setup.bash && source /ws/install/setup.bash && for i in $(seq 20); do ros2 topic info /clock 2>/dev/null | grep -Eq 'Publisher count: [1-9]' && exit 0; sleep 1; done; exit 1
 exit=0
 $ source /opt/ros/jazzy/setup.bash && source /ws/install/setup.bash && ros2 launch /out/verify.launch.xml > /out/launch.log 2>&1
 exit=0
-$ source /opt/ros/jazzy/setup.bash && source /ws/install/setup.bash && for i in $(seq 30); do ros2 node list 2>/dev/null | grep -v doctor_ros_probe | grep -q . && break; sleep 1; done; sleep 3; ros2 node list
+$ source /opt/ros/jazzy/setup.bash && source /ws/install/setup.bash && for i in $(seq 30); do ros2 node list 2>/dev/null | grep -v doctor_ros_probe | grep -q . && break; sleep 1; done; for i in $(seq 90); do listed=$(ros2 node list 2>/dev/null); if printf "%s\n" "$listed" | grep -qxF /linen_bot/amcl && printf "%s\n" "$listed" | grep -qxF /linen_bot/bt_navigator && printf "%s\n" "$listed" | grep -qxF /linen_bot/mission_runner && printf "%s\n" "$listed" | grep -qxF /linen_bot/robot_state_publisher && printf "%s\n" "$listed" | grep -qxF /map_server; then break; fi; sleep 1; done; sleep 3; ros2 node list
 exit=0
 /clock_bridge
 /lifecycle_manager_map_server
@@ -50,12 +77,11 @@ exit=0
 /linen_bot/route_server
 /linen_bot/smoother_server
 /linen_bot/spawn_urdf_bridge
-/linen_bot/transform_listener_impl_55c0a7d3f9f0
-/linen_bot/transform_listener_impl_5613d3c01c10
+/linen_bot/transform_listener_impl_55cf49fc6f50
+/linen_bot/transform_listener_impl_55e86132afd0
 /linen_bot/velocity_smoother
 /linen_bot/waypoint_follower
 /map_server
-/ros_gz_bridge
 /world_pose_bridge
 $ source /opt/ros/jazzy/setup.bash && source /ws/install/setup.bash && python3 /out/ros2_probe.py graph --out /out/graph.json
 exit=0
@@ -63,428 +89,379 @@ $ source /opt/ros/jazzy/setup.bash && source /ws/install/setup.bash && timeout 1
 exit=0
 $ source /opt/ros/jazzy/setup.bash && source /ws/install/setup.bash && timeout 60 bash -c 'until gz topic -l 2>/dev/null | grep -Eqi "scan|lidar|laser"; do sleep 2; done'
 exit=0
-$ source /opt/ros/jazzy/setup.bash && source /ws/install/setup.bash && python3 /out/ros2_probe.py navigate --goals /out/goals.json --out /out/navigation.json --odom /linen_bot/odom --action /linen_bot/navigate_to_pose
+$ source /opt/ros/jazzy/setup.bash && source /ws/install/setup.bash && python3 /out/ros2_probe.py navigate --goals /out/goals.json --out /out/navigation.json --base-frame linen_bot/base_footprint --pose-topic /linen_bot/amcl_pose --pose-timeout 90 --odom /linen_bot/odom --action /linen_bot/navigate_to_pose
 exit=0
 --- launch.log
-[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-03-12-35-14-670859-10fd1d29ba37-493
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-03-14-32-14-287551-1677518eb766-540
 [INFO] [launch]: Default logging verbosity is set to INFO
-[INFO] [create-1]: process started with pid [555]
-[INFO] [parameter_bridge-2]: process started with pid [556]
-[INFO] [robot_state_publisher-3]: process started with pid [557]
-[INFO] [mission_runner.py-4]: process started with pid [558]
-[INFO] [amcl-5]: process started with pid [559]
-[INFO] [lifecycle_manager-6]: process started with pid [560]
-[INFO] [controller_server-7]: process started with pid [561]
-[INFO] [smoother_server-8]: process started with pid [562]
-[INFO] [planner_server-9]: process started with pid [563]
-[INFO] [route_server-10]: process started with pid [564]
-[INFO] [behavior_server-11]: process started with pid [565]
-[INFO] [bt_navigator-12]: process started with pid [566]
-[INFO] [waypoint_follower-13]: process started with pid [567]
-[INFO] [velocity_smoother-14]: process started with pid [700]
-[INFO] [collision_monitor-15]: process started with pid [701]
-[INFO] [opennav_docking-16]: process started with pid [720]
-[INFO] [lifecycle_manager-17]: process started with pid [721]
-[robot_state_publisher-3] [INFO] [1796301315.811996188] [linen_bot.robot_state_publisher]: Robot initialized
-[lifecycle_manager-6] [INFO] [1796301316.273970650] [linen_bot.lifecycle_manager_amcl]: Creating
-[lifecycle_manager-6] [INFO] [1796301316.302717760] [linen_bot.lifecycle_manager_amcl]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
-[create-1] [INFO] [1796301316.308143509] [linen_bot.spawn_urdf]: Requesting list of world names.
-[route_server-10] [INFO] [1796301316.331880206] [linen_bot.route_server]: 
-[route_server-10] 	route_server lifecycle node launched. 
-[route_server-10] 	Waiting on external lifecycle transitions to activate
-[route_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[smoother_server-8] [INFO] [1796301316.332669593] [linen_bot.smoother_server]: 
-[smoother_server-8] 	smoother_server lifecycle node launched. 
-[smoother_server-8] 	Waiting on external lifecycle transitions to activate
-[smoother_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[smoother_server-8] [INFO] [1796301316.335952549] [linen_bot.smoother_server]: Creating smoother server
-[amcl-5] [INFO] [1796301316.339809798] [linen_bot.amcl]: 
-[amcl-5] 	amcl lifecycle node launched. 
-[amcl-5] 	Waiting on external lifecycle transitions to activate
-[amcl-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[amcl-5] [INFO] [1796301316.340913133] [linen_bot.amcl]: Creating
-[controller_server-7] [INFO] [1796301316.355473141] [linen_bot.controller_server]: 
-[controller_server-7] 	controller_server lifecycle node launched. 
-[controller_server-7] 	Waiting on external lifecycle transitions to activate
-[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[controller_server-7] [INFO] [1796301316.363269779] [linen_bot.controller_server]: Creating controller server
-[planner_server-9] [INFO] [1796301316.399037044] [linen_bot.planner_server]: 
-[planner_server-9] 	planner_server lifecycle node launched. 
-[planner_server-9] 	Waiting on external lifecycle transitions to activate
-[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[planner_server-9] [INFO] [1796301316.405544297] [linen_bot.planner_server]: Creating
-[behavior_server-11] [INFO] [1796301316.419041344] [linen_bot.behavior_server]: 
-[behavior_server-11] 	behavior_server lifecycle node launched. 
-[behavior_server-11] 	Waiting on external lifecycle transitions to activate
-[behavior_server-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[collision_monitor-15] [INFO] [1796301316.430943874] [linen_bot.collision_monitor]: 
-[collision_monitor-15] 	collision_monitor lifecycle node launched. 
-[collision_monitor-15] 	Waiting on external lifecycle transitions to activate
-[collision_monitor-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[velocity_smoother-14] [INFO] [1796301316.453542855] [linen_bot.velocity_smoother]: 
-[velocity_smoother-14] 	velocity_smoother lifecycle node launched. 
-[velocity_smoother-14] 	Waiting on external lifecycle transitions to activate
-[velocity_smoother-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[bt_navigator-12] [INFO] [1796301316.475003646] [linen_bot.bt_navigator]: 
-[bt_navigator-12] 	bt_navigator lifecycle node launched. 
-[bt_navigator-12] 	Waiting on external lifecycle transitions to activate
-[bt_navigator-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[bt_navigator-12] [INFO] [1796301316.482144121] [linen_bot.bt_navigator]: Creating
-[lifecycle_manager-17] [INFO] [1796301316.498199999] [linen_bot.lifecycle_manager_navigation]: Creating
-[opennav_docking-16] [INFO] [1796301316.536218201] [linen_bot.docking_server]: 
-[opennav_docking-16] 	docking_server lifecycle node launched. 
-[opennav_docking-16] 	Waiting on external lifecycle transitions to activate
-[opennav_docking-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[waypoint_follower-13] [INFO] [1796301316.537018001] [linen_bot.waypoint_follower]: 
+[INFO] [create-1]: process started with pid [562]
+[INFO] [parameter_bridge-2]: process started with pid [563]
+[INFO] [robot_state_publisher-3]: process started with pid [564]
+[INFO] [mission_runner.py-4]: process started with pid [565]
+[INFO] [amcl-5]: process started with pid [566]
+[INFO] [lifecycle_manager-6]: process started with pid [567]
+[INFO] [controller_server-7]: process started with pid [568]
+[INFO] [smoother_server-8]: process started with pid [569]
+[INFO] [planner_server-9]: process started with pid [570]
+[INFO] [route_server-10]: process started with pid [571]
+[INFO] [behavior_server-11]: process started with pid [572]
+[INFO] [bt_navigator-12]: process started with pid [573]
+[INFO] [waypoint_follower-13]: process started with pid [574]
+[INFO] [velocity_smoother-14]: process started with pid [743]
+[INFO] [collision_monitor-15]: process started with pid [746]
+[INFO] [opennav_docking-16]: process started with pid [753]
+[INFO] [lifecycle_manager-17]: process started with pid [756]
+[create-1] [INFO] [1796308334.905577282] [linen_bot.spawn_urdf]: Requesting list of world names.
+[lifecycle_manager-6] [INFO] [1796308334.883971283] [linen_bot.lifecycle_manager_amcl]: Creating
+[lifecycle_manager-6] [INFO] [1796308334.897063617] [linen_bot.lifecycle_manager_amcl]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[waypoint_follower-13] [INFO] [1796308334.928063123] [linen_bot.waypoint_follower]: 
 [waypoint_follower-13] 	waypoint_follower lifecycle node launched. 
 [waypoint_follower-13] 	Waiting on external lifecycle transitions to activate
 [waypoint_follower-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[waypoint_follower-13] [INFO] [1796301316.538213496] [linen_bot.waypoint_follower]: Creating
-[opennav_docking-16] [INFO] [1796301316.538699745] [linen_bot.docking_server]: Creating docking_server
-[controller_server-7] [INFO] [1796301316.551415374] [linen_bot.local_costmap.local_costmap]: 
+[waypoint_follower-13] [INFO] [1796308334.930625656] [linen_bot.waypoint_follower]: Creating
+[amcl-5] [INFO] [1796308334.944039247] [linen_bot.amcl]: 
+[amcl-5] 	amcl lifecycle node launched. 
+[amcl-5] 	Waiting on external lifecycle transitions to activate
+[amcl-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-5] [INFO] [1796308334.947275628] [linen_bot.amcl]: Creating
+[robot_state_publisher-3] [INFO] [1796308334.944339178] [linen_bot.robot_state_publisher]: Robot initialized
+[planner_server-9] [INFO] [1796308334.956491618] [linen_bot.planner_server]: 
+[planner_server-9] 	planner_server lifecycle node launched. 
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[behavior_server-11] [INFO] [1796308334.960786093] [linen_bot.behavior_server]: 
+[behavior_server-11] 	behavior_server lifecycle node launched. 
+[behavior_server-11] 	Waiting on external lifecycle transitions to activate
+[behavior_server-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-8] [INFO] [1796308334.963248647] [linen_bot.smoother_server]: 
+[smoother_server-8] 	smoother_server lifecycle node launched. 
+[smoother_server-8] 	Waiting on external lifecycle transitions to activate
+[smoother_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-8] [INFO] [1796308334.979210540] [linen_bot.smoother_server]: Creating smoother server
+[planner_server-9] [INFO] [1796308334.979210200] [linen_bot.planner_server]: Creating
+[controller_server-7] [INFO] [1796308334.985271917] [linen_bot.controller_server]: 
+[controller_server-7] 	controller_server lifecycle node launched. 
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-7] [INFO] [1796308334.998282494] [linen_bot.controller_server]: Creating controller server
+[route_server-10] [INFO] [1796308335.022705464] [linen_bot.route_server]: 
+[route_server-10] 	route_server lifecycle node launched. 
+[route_server-10] 	Waiting on external lifecycle transitions to activate
+[route_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[velocity_smoother-14] [INFO] [1796308335.030450230] [linen_bot.velocity_smoother]: 
+[velocity_smoother-14] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-14] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-17] [INFO] [1796308335.032143565] [linen_bot.lifecycle_manager_navigation]: Creating
+[lifecycle_manager-6] [INFO] [1796308335.035146235] [linen_bot.lifecycle_manager_amcl]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-6] [INFO] [1796308335.035741494] [linen_bot.lifecycle_manager_amcl]: [34m[1mConfiguring amcl[0m[0m
+[amcl-5] [INFO] [1796308335.037213541] [linen_bot.amcl]: Configuring
+[amcl-5] [INFO] [1796308335.037330296] [linen_bot.amcl]: initTransforms
+[lifecycle_manager-17] [INFO] [1796308335.039160488] [linen_bot.lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[bt_navigator-12] [INFO] [1796308335.042814897] [linen_bot.bt_navigator]: 
+[bt_navigator-12] 	bt_navigator lifecycle node launched. 
+[bt_navigator-12] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-12] [INFO] [1796308335.056944635] [linen_bot.bt_navigator]: Creating
+[amcl-5] [INFO] [1796308335.074009289] [linen_bot.amcl]: initPubSub
+[controller_server-7] [INFO] [1796308335.094475734] [linen_bot.local_costmap.local_costmap]: 
 [controller_server-7] 	local_costmap lifecycle node launched. 
 [controller_server-7] 	Waiting on external lifecycle transitions to activate
 [controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[controller_server-7] [INFO] [1796301316.555054690] [linen_bot.local_costmap.local_costmap]: Creating Costmap
-[lifecycle_manager-17] [INFO] [1796301316.559253704] [linen_bot.lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
-[planner_server-9] [INFO] [1796301316.559400158] [linen_bot.global_costmap.global_costmap]: 
+[controller_server-7] [INFO] [1796308335.098229998] [linen_bot.local_costmap.local_costmap]: Creating Costmap
+[collision_monitor-15] [INFO] [1796308335.100318959] [linen_bot.collision_monitor]: 
+[collision_monitor-15] 	collision_monitor lifecycle node launched. 
+[collision_monitor-15] 	Waiting on external lifecycle transitions to activate
+[collision_monitor-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1796308335.106790890] [linen_bot.global_costmap.global_costmap]: 
 [planner_server-9] 	global_costmap lifecycle node launched. 
 [planner_server-9] 	Waiting on external lifecycle transitions to activate
 [planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[planner_server-9] [INFO] [1796301316.573713250] [linen_bot.global_costmap.global_costmap]: Creating Costmap
-[lifecycle_manager-6] [INFO] [1796301316.584794009] [linen_bot.lifecycle_manager_amcl]: [34m[1mStarting managed nodes bringup...[0m[0m
-[lifecycle_manager-6] [INFO] [1796301316.584913353] [linen_bot.lifecycle_manager_amcl]: [34m[1mConfiguring amcl[0m[0m
+[planner_server-9] [INFO] [1796308335.107621287] [linen_bot.global_costmap.global_costmap]: Creating Costmap
+[amcl-5] [INFO] [1796308335.115036238] [linen_bot.amcl]: Subscribed to map topic.
+[lifecycle_manager-6] [INFO] [1796308335.128793904] [linen_bot.lifecycle_manager_amcl]: [34m[1mActivating amcl[0m[0m
+[amcl-5] [INFO] [1796308335.129845528] [linen_bot.amcl]: Activating
+[amcl-5] [INFO] [1796308335.129938844] [linen_bot.amcl]: initialPoseReceived
+[amcl-5] [INFO] [1796308335.130922483] [linen_bot.amcl]: Setting pose (0.000000): -5.000 -17.500 0.000
+[amcl-5] [INFO] [1796308335.131597205] [linen_bot.amcl]: Creating bond (amcl) to lifecycle manager.
+[amcl-5] [INFO] [1796308335.140001315] [linen_bot.amcl]: Received a 600 X 1100 map @ 0.050 m/pix
+[opennav_docking-16] [INFO] [1796308335.184349814] [linen_bot.docking_server]: 
+[opennav_docking-16] 	docking_server lifecycle node launched. 
+[opennav_docking-16] 	Waiting on external lifecycle transitions to activate
+[opennav_docking-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[opennav_docking-16] [INFO] [1796308335.184569679] [linen_bot.docking_server]: Creating docking_server
+[lifecycle_manager-6] [INFO] [1796308335.241566743] [linen_bot.lifecycle_manager_amcl]: Server amcl connected with bond.
+[lifecycle_manager-6] [INFO] [1796308335.241656420] [linen_bot.lifecycle_manager_amcl]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-6] [INFO] [1796308335.241665876] [linen_bot.lifecycle_manager_amcl]: [34m[1mCreating bond timer...[0m[0m
+[lifecycle_manager-17] [INFO] [1796308335.286294479] [linen_bot.lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-17] [INFO] [1796308335.286428707] [linen_bot.lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-7] [INFO] [1796308335.286998259] [linen_bot.controller_server]: Configuring controller interface
+[controller_server-7] [INFO] [1796308335.287026676] [linen_bot.controller_server]: getting progress checker plugins..
+[controller_server-7] [INFO] [1796308335.287338642] [linen_bot.controller_server]: getting goal checker plugins..
+[controller_server-7] [INFO] [1796308335.287514962] [linen_bot.controller_server]: Controller frequency set to 10.0000Hz
+[controller_server-7] [INFO] [1796308335.287565358] [linen_bot.local_costmap.local_costmap]: Configuring
+[controller_server-7] [INFO] [1796308335.306645306] [linen_bot.local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-7] [INFO] [1796308335.322558183] [linen_bot.local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-7] [INFO] [1796308335.330586532] [linen_bot.local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-7] [INFO] [1796308335.330644530] [linen_bot.local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-7] [INFO] [1796308335.331493469] [linen_bot.local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-7] [INFO] [1796308335.376479350] [linen_bot.controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-7] [INFO] [1796308335.378103757] [linen_bot.controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-7] [INFO] [1796308335.379906263] [linen_bot.controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-7] [INFO] [1796308335.380608679] [linen_bot.controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-7] [INFO] [1796308335.391281501] [linen_bot.controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[controller_server-7] [INFO] [1796308335.392403419] [linen_bot.controller_server]: Setting transform_tolerance to 0.100000
+[controller_server-7] [INFO] [1796308335.429162193] [linen_bot.controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-7] [INFO] [1796308335.429879377] [linen_bot.controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796308335.430026276] [linen_bot.controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-7] [INFO] [1796308335.430520487] [linen_bot.controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796308335.430894235] [linen_bot.controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-7] [INFO] [1796308335.431353128] [linen_bot.controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796308335.431517967] [linen_bot.controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-7] [INFO] [1796308335.432067857] [linen_bot.controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796308335.432182957] [linen_bot.controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-7] [INFO] [1796308335.432689380] [linen_bot.controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796308335.433022157] [linen_bot.controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-7] [INFO] [1796308335.433704946] [linen_bot.controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796308335.433948406] [linen_bot.controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-7] [INFO] [1796308335.434578731] [linen_bot.controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796308335.434612841] [linen_bot.controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-17] [INFO] [1796308335.456943557] [linen_bot.lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-8] [INFO] [1796308335.457326155] [linen_bot.smoother_server]: Configuring smoother server
+[smoother_server-8] [INFO] [1796308335.483039380] [linen_bot.smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-8] [INFO] [1796308335.485465994] [linen_bot.smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-17] [INFO] [1796308335.501637881] [linen_bot.lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-9] [INFO] [1796308335.502036336] [linen_bot.planner_server]: Configuring
+[planner_server-9] [INFO] [1796308335.502074185] [linen_bot.global_costmap.global_costmap]: Configuring
+[planner_server-9] [INFO] [1796308335.522278260] [linen_bot.global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-9] [INFO] [1796308335.527801424] [linen_bot.global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-9] [INFO] [1796308335.532682280] [linen_bot.global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-9] [INFO] [1796308335.532746378] [linen_bot.global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-9] [INFO] [1796308335.534542699] [linen_bot.global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-9] [INFO] [1796308335.543840178] [linen_bot.global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-9] [INFO] [1796308335.543922569] [linen_bot.global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-9] [INFO] [1796308335.545150022] [linen_bot.global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-9] [INFO] [1796308335.603021755] [linen_bot.global_costmap.global_costmap]: StaticLayer: Resizing costmap to 600 X 1100 at 0.050000 m/pix
+[planner_server-9] [INFO] [1796308335.604390594] [linen_bot.planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-9] [INFO] [1796308335.604480296] [linen_bot.planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796308335.606962623] [linen_bot.planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-17] [INFO] [1796308335.634085421] [linen_bot.lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[route_server-10] [INFO] [1796308335.634474924] [linen_bot.route_server]: Configuring
+[route_server-10] [INFO] [1796308335.702194963] [linen_bot.route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[route_server-10] [INFO] [1796308335.702269241] [linen_bot.route_server]: Configuring geojson graph file loader
+[route_server-10] [INFO] [1796308335.702279361] [linen_bot.route_server]: No graph file provided to load yet.
+[route_server-10] [INFO] [1796308335.707751147] [linen_bot.route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[route_server-10] [INFO] [1796308335.707838650] [linen_bot.route_server]: Configuring distance scorer.
+[route_server-10] [INFO] [1796308335.708711549] [linen_bot.route_server]: Created edge cost function plugin DynamicEdgesScorer of type nav2_route::DynamicEdgesScorer
+[route_server-10] [INFO] [1796308335.708749181] [linen_bot.route_server]: Configuring adjust edges scorer.
+[route_server-10] [INFO] [1796308335.717841045] [linen_bot.route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[route_server-10] [INFO] [1796308335.717919790] [linen_bot.route_server]: Configuring Adjust speed limit operation.
+[route_server-10] [INFO] [1796308335.720741910] [linen_bot.route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[route_server-10] [INFO] [1796308335.720793639] [linen_bot.route_server]: Configuring Rerouting service operation.
 [mission_runner.py-4] /opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py:481: UserWarning: when declaring parameter named 'mission_file', declaring a parameter only providing its name is deprecated. You have to either:
 [mission_runner.py-4] 	- Pass a name and a default value different to "PARAMETER NOT SET" (and optionally a descriptor).
 [mission_runner.py-4] 	- Pass a name and a parameter type.
 [mission_runner.py-4] 	- Pass a name and a descriptor with `dynamic_typing=True
 [mission_runner.py-4]   warnings.warn(
-[lifecycle_manager-17] [INFO] [1796301316.850652852] [linen_bot.lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
-[lifecycle_manager-17] [INFO] [1796301316.850775484] [linen_bot.lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
-[controller_server-7] [INFO] [1796301316.851600066] [linen_bot.controller_server]: Configuring controller interface
-[controller_server-7] [INFO] [1796301316.851625687] [linen_bot.controller_server]: getting progress checker plugins..
-[controller_server-7] [INFO] [1796301316.852061343] [linen_bot.controller_server]: getting goal checker plugins..
-[controller_server-7] [INFO] [1796301316.852268518] [linen_bot.controller_server]: Controller frequency set to 10.0000Hz
-[controller_server-7] [INFO] [1796301316.852360498] [linen_bot.local_costmap.local_costmap]: Configuring
-[controller_server-7] [INFO] [1796301316.872266862] [linen_bot.local_costmap.local_costmap]: Using plugin "obstacle_layer"
-[amcl-5] [INFO] [1796301316.877024357] [linen_bot.amcl]: Configuring
-[amcl-5] [INFO] [1796301316.877453288] [linen_bot.amcl]: initTransforms
-[controller_server-7] [INFO] [1796301316.881269479] [linen_bot.local_costmap.local_costmap]: Subscribed to Topics: scan
-[controller_server-7] [INFO] [1796301316.895630015] [linen_bot.local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
-[controller_server-7] [INFO] [1796301316.896290896] [linen_bot.local_costmap.local_costmap]: Using plugin "inflation_layer"
-[controller_server-7] [INFO] [1796301316.907155147] [linen_bot.local_costmap.local_costmap]: Initialized plugin "inflation_layer"
-[amcl-5] [INFO] [1796301316.921176379] [linen_bot.amcl]: initPubSub
-[amcl-5] [INFO] [1796301316.941506729] [linen_bot.amcl]: Subscribed to map topic.
-[lifecycle_manager-6] [INFO] [1796301316.958742838] [linen_bot.lifecycle_manager_amcl]: [34m[1mActivating amcl[0m[0m
-[amcl-5] [INFO] [1796301316.959596995] [linen_bot.amcl]: Activating
-[amcl-5] [INFO] [1796301316.959689946] [linen_bot.amcl]: initialPoseReceived
-[amcl-5] [INFO] [1796301316.959830249] [linen_bot.amcl]: Setting pose (0.000000): -5.000 -17.500 0.000
-[amcl-5] [INFO] [1796301316.960956949] [linen_bot.amcl]: Creating bond (amcl) to lifecycle manager.
-[amcl-5] [INFO] [1796301316.971007774] [linen_bot.amcl]: Received a 600 X 1100 map @ 0.050 m/pix
-[controller_server-7] [INFO] [1796301316.979160482] [linen_bot.controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
-[controller_server-7] [INFO] [1796301316.981343780] [linen_bot.controller_server]: Controller Server has progress_checker  progress checkers available.
-[controller_server-7] [INFO] [1796301316.982407048] [linen_bot.controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
-[controller_server-7] [INFO] [1796301316.983193240] [linen_bot.controller_server]: Controller Server has general_goal_checker  goal checkers available.
-[controller_server-7] [INFO] [1796301316.986912105] [linen_bot.controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
-[controller_server-7] [INFO] [1796301316.990039447] [linen_bot.controller_server]: Setting transform_tolerance to 0.100000
-[controller_server-7] [INFO] [1796301317.014776938] [linen_bot.controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
-[controller_server-7] [INFO] [1796301317.015966801] [linen_bot.controller_server]: Critic plugin initialized
-[controller_server-7] [INFO] [1796301317.016243145] [linen_bot.controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
-[controller_server-7] [INFO] [1796301317.016814662] [linen_bot.controller_server]: Critic plugin initialized
-[controller_server-7] [INFO] [1796301317.016970088] [linen_bot.controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
-[controller_server-7] [INFO] [1796301317.017115514] [linen_bot.controller_server]: Critic plugin initialized
-[controller_server-7] [INFO] [1796301317.017231418] [linen_bot.controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
-[controller_server-7] [INFO] [1796301317.017763393] [linen_bot.controller_server]: Critic plugin initialized
-[controller_server-7] [INFO] [1796301317.017903874] [linen_bot.controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
-[controller_server-7] [INFO] [1796301317.018292376] [linen_bot.controller_server]: Critic plugin initialized
-[controller_server-7] [INFO] [1796301317.018425376] [linen_bot.controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
-[controller_server-7] [INFO] [1796301317.018735657] [linen_bot.controller_server]: Critic plugin initialized
-[controller_server-7] [INFO] [1796301317.018945352] [linen_bot.controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
-[controller_server-7] [INFO] [1796301317.019367243] [linen_bot.controller_server]: Critic plugin initialized
-[controller_server-7] [INFO] [1796301317.019396686] [linen_bot.controller_server]: Controller Server has FollowPath  controllers available.
-[lifecycle_manager-17] [INFO] [1796301317.048654072] [linen_bot.lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
-[smoother_server-8] [INFO] [1796301317.049751985] [linen_bot.smoother_server]: Configuring smoother server
-[lifecycle_manager-6] [INFO] [1796301317.071488068] [linen_bot.lifecycle_manager_amcl]: Server amcl connected with bond.
-[lifecycle_manager-6] [INFO] [1796301317.071570542] [linen_bot.lifecycle_manager_amcl]: [34m[1mManaged nodes are active[0m[0m
-[lifecycle_manager-6] [INFO] [1796301317.071581181] [linen_bot.lifecycle_manager_amcl]: [34m[1mCreating bond timer...[0m[0m
-[smoother_server-8] [INFO] [1796301317.091111840] [linen_bot.smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
-[smoother_server-8] [INFO] [1796301317.101169926] [linen_bot.smoother_server]: Smoother Server has simple_smoother  smoothers available.
-[lifecycle_manager-17] [INFO] [1796301317.135629963] [linen_bot.lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
-[planner_server-9] [INFO] [1796301317.136642197] [linen_bot.planner_server]: Configuring
-[planner_server-9] [INFO] [1796301317.136703209] [linen_bot.global_costmap.global_costmap]: Configuring
-[mission_runner.py-4] [INFO] [1796301317.145524343] [linen_bot.mission_runner]: [Linen cart corridor shuttle] waiting for move_base
-[planner_server-9] [INFO] [1796301317.171806861] [linen_bot.global_costmap.global_costmap]: Using plugin "static_layer"
-[planner_server-9] [INFO] [1796301317.177637840] [linen_bot.global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
-[planner_server-9] [INFO] [1796301317.184250158] [linen_bot.global_costmap.global_costmap]: Initialized plugin "static_layer"
-[planner_server-9] [INFO] [1796301317.184349757] [linen_bot.global_costmap.global_costmap]: Using plugin "obstacle_layer"
-[planner_server-9] [INFO] [1796301317.188229155] [linen_bot.global_costmap.global_costmap]: Subscribed to Topics: scan
-[planner_server-9] [INFO] [1796301317.201657511] [linen_bot.global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
-[planner_server-9] [INFO] [1796301317.201783989] [linen_bot.global_costmap.global_costmap]: Using plugin "inflation_layer"
-[planner_server-9] [INFO] [1796301317.206261132] [linen_bot.global_costmap.global_costmap]: Initialized plugin "inflation_layer"
-[planner_server-9] [INFO] [1796301317.290166623] [linen_bot.planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
-[planner_server-9] [INFO] [1796301317.290250909] [linen_bot.planner_server]: Configuring plugin GridBased of type NavfnPlanner
-[planner_server-9] [INFO] [1796301317.290218002] [linen_bot.global_costmap.global_costmap]: StaticLayer: Resizing costmap to 600 X 1100 at 0.050000 m/pix
-[planner_server-9] [INFO] [1796301317.295274407] [linen_bot.planner_server]: Planner Server has GridBased  planners available.
-[lifecycle_manager-17] [INFO] [1796301317.327326843] [linen_bot.lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
-[route_server-10] [INFO] [1796301317.328714852] [linen_bot.route_server]: Configuring
-[parameter_bridge-2] [INFO] [1796301317.368953780] [linen_bot.spawn_urdf_bridge]: Creating ROS->GZ Bridge: [cmd_vel (geometry_msgs/msg/Twist) -> /linen_bot/cmd_vel (gz.msgs.Twist)] (Lazy 0)
-[parameter_bridge-2] [INFO] [1796301317.379286304] [linen_bot.spawn_urdf_bridge]: Creating GZ->ROS Bridge: [/linen_bot/odom (gz.msgs.Odometry) -> odom (nav_msgs/msg/Odometry)] (Lazy 0)
-[parameter_bridge-2] [INFO] [1796301317.390421999] [linen_bot.spawn_urdf_bridge]: Creating GZ->ROS Bridge: [/linen_bot/tf (gz.msgs.Pose_V) -> tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
-[parameter_bridge-2] [INFO] [1796301317.401753562] [linen_bot.spawn_urdf_bridge]: Creating GZ->ROS Bridge: [/linen_bot/scan (gz.msgs.LaserScan) -> scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
-[route_server-10] [INFO] [1796301317.426205317] [linen_bot.route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
-[route_server-10] [INFO] [1796301317.426311688] [linen_bot.route_server]: Configuring geojson graph file loader
-[route_server-10] [INFO] [1796301317.426324159] [linen_bot.route_server]: No graph file provided to load yet.
-[route_server-10] [INFO] [1796301317.432784250] [linen_bot.route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
-[route_server-10] [INFO] [1796301317.432927384] [linen_bot.route_server]: Configuring distance scorer.
-[route_server-10] [INFO] [1796301317.435578929] [linen_bot.route_server]: Created edge cost function plugin DynamicEdgesScorer of type nav2_route::DynamicEdgesScorer
-[route_server-10] [INFO] [1796301317.435645008] [linen_bot.route_server]: Configuring adjust edges scorer.
-[route_server-10] [INFO] [1796301317.452082110] [linen_bot.route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
-[route_server-10] [INFO] [1796301317.452221762] [linen_bot.route_server]: Configuring Adjust speed limit operation.
-[route_server-10] [INFO] [1796301317.457095814] [linen_bot.route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
-[route_server-10] [INFO] [1796301317.457168658] [linen_bot.route_server]: Configuring Rerouting service operation.
-[lifecycle_manager-17] [INFO] [1796301317.467976581] [linen_bot.lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
-[behavior_server-11] [INFO] [1796301317.468669960] [linen_bot.behavior_server]: Configuring
-[behavior_server-11] [INFO] [1796301317.486611369] [linen_bot.behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
-[behavior_server-11] [INFO] [1796301317.488256962] [linen_bot.behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
-[behavior_server-11] [INFO] [1796301317.489464067] [linen_bot.behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
-[behavior_server-11] [INFO] [1796301317.490563762] [linen_bot.behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
-[behavior_server-11] [INFO] [1796301317.512683749] [linen_bot.behavior_server]: Configuring spin
-[behavior_server-11] [INFO] [1796301317.543093003] [linen_bot.behavior_server]: Configuring backup
-[behavior_server-11] [INFO] [1796301317.566955532] [linen_bot.behavior_server]: Configuring drive_on_heading
-[behavior_server-11] [INFO] [1796301317.587093004] [linen_bot.behavior_server]: Configuring wait
-[lifecycle_manager-17] [INFO] [1796301317.606721866] [linen_bot.lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
-[velocity_smoother-14] [INFO] [1796301317.607167216] [linen_bot.velocity_smoother]: Configuring velocity smoother
-[lifecycle_manager-17] [INFO] [1796301317.619722102] [linen_bot.lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
-[collision_monitor-15] [INFO] [1796301317.620446950] [linen_bot.collision_monitor]: Configuring
-[collision_monitor-15] [INFO] [1796301317.640095135] [collision_monitor]: [scan]: Creating Scan
-[collision_monitor-15] [INFO] [1796301317.648696310] [collision_monitor]: [FootprintApproach]: Creating Polygon
-[collision_monitor-15] [INFO] [1796301317.649181844] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
-[collision_monitor-15] [INFO] [1796301317.652788584] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on local_costmap/published_footprint topic
-[lifecycle_manager-17] [INFO] [1796301317.679658065] [linen_bot.lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
-[bt_navigator-12] [INFO] [1796301317.680905780] [linen_bot.bt_navigator]: Configuring
-[bt_navigator-12] [INFO] [1796301317.702943289] [linen_bot.bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
-[bt_navigator-12] [WARN] [1796301317.716769972] [linen_bot.bt_navigator]: Error_code parameters were not set. Using default values of: follow_path_error_code compute_path_error_code
+[lifecycle_manager-17] [INFO] [1796308335.728758853] [linen_bot.lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-11] [INFO] [1796308335.729179887] [linen_bot.behavior_server]: Configuring
+[behavior_server-11] [INFO] [1796308335.737407132] [linen_bot.behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-11] [INFO] [1796308335.739941757] [linen_bot.behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[behavior_server-11] [INFO] [1796308335.742547804] [linen_bot.behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[behavior_server-11] [INFO] [1796308335.745185188] [linen_bot.behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-11] [INFO] [1796308335.757522900] [linen_bot.behavior_server]: Configuring spin
+[behavior_server-11] [INFO] [1796308335.773697563] [linen_bot.behavior_server]: Configuring backup
+[behavior_server-11] [INFO] [1796308335.787425626] [linen_bot.behavior_server]: Configuring drive_on_heading
+[behavior_server-11] [INFO] [1796308335.799597865] [linen_bot.behavior_server]: Configuring wait
+[lifecycle_manager-17] [INFO] [1796308335.812252742] [linen_bot.lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-14] [INFO] [1796308335.812648496] [linen_bot.velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-17] [INFO] [1796308335.819708159] [linen_bot.lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[collision_monitor-15] [INFO] [1796308335.820101300] [linen_bot.collision_monitor]: Configuring
+[mission_runner.py-4] [INFO] [1796308335.824103890] [linen_bot.mission_runner]: [Linen cart corridor shuttle] waiting for move_base
+[collision_monitor-15] [INFO] [1796308335.835658440] [collision_monitor]: [scan]: Creating Scan
+[collision_monitor-15] [INFO] [1796308335.844030231] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[collision_monitor-15] [INFO] [1796308335.846958758] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[collision_monitor-15] [INFO] [1796308335.851312858] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on local_costmap/published_footprint topic
+[lifecycle_manager-17] [INFO] [1796308335.868500983] [linen_bot.lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-12] [INFO] [1796308335.868925568] [linen_bot.bt_navigator]: Configuring
+[bt_navigator-12] [INFO] [1796308335.884030583] [linen_bot.bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-12] [WARN] [1796308335.896125412] [linen_bot.bt_navigator]: Error_code parameters were not set. Using default values of: follow_path_error_code compute_path_error_code
 [bt_navigator-12] Make sure these match your BT and there are not other sources of error codes youreported to your application
-[bt_navigator-12] [INFO] [1796301317.865108258] [linen_bot.bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
-[mission_runner.py-4] [INFO] [1796301317.902195182] [linen_bot.mission_runner]: [Linen cart corridor shuttle] ready, waiting for /start_gate/go
-[lifecycle_manager-17] [INFO] [1796301317.936525382] [linen_bot.lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
-[waypoint_follower-13] [INFO] [1796301317.937202426] [linen_bot.waypoint_follower]: Configuring
-[waypoint_follower-13] [INFO] [1796301318.004564849] [linen_bot.waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
-[waypoint_follower-13] [INFO] [1796301318.005807078] [linen_bot.waypoint_follower]: Waypoint pause duration is set to zero, disabling task executor plugin.
-[lifecycle_manager-17] [INFO] [1796301318.006699876] [linen_bot.lifecycle_manager_navigation]: [34m[1mConfiguring docking_server[0m[0m
-[opennav_docking-16] [INFO] [1796301318.007134672] [linen_bot.docking_server]: Configuring docking_server
-[opennav_docking-16] [INFO] [1796301318.007220861] [linen_bot.docking_server]: Controller frequency set to 50.0000Hz
-[opennav_docking-16] [INFO] [1796301318.078662063] [linen_bot.docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
-[opennav_docking-16] [WARN] [1796301318.092952626] [linen_bot.docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
-[opennav_docking-16] [INFO] [1796301318.093226551] [linen_bot.docking_server]: Docking Server has 1 dock types and 0 dock instances available.
-[lifecycle_manager-17] [INFO] [1796301318.098669351] [linen_bot.lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
-[controller_server-7] [INFO] [1796301318.099212755] [linen_bot.controller_server]: Activating
-[controller_server-7] [INFO] [1796301318.099265028] [linen_bot.local_costmap.local_costmap]: Activating
-[controller_server-7] [INFO] [1796301318.099318584] [linen_bot.local_costmap.local_costmap]: Checking transform
-[controller_server-7] [INFO] [1796301318.099378749] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301318.599655564] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301319.099564250] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301319.599463232] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301320.099499347] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301320.599556430] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[create-1] [INFO] [1796301320.774291150] [linen_bot.spawn_urdf]: Waiting messages on topic [robot_description].
-[create-1] [INFO] [1796301320.872643030] [linen_bot.spawn_urdf]: Entity creation successful.
-[INFO] [create-1]: process has finished cleanly [pid 555]
-[controller_server-7] [INFO] [1796301321.099543698] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301321.599628487] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301322.099602198] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301322.599541007] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301323.099483085] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301323.599543817] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301324.099586348] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301324.599569743] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301325.099447062] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301325.599533811] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301326.099475024] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301326.599461605] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301327.099524836] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301327.599756421] [linen_bot.local_costmap.local_costmap]: start
-[controller_server-7] [INFO] [1796301327.802514110] [linen_bot.controller_server]: Creating bond (controller_server) to lifecycle manager.
-[amcl-5] [INFO] [1796301327.868155366] [linen_bot.amcl]: createLaserObject
-[lifecycle_manager-17] [INFO] [1796301327.914391071] [linen_bot.lifecycle_manager_navigation]: Server controller_server connected with bond.
-[lifecycle_manager-17] [INFO] [1796301327.914558264] [linen_bot.lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
-[smoother_server-8] [INFO] [1796301327.915364918] [linen_bot.smoother_server]: Activating
-[smoother_server-8] [INFO] [1796301327.915494648] [linen_bot.smoother_server]: Creating bond (smoother_server) to lifecycle manager.
-[lifecycle_manager-17] [INFO] [1796301328.033872089] [linen_bot.lifecycle_manager_navigation]: Server smoother_server connected with bond.
-[lifecycle_manager-17] [INFO] [1796301328.033960498] [linen_bot.lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
-[planner_server-9] [INFO] [1796301328.034541537] [linen_bot.planner_server]: Activating
-[planner_server-9] [INFO] [1796301328.034627691] [linen_bot.global_costmap.global_costmap]: Activating
-[planner_server-9] [INFO] [1796301328.034658500] [linen_bot.global_costmap.global_costmap]: Checking transform
-[planner_server-9] [INFO] [1796301328.034714107] [linen_bot.global_costmap.global_costmap]: Timed out waiting for transform from linen_bot/base_footprint to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
-[planner_server-9] [INFO] [1796301328.534926464] [linen_bot.global_costmap.global_costmap]: Timed out waiting for transform from linen_bot/base_footprint to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.280000 but the earliest data is at time 0.600000, when looking up transform from frame [linen_bot/base_footprint] to frame [map]
-[planner_server-9] [INFO] [1796301329.034887864] [linen_bot.global_costmap.global_costmap]: Timed out waiting for transform from linen_bot/base_footprint to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.440000 but the earliest data is at time 0.600000, when looking up transform from frame [linen_bot/base_footprint] to frame [map]
-[planner_server-9] [INFO] [1796301329.534952978] [linen_bot.global_costmap.global_costmap]: start
-[planner_server-9] [INFO] [1796301330.138505999] [linen_bot.planner_server]: Activating plugin GridBased of type NavfnPlanner
-[planner_server-9] [INFO] [1796301330.141282591] [linen_bot.planner_server]: Creating bond (planner_server) to lifecycle manager.
-[lifecycle_manager-17] [INFO] [1796301330.258253182] [linen_bot.lifecycle_manager_navigation]: Server planner_server connected with bond.
-[lifecycle_manager-17] [INFO] [1796301330.258394737] [linen_bot.lifecycle_manager_navigation]: [34m[1mActivating route_server[0m[0m
-[route_server-10] [INFO] [1796301330.258982110] [linen_bot.route_server]: Activating
-[route_server-10] [INFO] [1796301330.260318495] [linen_bot.route_server]: Creating bond (route_server) to lifecycle manager.
-[lifecycle_manager-17] [INFO] [1796301330.379953405] [linen_bot.lifecycle_manager_navigation]: Server route_server connected with bond.
-[lifecycle_manager-17] [INFO] [1796301330.380325050] [linen_bot.lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
-[behavior_server-11] [INFO] [1796301330.382340609] [linen_bot.behavior_server]: Activating
-[behavior_server-11] [INFO] [1796301330.382404097] [linen_bot.behavior_server]: Activating spin
-[behavior_server-11] [INFO] [1796301330.382418844] [linen_bot.behavior_server]: Activating backup
-[behavior_server-11] [INFO] [1796301330.382426500] [linen_bot.behavior_server]: Activating drive_on_heading
-[behavior_server-11] [INFO] [1796301330.382435155] [linen_bot.behavior_server]: Activating wait
-[behavior_server-11] [INFO] [1796301330.382449710] [linen_bot.behavior_server]: Creating bond (behavior_server) to lifecycle manager.
-[collision_monitor-15] [WARN] [1796301330.426257178] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[lifecycle_manager-17] [INFO] [1796301330.500060547] [linen_bot.lifecycle_manager_navigation]: Server behavior_server connected with bond.
-[lifecycle_manager-17] [INFO] [1796301330.500149445] [linen_bot.lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
-[velocity_smoother-14] [INFO] [1796301330.501139038] [linen_bot.velocity_smoother]: Activating
-[velocity_smoother-14] [INFO] [1796301330.501334629] [linen_bot.velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
-[lifecycle_manager-17] [INFO] [1796301330.614273134] [linen_bot.lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
-[lifecycle_manager-17] [INFO] [1796301330.614457592] [linen_bot.lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
-[collision_monitor-15] [INFO] [1796301330.617094061] [linen_bot.collision_monitor]: Activating
-[collision_monitor-15] [INFO] [1796301330.617192313] [linen_bot.collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
-[collision_monitor-15] [WARN] [1796301330.663251458] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[lifecycle_manager-17] [INFO] [1796301330.748632172] [linen_bot.lifecycle_manager_navigation]: Server collision_monitor connected with bond.
-[lifecycle_manager-17] [INFO] [1796301330.748740553] [linen_bot.lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
-[bt_navigator-12] [INFO] [1796301330.749488095] [linen_bot.bt_navigator]: Activating
-[bt_navigator-12] [WARN] [1796301330.931692756] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[controller_server-7] [WARN] [1796301330.932046058] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[smoother_server-8] [WARN] [1796301330.932120871] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[amcl-5] [WARN] [1796301330.932278484] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[route_server-10] [WARN] [1796301330.932912340] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[planner_server-9] [WARN] [1796301330.933337236] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[behavior_server-11] [WARN] [1796301330.933820054] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[bt_navigator-12] [INFO] [1796301331.101958235] [linen_bot.bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
-[lifecycle_manager-17] [INFO] [1796301331.221109204] [linen_bot.lifecycle_manager_navigation]: Server bt_navigator connected with bond.
-[lifecycle_manager-17] [INFO] [1796301331.221219572] [linen_bot.lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
-[waypoint_follower-13] [INFO] [1796301331.221901262] [linen_bot.waypoint_follower]: Activating
-[waypoint_follower-13] [INFO] [1796301331.222035157] [linen_bot.waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
-[lifecycle_manager-17] [INFO] [1796301331.340192209] [linen_bot.lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
-[lifecycle_manager-17] [INFO] [1796301331.340265803] [linen_bot.lifecycle_manager_navigation]: [34m[1mActivating docking_server[0m[0m
-[opennav_docking-16] [INFO] [1796301331.341885667] [linen_bot.docking_server]: Activating docking_server
-[opennav_docking-16] [INFO] [1796301331.390652445] [linen_bot.docking_server]: Creating bond (docking_server) to lifecycle manager.
-[lifecycle_manager-17] [INFO] [1796301331.502804306] [linen_bot.lifecycle_manager_navigation]: Server docking_server connected with bond.
-[lifecycle_manager-17] [INFO] [1796301331.502906250] [linen_bot.lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
-[lifecycle_manager-17] [INFO] [1796301331.502920943] [linen_bot.lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
-[controller_server-7] [WARN] [1796301331.862757473] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[behavior_server-11] [WARN] [1796301331.862793149] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[bt_navigator-12] [WARN] [1796301331.862853297] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[opennav_docking-16] [WARN] [1796301331.863248664] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[opennav_docking-16] [WARN] [1796301331.975334670] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[collision_monitor-15] [WARN] [1796301332.087058173] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[bt_navigator-12] [WARN] [1796301332.087213532] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[planner_server-9] [WARN] [1796301332.087370363] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[behavior_server-11] [WARN] [1796301332.313332500] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[collision_monitor-15] [WARN] [1796301332.313681474] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[route_server-10] [WARN] [1796301332.313681133] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[opennav_docking-16] [WARN] [1796301332.313848501] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[planner_server-9] [WARN] [1796301332.315005815] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[behavior_server-11] [WARN] [1796301332.495263668] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[opennav_docking-16] [WARN] [1796301332.495820345] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[collision_monitor-15] [WARN] [1796301332.495903287] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[collision_monitor-15] [WARN] [1796301332.782440652] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[behavior_server-11] [WARN] [1796301332.782468498] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[route_server-10] [WARN] [1796301332.782584657] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[amcl-5] [WARN] [1796301332.782583081] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[controller_server-7] [WARN] [1796301332.782594072] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[smoother_server-8] [WARN] [1796301332.782644048] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[planner_server-9] [WARN] [1796301332.782680935] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[bt_navigator-12] [WARN] [1796301332.782867981] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[behavior_server-11] [WARN] [1796301332.786302632] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[bt_navigator-12] [WARN] [1796301332.786322808] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[route_server-10] [WARN] [1796301332.786336400] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[opennav_docking-16] [WARN] [1796301332.785984074] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[smoother_server-8] [WARN] [1796301332.786484854] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[controller_server-7] [WARN] [1796301332.786490739] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[amcl-5] [WARN] [1796301332.786664268] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[planner_server-9] [WARN] [1796301332.787172865] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[planner_server-9] [ERROR] [1796301333.082746197] [transformPoseInTargetFrame]: Connectivity Error looking up target frame: Could not find a connection between 'map' and 'linen_bot/base_footprint' because they are not part of the same tree.Tf has two or more unconnected trees.
-[planner_server-9] 
-[route_server-10] [WARN] [1796301334.746756736] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[collision_monitor-15] [WARN] [1796301334.747268442] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[behavior_server-11] [WARN] [1796301334.748860678] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[bt_navigator-12] [WARN] [1796301334.749058156] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[planner_server-9] [ERROR] [1796301335.086978313] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1.980000 but the earliest data is at time 2.000000, when looking up transform from frame [linen_bot/base_footprint] to frame [map]
-[planner_server-9] 
-[controller_server-7] [WARN] [1796301335.128128310] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[smoother_server-8] [WARN] [1796301335.128215615] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[collision_monitor-15] [WARN] [1796301335.128615064] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[behavior_server-11] [WARN] [1796301335.128720110] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[opennav_docking-16] [WARN] [1796301335.128811585] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[planner_server-9] [WARN] [1796301335.128874609] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[amcl-5] [WARN] [1796301335.129212319] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[smoother_server-8] [WARN] [1796301335.571105927] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[behavior_server-11] [WARN] [1796301335.571139761] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[planner_server-9] [WARN] [1796301335.571260928] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[amcl-5] [WARN] [1796301335.571430861] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[bt_navigator-12] [WARN] [1796301335.571672543] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[controller_server-7] [WARN] [1796301335.571852112] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[collision_monitor-15] [WARN] [1796301335.571910478] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[controller_server-7] [WARN] [1796301335.911087798] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[amcl-5] [WARN] [1796301335.911218252] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[bt_navigator-12] [WARN] [1796301335.911628482] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[planner_server-9] [WARN] [1796301335.911933677] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[opennav_docking-16] [WARN] [1796301336.914378883] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[amcl-5] [INFO] [1796301337.022939739] [linen_bot.amcl]: Message Filter dropping message: frame 'linen_bot/base_scan' at time 2.000 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
-[route_server-10] [WARN] [1796301337.276284972] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[amcl-5] [WARN] [1796301337.276367620] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[controller_server-7] [WARN] [1796301337.276374567] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[planner_server-9] [WARN] [1796301337.276444527] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[smoother_server-8] [WARN] [1796301337.276526523] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[behavior_server-11] [WARN] [1796301337.276548766] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[collision_monitor-15] [WARN] [1796301337.276649742] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[bt_navigator-12] [WARN] [1796301337.276650759] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[opennav_docking-16] [WARN] [1796301337.276770766] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[bt_navigator-12] [ERROR] [1796301337.329529728] [transformPoseInTargetFrame]: Connectivity Error looking up target frame: Could not find a connection between 'map' and 'linen_bot/base_footprint' because they are not part of the same tree.Tf has two or more unconnected trees.
-[bt_navigator-12] 
-[bt_navigator-12] [ERROR] [1796301337.329693901] [linen_bot.bt_navigator]: Initial robot pose is not available.
-[bt_navigator-12] [WARN] [1796301337.329782832] [linen_bot.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
-[controller_server-7] [WARN] [1796301337.360655659] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[opennav_docking-16] [WARN] [1796301337.361128527] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[planner_server-9] [WARN] [1796301337.364889983] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[planner_server-9] [ERROR] [1796301337.416428933] [transformPoseInTargetFrame]: Connectivity Error looking up target frame: Could not find a connection between 'map' and 'linen_bot/base_footprint' because they are not part of the same tree.Tf has two or more unconnected trees.
-[planner_server-9] 
-[bt_navigator-12] [ERROR] [1796301337.807579734] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation at time 2.680000, but only time 3.100000 is in the buffer, when looking up transform from frame [linen_bot/base_footprint] to frame [map]
-[bt_navigator-12] 
-[bt_navigator-12] [ERROR] [1796301337.807732676] [linen_bot.bt_navigator]: Initial robot pose is not available.
-[bt_navigator-12] [WARN] [1796301337.807811372] [linen_bot.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[parameter_bridge-2] [INFO] [1796308335.946629533] [linen_bot.spawn_urdf_bridge]: Creating ROS->GZ Bridge: [cmd_vel (geometry_msgs/msg/Twist) -> /linen_bot/cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796308335.952598754] [linen_bot.spawn_urdf_bridge]: Creating GZ->ROS Bridge: [/linen_bot/odom (gz.msgs.Odometry) -> odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796308335.956975265] [linen_bot.spawn_urdf_bridge]: Creating GZ->ROS Bridge: [/linen_bot/tf (gz.msgs.Pose_V) -> tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796308335.961604037] [linen_bot.spawn_urdf_bridge]: Creating GZ->ROS Bridge: [/linen_bot/scan (gz.msgs.LaserScan) -> scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[bt_navigator-12] [INFO] [1796308336.129944037] [linen_bot.bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[lifecycle_manager-17] [INFO] [1796308336.189859643] [linen_bot.lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-13] [INFO] [1796308336.190446206] [linen_bot.waypoint_follower]: Configuring
+[waypoint_follower-13] [INFO] [1796308336.242201666] [linen_bot.waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[waypoint_follower-13] [INFO] [1796308336.243882464] [linen_bot.waypoint_follower]: Waypoint pause duration is set to zero, disabling task executor plugin.
+[lifecycle_manager-17] [INFO] [1796308336.244645501] [linen_bot.lifecycle_manager_navigation]: [34m[1mConfiguring docking_server[0m[0m
+[opennav_docking-16] [INFO] [1796308336.245041534] [linen_bot.docking_server]: Configuring docking_server
+[opennav_docking-16] [INFO] [1796308336.245077864] [linen_bot.docking_server]: Controller frequency set to 50.0000Hz
+[opennav_docking-16] [INFO] [1796308336.304174014] [linen_bot.docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[opennav_docking-16] [WARN] [1796308336.319706004] [linen_bot.docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[opennav_docking-16] [INFO] [1796308336.319778352] [linen_bot.docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[lifecycle_manager-17] [INFO] [1796308336.322509088] [linen_bot.lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-7] [INFO] [1796308336.322828993] [linen_bot.controller_server]: Activating
+[controller_server-7] [INFO] [1796308336.322864652] [linen_bot.local_costmap.local_costmap]: Activating
+[controller_server-7] [INFO] [1796308336.322902865] [linen_bot.local_costmap.local_costmap]: Checking transform
+[controller_server-7] [INFO] [1796308336.322945017] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308336.823034660] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308337.323091117] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308337.823051465] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308338.323128414] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308338.823054593] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[mission_runner.py-4] [INFO] [1796308338.828118660] [linen_bot.mission_runner]: [Linen cart corridor shuttle] ready, waiting for /start_gate/go
+[controller_server-7] [INFO] [1796308339.323113608] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308339.823045404] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[create-1] [INFO] [1796308339.906441358] [linen_bot.spawn_urdf]: Requesting list of world names.
+[create-1] [INFO] [1796308340.057229333] [linen_bot.spawn_urdf]: Waiting messages on topic [robot_description].
+[create-1] [INFO] [1796308340.070642628] [linen_bot.spawn_urdf]: Entity creation successful.
+[INFO] [create-1]: process has finished cleanly [pid 562]
+[controller_server-7] [INFO] [1796308340.323049607] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308340.823044288] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308341.323065263] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308341.823053885] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308342.323035371] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308342.823048888] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308343.323074949] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308343.823139024] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308344.323043700] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308344.823042850] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308345.323019692] [linen_bot.local_costmap.local_costmap]: Timed out waiting for transform from linen_bot/base_footprint to linen_bot/odom to become available, tf error: Invalid frame ID "linen_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[amcl-5] [INFO] [1796308345.735445074] [linen_bot.amcl]: createLaserObject
+[controller_server-7] [INFO] [1796308345.823514746] [linen_bot.local_costmap.local_costmap]: start
+[controller_server-7] [INFO] [1796308346.027538007] [linen_bot.controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308346.148269146] [linen_bot.lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-17] [INFO] [1796308346.149094042] [linen_bot.lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-8] [INFO] [1796308346.150511300] [linen_bot.smoother_server]: Activating
+[smoother_server-8] [INFO] [1796308346.150654168] [linen_bot.smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308346.281177399] [linen_bot.lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-17] [INFO] [1796308346.281283239] [linen_bot.lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-9] [INFO] [1796308346.282600925] [linen_bot.planner_server]: Activating
+[planner_server-9] [INFO] [1796308346.282725296] [linen_bot.global_costmap.global_costmap]: Activating
+[planner_server-9] [INFO] [1796308346.282764446] [linen_bot.global_costmap.global_costmap]: Checking transform
+[planner_server-9] [INFO] [1796308346.282856843] [linen_bot.global_costmap.global_costmap]: Timed out waiting for transform from linen_bot/base_footprint to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796308346.785863059] [linen_bot.global_costmap.global_costmap]: Timed out waiting for transform from linen_bot/base_footprint to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.220000 but the earliest data is at time 0.600000, when looking up transform from frame [linen_bot/base_footprint] to frame [map]
+[planner_server-9] [INFO] [1796308347.282972518] [linen_bot.global_costmap.global_costmap]: Timed out waiting for transform from linen_bot/base_footprint to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.280000 but the earliest data is at time 0.600000, when looking up transform from frame [linen_bot/base_footprint] to frame [map]
+[planner_server-9] [INFO] [1796308347.783061325] [linen_bot.global_costmap.global_costmap]: Timed out waiting for transform from linen_bot/base_footprint to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.380000 but the earliest data is at time 0.600000, when looking up transform from frame [linen_bot/base_footprint] to frame [map]
+[planner_server-9] [INFO] [1796308348.283117415] [linen_bot.global_costmap.global_costmap]: Timed out waiting for transform from linen_bot/base_footprint to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.520000 but the earliest data is at time 0.600000, when looking up transform from frame [linen_bot/base_footprint] to frame [map]
+[planner_server-9] [INFO] [1796308348.793358557] [linen_bot.global_costmap.global_costmap]: start
+[planner_server-9] [INFO] [1796308349.348975727] [linen_bot.planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796308349.352160623] [linen_bot.planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308349.466195561] [linen_bot.lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-17] [INFO] [1796308349.466363416] [linen_bot.lifecycle_manager_navigation]: [34m[1mActivating route_server[0m[0m
+[route_server-10] [INFO] [1796308349.467062233] [linen_bot.route_server]: Activating
+[route_server-10] [INFO] [1796308349.467472243] [linen_bot.route_server]: Creating bond (route_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308349.581276834] [linen_bot.lifecycle_manager_navigation]: Server route_server connected with bond.
+[lifecycle_manager-17] [INFO] [1796308349.581377557] [linen_bot.lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-11] [INFO] [1796308349.582362017] [linen_bot.behavior_server]: Activating
+[behavior_server-11] [INFO] [1796308349.582441801] [linen_bot.behavior_server]: Activating spin
+[behavior_server-11] [INFO] [1796308349.582459124] [linen_bot.behavior_server]: Activating backup
+[behavior_server-11] [INFO] [1796308349.582468611] [linen_bot.behavior_server]: Activating drive_on_heading
+[behavior_server-11] [INFO] [1796308349.582481128] [linen_bot.behavior_server]: Activating wait
+[behavior_server-11] [INFO] [1796308349.582497974] [linen_bot.behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308349.702528340] [linen_bot.lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-17] [INFO] [1796308349.702629809] [linen_bot.lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-14] [INFO] [1796308349.703390663] [linen_bot.velocity_smoother]: Activating
+[velocity_smoother-14] [INFO] [1796308349.703602330] [linen_bot.velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308349.826749628] [linen_bot.lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-17] [INFO] [1796308349.826842339] [linen_bot.lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[collision_monitor-15] [INFO] [1796308349.827946503] [linen_bot.collision_monitor]: Activating
+[collision_monitor-15] [INFO] [1796308349.828015659] [linen_bot.collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308349.938634117] [linen_bot.lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[lifecycle_manager-17] [INFO] [1796308349.938747893] [linen_bot.lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-12] [INFO] [1796308349.939560680] [linen_bot.bt_navigator]: Activating
+[bt_navigator-12] [INFO] [1796308350.241902950] [linen_bot.bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308350.358822420] [linen_bot.lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-17] [INFO] [1796308350.358938320] [linen_bot.lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-13] [INFO] [1796308350.359853757] [linen_bot.waypoint_follower]: Activating
+[waypoint_follower-13] [INFO] [1796308350.359928625] [linen_bot.waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308350.480633343] [linen_bot.lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-17] [INFO] [1796308350.480717438] [linen_bot.lifecycle_manager_navigation]: [34m[1mActivating docking_server[0m[0m
+[opennav_docking-16] [INFO] [1796308350.481744192] [linen_bot.docking_server]: Activating docking_server
+[opennav_docking-16] [INFO] [1796308350.519796572] [linen_bot.docking_server]: Creating bond (docking_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308350.637740383] [linen_bot.lifecycle_manager_navigation]: Server docking_server connected with bond.
+[lifecycle_manager-17] [INFO] [1796308350.637810821] [linen_bot.lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-17] [INFO] [1796308350.637822834] [linen_bot.lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[bt_navigator-12] [INFO] [1796308354.121012451] [linen_bot.bt_navigator]: Begin navigating from current location (-5.00, -17.50) to (-5.00, -14.60)
+[controller_server-7] [INFO] [1796308354.153211124] [linen_bot.controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796308354.153348567] [linen_bot.controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-7] [WARN] [1796308354.153362353] [linen_bot.controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[parameter_bridge-2] [INFO] [1796308354.215956261] [linen_bot.spawn_urdf_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[controller_server-7] [INFO] [1796308355.253892020] [linen_bot.controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796308356.253894309] [linen_bot.controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796308357.253858912] [linen_bot.controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796308358.353930486] [linen_bot.controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796308359.353876097] [linen_bot.controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796308360.353932394] [linen_bot.controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796308361.453898934] [linen_bot.controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796308362.453901530] [linen_bot.controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796308363.453878643] [linen_bot.controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796308364.453887732] [linen_bot.controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796308365.553876361] [linen_bot.controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796308366.553872619] [linen_bot.controller_server]: Passing new path to controller.
+[lifecycle_manager-17] [INFO] [1796308370.438152665] [linen_bot.lifecycle_manager_navigation]: [34m[1mHave not received a heartbeat from collision_monitor.[0m[0m
+[lifecycle_manager-17] [ERROR] [1796308370.438320504] [linen_bot.lifecycle_manager_navigation]: CRITICAL FAILURE: SERVER collision_monitor IS DOWN after not receiving a heartbeat for 4000 ms. Shutting down related nodes.
+[lifecycle_manager-17] [INFO] [1796308370.438443607] [linen_bot.lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[lifecycle_manager-17] [INFO] [1796308370.438457155] [linen_bot.lifecycle_manager_navigation]: [34m[1mResetting managed nodes...[0m[0m
+[lifecycle_manager-17] [INFO] [1796308370.438463337] [linen_bot.lifecycle_manager_navigation]: [34m[1mDeactivating docking_server[0m[0m
+[opennav_docking-16] [INFO] [1796308370.439718775] [linen_bot.docking_server]: Deactivating docking_server
+[opennav_docking-16] [INFO] [1796308370.464666372] [linen_bot.docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308370.579839329] [linen_bot.lifecycle_manager_navigation]: [34m[1mDeactivating waypoint_follower[0m[0m
+[waypoint_follower-13] [INFO] [1796308370.580462566] [linen_bot.waypoint_follower]: Deactivating
+[waypoint_follower-13] [INFO] [1796308370.580596563] [linen_bot.waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308370.696221764] [linen_bot.lifecycle_manager_navigation]: [34m[1mDeactivating bt_navigator[0m[0m
+[bt_navigator-12] [INFO] [1796308370.697085107] [linen_bot.bt_navigator]: Deactivating
+[bt_navigator-12] [WARN] [1796308370.697171099] [linen_bot.bt_navigator]: [navigate_to_pose] [ActionServer] Requested to deactivate server but goal is still executing. Should check if action server is running before deactivating.
+[bt_navigator-12] [ERROR] [1796308370.722444301] [linen_bot.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-12] [WARN] [1796308370.722892789] [linen_bot.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-12] [INFO] [1796308370.723776452] [linen_bot.bt_navigator]: Goal canceled
+[bt_navigator-12] [WARN] [1796308370.723873050] [linen_bot.bt_navigator]: [navigate_to_pose] [ActionServer] Stopping the thread per request.
+[bt_navigator-12] [INFO] [1796308370.724286247] [linen_bot.bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[controller_server-7] [INFO] [1796308370.753946590] [linen_bot.controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-7] [INFO] [1796308370.754068048] [linen_bot.controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-12] [INFO] [1796308370.830670728] [linen_bot.bt_navigator]: Action server is inactive. Rejecting the goal.
+[lifecycle_manager-17] [INFO] [1796308370.841659062] [linen_bot.lifecycle_manager_navigation]: [34m[1mDeactivating collision_monitor[0m[0m
 --- gz.log
-[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-03-12-35-09-234917-10fd1d29ba37-285
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-03-14-32-08-889045-1677518eb766-302
 [INFO] [launch]: Default logging verbosity is set to INFO
-[INFO] [gazebo-1]: process started with pid [290]
-[INFO] [parameter_bridge-2]: process started with pid [291]
-[INFO] [parameter_bridge-3]: process started with pid [293]
-[INFO] [map_server-4]: process started with pid [294]
-[INFO] [lifecycle_manager-5]: process started with pid [295]
-[lifecycle_manager-5] [INFO] [1796301309.746716572] [lifecycle_manager_map_server]: Creating
-[lifecycle_manager-5] [INFO] [1796301309.754954354] [lifecycle_manager_map_server]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
-[map_server-4] [INFO] [1796301309.757049960] [map_server]: 
+[INFO] [gazebo-1]: process started with pid [307]
+[INFO] [parameter_bridge-2]: process started with pid [308]
+[INFO] [parameter_bridge-3]: process started with pid [310]
+[INFO] [map_server-4]: process started with pid [311]
+[INFO] [lifecycle_manager-5]: process started with pid [312]
+[lifecycle_manager-5] [INFO] [1796308329.618173481] [lifecycle_manager_map_server]: Creating
+[parameter_bridge-2] [INFO] [1796308329.620529674] [clock_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1796308329.620550713] [world_pose_bridge]: Creating GZ->ROS Bridge: [/world/hospital_fleets/dynamic_pose/info (gz.msgs.Pose_V) -> /world/hospital_fleets/dynamic_pose/info (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[map_server-4] [INFO] [1796308329.621201051] [map_server]: 
 [map_server-4] 	map_server lifecycle node launched. 
 [map_server-4] 	Waiting on external lifecycle transitions to activate
 [map_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[map_server-4] [INFO] [1796301309.757172629] [map_server]: Creating
-[lifecycle_manager-5] [INFO] [1796301309.757185133] [lifecycle_manager_map_server]: [34m[1mStarting managed nodes bringup...[0m[0m
-[lifecycle_manager-5] [INFO] [1796301309.757214270] [lifecycle_manager_map_server]: [34m[1mConfiguring map_server[0m[0m
-[parameter_bridge-2] [INFO] [1796301309.776752324] [clock_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
-[parameter_bridge-3] [INFO] [1796301309.778847304] [world_pose_bridge]: Creating GZ->ROS Bridge: [/world/hospital_fleets/dynamic_pose/info (gz.msgs.Pose_V) -> /world/hospital_fleets/dynamic_pose/info (tf2_msgs/msg/TFMessage)] (Lazy 0)
-[map_server-4] [INFO] [1796301309.918166883] [map_server]: Configuring
-[map_server-4] [INFO] [1796301309.918289912] [map_io]: Loading yaml file: /ws/install/hospital_fleets/share/hospital_fleets/maps/hospital.yaml
-[map_server-4] [INFO] [1796301309.918810319] [map_io]: resolution: 0.05
-[map_server-4] [INFO] [1796301309.918821986] [map_io]: origin[0]: -15
-[map_server-4] [INFO] [1796301309.918824149] [map_io]: origin[1]: -33
-[map_server-4] [INFO] [1796301309.918827091] [map_io]: origin[2]: 0
-[map_server-4] [INFO] [1796301309.918829220] [map_io]: free_thresh: 0.196
-[map_server-4] [INFO] [1796301309.918831304] [map_io]: occupied_thresh: 0.65
-[map_server-4] [INFO] [1796301309.918835332] [map_io]: mode: trinary
-[map_server-4] [INFO] [1796301309.918838721] [map_io]: negate: 0
-[map_server-4] [INFO] [1796301309.919238147] [map_io]: Loading image_file: /ws/install/hospital_fleets/share/hospital_fleets/maps/hospital.pgm
-[map_server-4] [INFO] [1796301309.932027561] [map_io]: Read map /ws/install/hospital_fleets/share/hospital_fleets/maps/hospital.pgm: 600 X 1100 map @ 0.05 m/cell
-[lifecycle_manager-5] [INFO] [1796301309.939213437] [lifecycle_manager_map_server]: [34m[1mActivating map_server[0m[0m
-[map_server-4] [INFO] [1796301309.939441709] [map_server]: Activating
-[map_server-4] [INFO] [1796301309.940130402] [map_server]: Creating bond (map_server) to lifecycle manager.
+[map_server-4] [INFO] [1796308329.621340474] [map_server]: Creating
+[lifecycle_manager-5] [INFO] [1796308329.634713014] [lifecycle_manager_map_server]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[lifecycle_manager-5] [INFO] [1796308329.705743130] [lifecycle_manager_map_server]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-5] [INFO] [1796308329.705803709] [lifecycle_manager_map_server]: [34m[1mConfiguring map_server[0m[0m
+[map_server-4] [INFO] [1796308329.706447139] [map_server]: Configuring
+[map_server-4] [INFO] [1796308329.706500333] [map_io]: Loading yaml file: /ws/install/hospital_fleets/share/hospital_fleets/maps/hospital.yaml
+[map_server-4] [INFO] [1796308329.709820249] [map_io]: resolution: 0.05
+[map_server-4] [INFO] [1796308329.709861147] [map_io]: origin[0]: -15
+[map_server-4] [INFO] [1796308329.709864171] [map_io]: origin[1]: -33
+[map_server-4] [INFO] [1796308329.709890595] [map_io]: origin[2]: 0
+[map_server-4] [INFO] [1796308329.709895341] [map_io]: free_thresh: 0.196
+[map_server-4] [INFO] [1796308329.709897812] [map_io]: occupied_thresh: 0.65
+[map_server-4] [INFO] [1796308329.709902027] [map_io]: mode: trinary
+[map_server-4] [INFO] [1796308329.709904938] [map_io]: negate: 0
+[map_server-4] [INFO] [1796308329.729208263] [map_io]: Loading image_file: /ws/install/hospital_fleets/share/hospital_fleets/maps/hospital.pgm
+[map_server-4] [INFO] [1796308329.752001004] [map_io]: Read map /ws/install/hospital_fleets/share/hospital_fleets/maps/hospital.pgm: 600 X 1100 map @ 0.05 m/cell
+[lifecycle_manager-5] [INFO] [1796308329.767302669] [lifecycle_manager_map_server]: [34m[1mActivating map_server[0m[0m
+[map_server-4] [INFO] [1796308329.767525577] [map_server]: Activating
+[map_server-4] [INFO] [1796308329.768265023] [map_server]: Creating bond (map_server) to lifecycle manager.
+[lifecycle_manager-5] [INFO] [1796308329.885264188] [lifecycle_manager_map_server]: Server map_server connected with bond.
+[lifecycle_manager-5] [INFO] [1796308329.885328388] [lifecycle_manager_map_server]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-5] [INFO] [1796308329.885334694] [lifecycle_manager_map_server]: [34m[1mCreating bond timer...[0m[0m
 [gazebo-1] QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
-[lifecycle_manager-5] [INFO] [1796301310.046581854] [lifecycle_manager_map_server]: Server map_server connected with bond.
-[lifecycle_manager-5] [INFO] [1796301310.046727877] [lifecycle_manager_map_server]: [34m[1mManaged nodes are active[0m[0m
-[lifecycle_manager-5] [INFO] [1796301310.046739862] [lifecycle_manager_map_server]: [34m[1mCreating bond timer...[0m[0m
 [gazebo-1] [1;33m[Wrn] [LocalCache.cc:104] [0m[1;33mServer directory does not exist [[0m[1;33m/root/.gz/fuel/fuel.gazebosim.org[0m[1;33m][0m
 [gazebo-1] [1;36m[Dbg] [gz.cc:166] [0m[1;36mSubscribing to [[0m[1;36m/gazebo/starting_world[0m[1;36m].[0m[1;36m[0m
 [gazebo-1] [1;36m[Dbg] [gz.cc:168] [0m[1;36mWaiting for a world to be set from the GUI...[0m[1;36m[0m
@@ -493,14 +470,14 @@ exit=0
 [gazebo-1] [1;32m[Msg] [0m[1;32mGazebo Sim Server v[0m[1;32m8.15.0[0m[1;32m[0m
 [gazebo-1] [1;32m[Msg] [0m[1;32mLoading SDF world file[[0m[1;32m/ws/install/hospital_fleets/share/hospital_fleets/worlds/hospital_fleets.world[0m[1;32m].[0m
 [gazebo-1] [1;32m[Msg] [0m[1;32mDownloading model [[0m[1;32mfuel.gazebosim.org/openrobotics/models/sun[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;36m[Dbg] [FuelClient.cc:1968] [0m[1;36mDownloading from a referral link [[0m[1;36mhttps://gz-fuel-resources-production.s3.amazonaws.com/OpenRobotics/0aa70676-89ef-4553-b1a2-464131ad8155/.zips/3.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAS5OHIRKDBY6VUUFF%2F20261203%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261203T123511Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=aa86a593a13cc6fa716d2500730188364ce569e49a6bfd41a86cfbb2efbb1b98[0m[1;36m][0m
+[gazebo-1] [1;36m[Dbg] [FuelClient.cc:1968] [0m[1;36mDownloading from a referral link [[0m[1;36mhttps://gz-fuel-resources-production.s3.amazonaws.com/OpenRobotics/0aa70676-89ef-4553-b1a2-464131ad8155/.zips/3.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAS5OHIRKDBY6VUUFF%2F20261203%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261203T143211Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=92b12b90d4868741a693a14265ed6038ac42db04e7d685408dfa8ac63d12a1ff[0m[1;36m][0m
 [gazebo-1] [1;36m[Dbg] [Zip.cc:180] [0m[1;36mCreated file [[0m[1;36m/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/sun/3/model-1_2.sdf[0m[1;36m][0m[1;36m[0m
 [gazebo-1] [1;36m[Dbg] [Zip.cc:180] [0m[1;36mCreated file [[0m[1;36m/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/sun/3/model-1_3.sdf[0m[1;36m][0m[1;36m[0m
 [gazebo-1] [1;36m[Dbg] [Zip.cc:180] [0m[1;36mCreated file [[0m[1;36m/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/sun/3/model-1_4.sdf[0m[1;36m][0m[1;36m[0m
 [gazebo-1] [1;36m[Dbg] [Zip.cc:180] [0m[1;36mCreated file [[0m[1;36m/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/sun/3/model.config[0m[1;36m][0m[1;36m[0m
 [gazebo-1] [1;36m[Dbg] [Zip.cc:180] [0m[1;36mCreated file [[0m[1;36m/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/sun/3/model.sdf[0m[1;36m][0m[1;36m[0m
 [gazebo-1] [1;32m[Msg] [0m[1;32mDownloading model [[0m[1;32mfuel.gazebosim.org/openrobotics/models/ground%20plane[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;36m[Dbg] [FuelClient.cc:1968] [0m[1;36mDownloading from a referral link [[0m[1;36mhttps://gz-fuel-resources-production.s3.amazonaws.com/OpenRobotics/0e89c80f-c5dd-416f-a365-c776bbf04a3a/.zips/5.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAS5OHIRKDBY6VUUFF%2F20261203%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261203T123513Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=830eb449b7a028fb342c7adc7964c9e781aa3ecdd425d588f69c0de5f071ab0f[0m[1;36m][0m
+[gazebo-1] [1;36m[Dbg] [FuelClient.cc:1968] [0m[1;36mDownloading from a referral link [[0m[1;36mhttps://gz-fuel-resources-production.s3.amazonaws.com/OpenRobotics/0e89c80f-c5dd-416f-a365-c776bbf04a3a/.zips/5.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAS5OHIRKDBY6VUUFF%2F20261203%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261203T143214Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=18d37df9b38acc57cee54df9112702b6344bc2a9bb08139d70650b9fce0754b6[0m[1;36m][0m
 [gazebo-1] [1;36m[Dbg] [Zip.cc:180] [0m[1;36mCreated file [[0m[1;36m/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/ground%20plane/5/model-1_2.sdf[0m[1;36m][0m[1;36m[0m
 [gazebo-1] [1;36m[Dbg] [Zip.cc:180] [0m[1;36mCreated file [[0m[1;36m/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/ground%20plane/5/model-1_3.sdf[0m[1;36m][0m[1;36m[0m
 [gazebo-1] [1;36m[Dbg] [Zip.cc:180] [0m[1;36mCreated file [[0m[1;36m/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/ground%20plane/5/model-1_4.sdf[0m[1;36m][0m[1;36m[0m
@@ -559,15 +536,6 @@ exit=0
 [gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:627] [0m[1;36mCreating PostUpdate worker threads: [0m[1;36m3[0m[1;36m[0m
 [gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m0[0m[1;36m)[0m[1;36m[0m
 [gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m1[0m[1;36m)[0m[1;36m[0m
-[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="medical_bot"]/link[@name="linen_bot/base_footprint"]/sensor[@name="lidar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
-[gazebo-1] [1;32m[Msg] [0m[1;32mDiffDrive subscribing to twist messages on [[0m[1;32m/linen_bot/cmd_vel[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::DiffDrive[0m[1;36m] for entity [[0m[1;36m943[0m[1;36m][0m[1;36m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mOdometryPublisher publishing odometry on [[0m[1;32m/linen_bot/odom[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mOdometryPublisher publishing odometry with covariance on [[0m[1;32m/model/linen_bot/odometry_with_covariance[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mOdometryPublisher publishing Pose_V (TF) on [[0m[1;32m/linen_bot/tf[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::OdometryPublisher[0m[1;36m] for entity [[0m[1;36m943[0m[1;36m][0m[1;36m[0m
-[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::JointStatePublisher[0m[1;36m] for entity [[0m[1;36m943[0m[1;36m][0m[1;36m[0m
-[gazebo-1] [1;36m[Dbg] [UserCommands.cc:1093] [0m[1;36mCreated entity [[0m[1;36m943[0m[1;36m] named [[0m[1;36mlinen_bot[0m[1;36m][0m[1;36m[0m
 [gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
 [gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
 [gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
@@ -915,13 +883,6 @@ exit=0
 [gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
 [gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
 [gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
 [gazebo-1] [1;33m[Wrn] [ColladaLoader.cc:2232] [0m[1;33mUnable to add material[[0m[1;33m][0m
 [gazebo-1] [1;33m[Wrn] [ColladaLoader.cc:2232] [0m[1;33mUnable to add material[[0m[1;33m][0m
 [gazebo-1] [1;33m[Wrn] [ColladaLoader.cc:2232] [0m[1;33mUnable to add material[[0m[1;33m][0m
@@ -938,7 +899,27 @@ exit=0
 [gazebo-1] [1;33m[0m
 [gazebo-1] [1;33m[Wrn] [ColladaLoader.cc:2232] [0m[1;33mUnable to add material[[0m[1;33m][0m
 [gazebo-1] [1;33m[Wrn] [ColladaLoader.cc:2232] [0m[1;33mUnable to add material[[0m[1;33m][0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construc[1;32m[Msg] [0m[1;32mGazebo Sim GUI    v[0m[1;32m8.15.0[0m[1;32m[0m
+[gazebo-1] [1;33m[Wrn] [OBJLoader.cc:91] [0m[1;33mBoth `d` and `Tr` parameters defined for "IVStand". Use the value of `d` for dissolve (line 8 in .mtl.)
+[gazebo-1] Both `d` and `Tr` parameters defined for "Wheels". Use the value of `d` for dissolve (line 22 in .mtl.)[0m
+[gazebo-1] [1;33m[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing scene information on [[0m[1;32m/world/hospital_fleets[0m[1;32m/[0m[1;32mscene/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing graph information on [[0m[1;32m/world/hospital_fleets[0m[1;32m/[0m[1;32mscene/graph[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing full state on [1;32m[Msg] [0m[1;32mGazebo Sim GUI    v[0m[1;32m8.15.0[0m[1;32m[0m
 [gazebo-1] [1;32m[Msg] [0m[1;32mCopied installed config [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/share/gz/gz-sim8/gui/gui.config[0m[1;32m] to default config [[0m[1;32m/root/.gz/sim/8/gui.config[0m[1;32m].[0m[1;32m[0m
 [gazebo-1] [1;36m[Dbg] [Gui.cc:276] [0m[1;36mWaiting for subscribers to [[0m[1;36m/gazebo/starting_world[0m[1;36m]...[0m[1;36m[0m
 [gazebo-1] [1;36m[Dbg] [Application.cc:96] [0m[1;36mInitializing application.[0m[1;36m[0m
@@ -947,9 +928,8 @@ exit=0
 [gazebo-1] [1;36m[GUI] [Dbg] [PathManager.cc:68] [0m[1;36mRequesting resource paths through [[0m[1;36m/gazebo/resource_paths/get[0m[1;36m][0m[1;36m[0m
 [gazebo-1] [1;36m[GUI] [Dbg] [Gui.cc:356] [0m[1;36mGUI requesting list of world names. The server may be busy [0m[1;36mdownloading resources. Please be patient.[0m[1;36m[0m
 [gazebo-1] [1;36m[GUI] [Dbg] [Gui.cc:356] [0m[1;36mGUI requesting list of world names. The server may be busy [0m[1;36mdownloading resources. Please be patient.[0m[1;36m[0m
-[gazebo-1] [1;36m[GUI] [Dbg] [Gui.cc:356] [0m[1;36mGUI requesting list of world names. The server may be busy [0m[1;36mdownloading resources. Please be patient.[0m[1;36m[0m
-[gazebo-1] [1;36m[GUI] [Dbg] [Gui.cc:414] [0m[1;36mRequesting GUI from [[0m[1;36m/world/hospital_fleets/gui/info[GUI] [Dbg] [PathManager.cc:57] [0m[1;36mReceived resource paths.[0m[1;36m[0m
-[gazebo-1] [1;36m/world/hospital_fleets/gui/info[0m[1;36m]...[0m[1;36m[0m
+[gazebo-1] [1;36m[GUI] [Dbg] [PathManager.cc:57] [0m[1;36mReceived resource paths.[0m[1;36m[0m
+[gazebo-1] [1;36m[GUI] [Dbg] [Gui.cc:414] [0m[1;36mRequesting GUI from [[0m[1;36m/world/hospital_fleets/gui/info[0m[1;36m]...[0m[1;36m[0m
 [gazebo-1] [1;36m[GUI] [Dbg] [GuiRunner.cc:149] [0m[1;36mRequesting initial state from [[0m[1;36m/world/hospital_fleets/state[0m[1;36m]...[0m[1;36m[0m
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoading config [[0m[1;32m/root/.gz/sim/8/gui.config[0m[1;32m][0m[1;32m[0m
 [gazebo-1] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mMinimalScene[0m[1;36m][0m[1;36m[0m
@@ -967,12 +947,18 @@ exit=0
 [gazebo-1] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mGzSceneManager[0m[1;36m][0m[1;36m[0m
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mScene Manager[0m[1;32m] to main window[0m[1;32m[0m
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mGzSceneManager[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libGzSceneManager.so[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;33m[Wrn] [OBJLoader.cc:91] [0m[1;33mBoth `d` and `Tr` parameters defined for "IVStand". Use the value of `d` for dissolve (line 8 in .mtl.)
-[gazebo-1] Both `d` and `Tr` parameters defined for "Wheels". Use the value of `d` for dissolve (line 22 in .mtl.)[0m
-[gazebo-1] [1;33m[0m
 [gazebo-1] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mInteractiveViewControl[0m[1;36m][0m[1;36m[0m
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCamera view controller topic advertised on [[0m[1;32m/gui/camera/view_control[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCamera reference visual topic advertised on [[0m[1;32m/gui/camera/view_control/reference_visual[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCamera[[0m[1;32m/world/hospital_fleets[0m[1;32m/[0m[1;32mstate[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing full state (async) on [[0m[1;32m/world/hospital_fleets[0m[1;32m/[0m[1;32mstate_async[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing scene information on [[0m[1;32m/world/hospital_fleets/scene/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing entity deletions on [[0m[1;32m/world/hospital_fleets/scene/deletion[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing state changes on [[0m[1;32m/world/hospital_fleets/state[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing pose messages on [[0m[1;32m/world/hospital_fleets[0m[1;32m/[0m[1;32mpose/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing dynamic pose messages on [[0m[1;32m/world/hospital_fleets[0m[1;32m/[0m[1;32mdynamic_pose/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;36m[Dbg] [EntityComponentManager.cc:1710] [0m[1;36mUpdated state thread iterators: [0m[1;36m12[0m[1;36m threads processing around [0m[1;36m79[0m[1;36m entities each.[0m[1;36m[0m
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="medical_bot"]/link[@name="linen_bot/base_footprint"]/sensor[@name="lidar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1]  reference visual topic advertised on [[0m[1;32m/gui/camera/view_control/reference_visual[0m[1;32m][0m[1;32m[0m
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCamera view control sensitivity advertised on [[0m[1;32m/gui/camera/view_control/sensitivity[0m[1;32m][0m[1;32m[0m
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mInteractive view control[0m[1;32m] to main window[0m[1;32m[0m
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mInteractiveViewControl[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libInteractiveViewControl.so[0m[1;32m][0m[1;32m[0m
@@ -998,30 +984,7 @@ exit=0
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView joints service on [[0m[1;32m/gui/view/joints[0m[1;32m][0m[1;32m[0m
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView frames service on [[0m[1;32m/gui/view/frames[0m[1;32m][0m[1;32m[0m
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mVisualization capabilities[0m[1;32m] to main window[0m[1;32m[0m
-[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mVisualizationCapabilities[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vet the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
-[gazebo-1] [1;36m[Dbg] [Sensors.cc:953] [0m[1;36mInitialization needed[0m[1;36m[0m
-[gazebo-1] [1;36m[Dbg] [Sensors.cc:349] [0m[1;36mInitializing render context[0m[1;36m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mLoading plugin [[0m[1;32mgz-rendering-ogre2[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mServing scene information on [[0m[1;32m/world/hospital_fleets[0m[1;32m/[0m[1;32mscene/info[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mServing graph information on [[0m[1;32m/world/hospital_fleets[0m[1;32m/[0m[1;32mscene/graph[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mServing full state on [[0m[1;32m/world/hospital_fleets[0m[1;32m/[0m[1;32mstate[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mServing full state (async) on [[0m[1;32m/world/hospital_fleets[0m[1;32m/[0m[1;32mstate_async[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing scene information on [[0m[1;32m/world/hospital_fleets/scene/info[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing entity deletions on [[0m[1;32m/world/hospital_fleets/scene/deletion[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing state changes on [[0m[1;32m/world/hospital_fleets/state[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing pose messages on [[0m[1;32m/world/hospital_fleets[0m[1;32m/[0m[1;32mpose/info[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing dynamic pose messages on [[0m[1;32m/world/hospital_fleets[0m[1;32m/[0m[1;32mdynamic_pose/info[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;36m[Dbg] [EntityComponentManager.cc:1710] [0m[1;36mUpdated state thread iterators: [0m[1;36m12[0m[1;36m threads processing around [0m[1;36m81[0m[1;36m entities each.[0m[1;36m[0m
-[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36m[Dbg] [SimulationRunner.cc:654] Exiting postupdate worker thread ([0m[1;36mExiting postupdate worker thread ([0m[1;36m1[0m[1;36m1[0m[1;36m0[0m[1;36m)[0m[1;36m)x[0m[1;36m[0m
-[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:627] [0m[1;36mCreating PostUpdate worker threads: [0m[1;36m6[0m[1;36m[0m
-[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thndor/lib/gz-sim-8/plugins/gui/libVisualizationCapabilities.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mVisualizationCapabilities[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libVisualizationCapabilities.so[0m[1;32m][0m[1;32m[0m
 [gazebo-1] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mWorldControl[0m[1;36m][0m[1;36m[0m
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mUsing world control service [[0m[1;32m/world/hospital_fleets/control[0m[1;32m][0m[1;32m[0m
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mListening to stats on [[0m[1;32m/world/hospital_fleets/stats[0m[1;32m][0m[1;32m[0m
@@ -1050,15 +1013,6 @@ exit=0
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mCopyPaste[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libCopyPaste.so[0m[1;32m][0m[1;32m[0m
 [gazebo-1] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mComponentInspector[0m[1;36m][0m[1;36m[0m
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mComponent inspector[0m[1;32m] to main window[0m[1;32m[0m
-[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mComponentInspector[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libComponentInspector.so[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mEntityTree[0m[1;36m][0m[1;36m[0m
-[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCurrently tracking topic on [[0m[1;32m/gui/currently_tracked[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mEntity tree[0m[1;32m] to main window[0m[1;32m[0m
-[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mEntityTree[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libEntityTree.so[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;36m[GUI] [Dbg] [Application.cc:398] [0m[1;36mLoading window config[0m[1;36m[0m
-[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mUsing server control service [[0m[1;32m/server_control[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;36m[GUI] [Dbg] [Application.cc:671] [0m[1;36mApplying config[0m[1;36m[0m
-[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="medical_bot"]/link[@name="linen_bot/base_footprint"]/sensor[@name="lidar"]/gz_frame_id:<data-string>:L213]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
 [gazebo-1] [1;31m[Err] [SystemPaths.cc:526] [0m[1;31mCould not resolve file [[0m[1;31m../../../../photos/PortraitA_01.jpg[0m[1;31m][0m[1;31m[0m
 [gazebo-1] [1;31m[Err] [Material.cc:176] [0m[1;31mUnable to find texture [[0m[1;31m../../../../photos/PortraitA_01.jpg[0m[1;31m] as a locally cached texture or in path [[0m[1;31m/ws/install/aws_robomaker_hospital_world/share/aws_robomaker_hospital_world/models/aws_robomaker_residential_PortraitA_01/meshes[0m[1;31m][0m
 [gazebo-1] [1;31m[Err] [SystemPaths.cc:526] [0m[1;31mCould not resolve file [[0m[1;31m../../../../photos/PortraitD_02.jpg[0m[1;31m][0m[1;31m[0m
@@ -1069,3 +1023,88 @@ exit=0
 [gazebo-1] [1;31m[Err] [Material.cc:176] [0m[1;31mUnable to find texture [[0m[1;31m../../../../photos/PortraitD_01.jpg[0m[1;31m] as a locally cached texture or in path [[0m[1;31m/ws/install/aws_robomaker_hospital_world/share/aws_robomaker_hospital_world/models/aws_robomaker_residential_PortraitD_01/meshes[0m[1;31m][0m
 [gazebo-1] [1;31m[Err] [SystemPaths.cc:526] [0m[1;31mCould not resolve file [[0m[1;31m../../../../photos/PortraitE_02.jpg[0m[1;31m][0m[1;31m[0m
 [gazebo-1] [1;31m[Err] [Material.cc:176] [0m[1;31mUnable to find texture [[0m[1;31m../../../../photos/PortraitE_02.jpg[0m[1;31m] as a locally cached texture or in path [[0m[1;31m/ws/install/aws_robomaker_hospital_world/share/aws_robomaker_hospital_world/models/aws_robomaker_residential_PortraitE_02/meshes[0m[1;31m][0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/WorldStats/WorldStats.qml:53:3: QML RowLayout: Binding loop detected for property "x"[0m[1;33m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1293] [0m[1;31m Unable to create the rendering window: [0m[1;31mOGRE EXCEPTION(3:RenderingAPIException): Invalid parentWindowHandle (wrong server or screen) in GLXWindow::create at ./.obj-x86_64-linux-gnu/gz_ogre_next_vendor-prefix/src/gz_ogre_next_vendor/RenderSystems/GL3Plus/src/windowing/GLX/OgreGLXWindow.cpp (line 276)[0m[1;31m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1293] [0m[1;31m Unable to create the rendering window: [0m[1;31mOGRE EXCEPTION(3:RenderingAPIException): Invalid parentWindowHandle (wrong server or screen) in GLXWindow::create at ./.obj-x86_64-linux-gnu/gz_ogre_next_vendor-prefix/src/gz_ogre_next_vendor/RenderSystems/GL3Plus/src/windowing/GLX/OgreGLXWindow.cpp (line 276)[0m[1;31m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1293] [0m[1;31m Unable to create the rendering window: [0m[1;31mOGRE EXCEPTION(3:RenderingAPIException): Invalid parentWindowHandle (wrong server or screen) in GLXWindow::create at ./.obj-x86_64-linux-gnu/gz_ogre_next_vendor-prefix/src/gz_ogre_next_vendor/RenderSystems/GL3Plus/src/windowing/GLX/OgreGLXWindow.cpp (line 276)[0m[1;31m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1293] [0m[1;31m Unable to create the rendering window: [0m[1;31mOGRE EXCEPTION(3:RenderingAPIException): Invalid parentWindowHandle (wrong server or screen) in GLXWindow::create at ./.obj-x86_64-linux-gnu/gz_ogre_next_vendor-prefix/src/gz_ogre_next_vendor/RenderSystems/GL3Plus/src/windowing/GLX/OgreGLXWindow.cpp (line 276)[0m[1;31m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1293] [0m[1;31m Unable to create the rendering window: [0m[1;31mOGRE EXCEPTION(3:RenderingAPIException): Invalid parentWindowHandle (wrong server or screen) in GLXWindow::create at ./.obj-x86_64-linux-gnu/gz_ogre_next_vendor-prefix/src/gz_ogre_next_vendor/RenderSystems/GL3Plus/src/windowing/GLX/OgreGLXWindow.cpp (line 276)[0m[1;31m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1293] [0m[1;31m Unable to create the rendering window: [0m[1;31mOGRE EXCEPTION(3:RenderingAPIException): Invalid parentWindowHandle (wrong server or screen) in GLXWindow::create at ./.obj-x86_64-linux-gnu/gz_ogre_next_vendor-prefix/src/gz_ogre_next_vendor/RenderSystems/GL3Plus/src/windowing/GLX/OgreGLXWindow.cpp (line 276)[0m[1;31m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1293] [0m[1;31m Unable to create the rendering window: [0m[1;31mOGRE EXCEPTION(3:RenderingAPIException): Invalid parentWindowHandle (wrong server or screen) in GLXWindow::create at ./.obj-x86_64-linux-gnu/gz_ogre_next_vendor-prefix/src/gz_ogre_next_vendor/RenderSystems/GL3Plus/src/windowing/GLX/OgreGLXWindow.cpp (line 276)[0m[1;31m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1293] [0m[1;31m Unable to create the rendering window: [0m[1;31mOGRE EXCEPTION(3:RenderingAPIException): Invalid parentWindowHandle (wrong server or screen) in GLXWindow::create at ./.obj-x86_64-linux-gnu/gz_ogre_next_vendor-prefix/src/gz_ogre_next_vendor/RenderSystems/GL3Plus/src/windowing/GLX/OgreGLXWindow.cpp (line 276)[0m[1;31m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1293] [0m[1;31m Unable to create the rendering window: [0m[1;31mOGRE EXCEPTION(3:RenderingAPIException): Invalid parentWindowHandle (wrong server or screen) in GLXWindow::create at ./.obj-x86_64-linux-gnu/gz_ogre_next_vendor-prefix/src/gz_ogre_next_vendor/RenderSystems/GL3Plus/src/windowing/GLX/OgreGLXWindow.cpp (line 276)[0m[1;31m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1293] [0m[1;31m Unable to create the rendering window: [0m[1;31mOGRE EXCEPTION(3:RenderingAPIException): Invalid parentWindowHandle (wrong server or screen) in GLXWindow::create at ./.obj-x86_64-linux-gnu/gz_ogre_next_vendor-prefix/src/gz_ogre_next_vendor/RenderSystems/GL3Plus/src/windowing/GLX/OgreGLXWindow.cpp (line 276)[0m[1;31m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1301] [0m[1;31mUnable to create the rendering window after [[0m[1;31m11[0m[1;31m] attempts.[0m[1;31m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1183] [0m[1;31mFailed to create dummy render window.[0m[1;31m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1184] [0m[1;31mPlease see the troubleshooting page for possible fixes: [0m[1;31mhttps://gazebosim.org/docs/fortress/troubleshooting[0m[1;31m[0m
+[gazebo-1] Stack trace (most recent call last):
+[gazebo-1] #31   Object "/opt/ros/jazzy/opt/gz_sim_vendor/lib/libgz-sim8-gui.so.8", at 0x7f21580f8bc0, in gz::sim::v8::gui::runGui(int&, char**, char const*, char const*, int, char const*, char const*)
+[gazebo-1] #30   Object "/lib/x86_64-linux-gnu/libQt5Core.so.5", at 0x7f21571be3e7, in QCoreApplication::exec()
+[gazebo-1] #29   Object "/lib/x86_64-linux-gnu/libQt5Core.so.5", at 0x7f21571b5a7a, in QEventLoop::exec(QFlags<QEventLoop::ProcessEventsFlag>)
+[gazebo-1] #28   Object "/lib/x86_64-linux-gnu/libQt5Core.so.5", at 0x7f2157214278, in QEventDispatcherGlib::processEvents(QFlags<QEventLoop::ProcessEventsFlag>)
+[gazebo-1] #27   Object "/lib/x86_64-linux-gnu/libglib-2.0.so.0", at 0x7f2154309ad2, in g_main_context_iteration
+[gazebo-1] #26   Object "/lib/x86_64-linux-gnu/libglib-2.0.so.0", at 0x7f2154369bf6, in 
+[gazebo-1] #25   Object "/lib/x86_64-linux-gnu/libglib-2.0.so.0", at 0x7f215430a634, in 
+[gazebo-1] #24   Object "/lib/x86_64-linux-gnu/libQt5Core.so.5", at 0x7f2157214c0e, in 
+[gazebo-1] #23   Object "/lib/x86_64-linux-gnu/libQt5Core.so.5", at 0x7f21571ba94a, in QCoreApplicationPrivate::sendPostedEvents(QObject*, int, QThreadData*)
+[gazebo-1] #22   Object "/lib/x86_64-linux-gnu/libQt5Core.so.5", at 0x7f21571b7117, in QCoreApplication::notifyInternal2(QObject*, QEvent*)
+[gazebo-1] #21   Object "/lib/x86_64-linux-gnu/libQt5Widgets.so.5", at 0x7f21568f2d44, in QApplicationPrivate::notify_helper(QObject*, QEvent*)
+[gazebo-1] #20   Object "/lib/x86_64-linux-gnu/libQt5Core.so.5", at 0x7f21571e5342, in QObject::event(QEvent*)
+[gazebo-1] #19   Object "/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libMinimalScene.so", at 0x7f212832c224, in gz::gui::plugins::RenderWindowItem::Ready()
+[gazebo-1] #18   Object "/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libMinimalScene.so", at 0x7f212832beb4, in gz::gui::plugins::RenderThread::Initialize[abi:cxx11]()
+[gazebo-1] #17   Object "/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libMinimalScene.so", at 0x7f212833c1df, in gz::gui::plugins::RenderThreadRhiOpenGL::Initialize[abi:cxx11]()
+[gazebo-1] #16   Object "/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libMinimalScene.so", at 0x7f2128330ac9, in gz::gui::plugins::GzRenderer::Initialize[abi:cxx11](gz::gui::plugins::RenderThreadRhi&)
+[gazebo-1] #15   Object "/opt/ros/jazzy/opt/gz_rendering_vendor/lib/libgz-rendering8.so.8", at 0x7f21282c5d22, in gz::rendering::v8::RenderEngineManager::Engine(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+[gazebo-1] #14   Object "/opt/ros/jazzy/opt/gz_rendering_vendor/lib/libgz-rendering8.so.8", at 0x7f21282c5a74, in gz::rendering::v8::RenderEngineManagerPrivate::Engine(EngineInfo, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+[gazebo-1] #13   Object "/opt/ros/jazzy/opt/gz_rendering_vendor/lib/libgz-rendering8.so.8", at 0x7f21282cde7f, in gz::rendering::v8::BaseRenderEngine::Init()
+[gazebo-1] #12   Object "/opt/ros/jazzy/opt/gz_rendering_vendor/lib/gz-rendering-8/engine-plugins/libgz-rendering-ogre2.so", at 0x7f208136ca26, in gz::rendering::v8::Ogre2RenderEngine::InitImpl()
+[gazebo-1] #11   Object "/opt/ros/jazzy/opt/gz_rendering_vendor/lib/gz-rendering-8/engine-plugins/libgz-rendering-ogre2.so", at 0x7f208136f80b, in gz::rendering::v8::Ogre2RenderEngine::InitAttempt()
+[gazebo-1] #10   Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/libOgreNextMain.so.2.3.3", at 0x7f2080ed27bf, in Ogre::ResourceGroupManager::initialiseAllResourceGroups(bool)
+[gazebo-1] #9    Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/libOgreNextMain.so.2.3.3", at 0x7f2080ed1e43, in Ogre::ResourceGroupManager::parseResourceGroupScripts(Ogre::ResourceGroupManager::ResourceGroup*)
+[gazebo-1] #8    Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/libOgreNextMain.so.2.3.3", at 0x7f2080f13acc, in Ogre::ScriptCompilerManager::parseScript(Ogre::SharedPtr<Ogre::DataStream>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+[gazebo-1] #7    Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/libOgreNextMain.so.2.3.3", at 0x7f2080f0c564, in Ogre::ScriptCompiler::compile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+[gazebo-1] #6    Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/libOgreNextMain.so.2.3.3", at 0x7f2080f0c29b, in Ogre::ScriptCompiler::compile(Ogre::SharedPtr<std::__cxx11::list<Ogre::SharedPtr<Ogre::ConcreteNode>, Ogre::STLAllocator<Ogre::SharedPtr<Ogre::ConcreteNode>, Ogre::CategorisedAllocPolicy<(Ogre::MemoryCategory)0> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+[gazebo-1] #5    Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/libOgreNextMain.so.2.3.3", at 0x7f2080f1e483, in Ogre::MaterialTranslator::translate(Ogre::ScriptCompiler*, Ogre::SharedPtr<Ogre::AbstractNode> const&)
+[gazebo-1] #4    Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/libOgreNextMain.so.2.3.3", at 0x7f2080f1f362, in Ogre::TechniqueTranslator::translate(Ogre::ScriptCompiler*, Ogre::SharedPtr<Ogre::AbstractNode> const&)
+[gazebo-1] #3    Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/libOgreNextMain.so.2.3.3", at 0x7f2080f21c76, in Ogre::PassTranslator::translate(Ogre::ScriptCompiler*, Ogre::SharedPtr<Ogre::AbstractNode> const&)
+[gazebo-1] #2    Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/libOgreNextMain.so.2.3.3", at 0x7f2080f932d6, in Ogre::Technique::createPass()
+[gazebo-1] #1    Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/libOgreNextMain.so.2.3.3", at 0x7f2080e8dcaf, in Ogre::Pass::Pass(Ogre::Technique*, unsigned short)
+[gazebo-1] #0    Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/libOgreNextMain.so.2.3.3", at 0x7f2080dbd9e6, in Ogre::Hlms::createDatablock(Ogre::IdString, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, Ogre::HlmsMacroblock const&, Ogre::HlmsBlendblock const&, std::vector<std::pair<Ogre::IdString, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, Ogre::STLAllocator<std::pair<Ogre::IdString, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, Ogre::CategorisedAllocPolicy<(Ogre::MemoryCategory)0> > > const&, bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+[gazebo-1] Segmentation fault (Address not mapped to object [0x220])
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mComponentInspector[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libComponentIn[1;32m[Msg] [0m[1;32mDiffDrive subscribing to twist messages on [[0m[1;32m/linen_bot/cmd_vel[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::DiffDrive[0m[1;36m] for entity [[0m[1;36m943[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mOdometryPublisher publishing odometry on [[0m[1;32m/linen_bot/odom[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mOdometryPublisher publishing odometry with covariance on [[0m[1;32m/model/linen_bot/odometry_with_covariance[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mOdometryPublisher publishing Pose_V (TF) on [[0m[1;32m/linen_bot/tf[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::OdometryPublisher[0m[1;36m] for entity [[0m[1;36m943[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::JointStatePublisher[0m[1;36m] for entity [[0m[1;36m943[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [UserCommands.cc:1093] [0m[1;36mCreated entity [[0m[1;36m943[0m[1;36m] named [[0m[1;36mlinen_bot[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:953] [0m[1;36mInitialization needed[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:349] [0m[1;36mInitializing render context[0m[1;36m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoading plugin [[0m[1;32mgz-rendering-ogre2[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m0[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m1[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:627] [0m[1;36mCreating PostUpdate worker threads: [0m[1;36m6[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m0[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m1[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m2[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m3[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m4[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [RenderUtil.cc:2646] [0m[1;36mCreate scene [[0m[1;36mscene[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:391] [0m[1;36mRendering Thread initialized[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:953] [0m[1;36mInitialization needed[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Lidar.cc:139] [0m[1;36mLaser scans for [[0m[1;36mlinen_bot::linen_bot/base_footprint::lidar[0m[1;36m] advertised on [[0m[1;36m/linen_bot/scan[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [GpuLidarSensor.cc:164] [0m[1;36mLidar points for [[0m[1;36mlinen_bot::linen_bot/base_footprint::lidar[0m[1;36m] advertised on [[0m[1;36m/linen_bot/scan/points[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SignalHandler.cc:142] [0m[1;36mReceived signal[[0m[1;36m2[0m[1;36m].[0m
+[gazebo-1] [1;36m[Dbg] [ServerPrivate.cc:122] [0m[1;36mServer received signal[[0m[1;36m2[0m[1;36m][0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:565] [0m[1;36mSensorsPrivate::Stop[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:551] [0m[1;36mSensorsPrivate::RenderThread stopped[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [gz.cc:434] [0m[1;36mShutting down gz-sim-server[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m3[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m[Dbg] [SimulationRunner.cc:654] 0[0m[1;36m)[0m[1;36m[Dbg] [SimulationRunner.cc:654] [Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m2[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m
+[gazebo-1] [Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m4[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36mExiting postupdate worker thread ([0m[1;36m1[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:565] [0m[1;36mSensorsPrivate::Stop[0m[1;36m[0m
+[INFO] [gazebo-1]: process has finished cleanly [pid 307]

@@ -11,24 +11,27 @@ Starting >>> aws_robomaker_hospital_world
 [Processing: aws_robomaker_hospital_world]
 [Processing: aws_robomaker_hospital_world]
 [Processing: aws_robomaker_hospital_world]
-Finished <<< aws_robomaker_hospital_world [1min 52s]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+[Processing: aws_robomaker_hospital_world]
+Finished <<< aws_robomaker_hospital_world [3min 22s]
 Starting >>> hospital_fleets
-Finished <<< hospital_fleets [0.75s]
+Finished <<< hospital_fleets [0.64s]
 
-Summary: 2 packages finished [1min 52s]
+Summary: 2 packages finished [3min 23s]
 $ source /opt/ros/jazzy/setup.bash && source /ws/install/setup.bash && xvfb-run -a ros2 launch /repo/src/hospital_fleets/hospital_sim.launch.xml > /out/gz.log 2>&1
 exit=0
 $ sleep 5; pgrep -f 'gz sim'
 exit=0
-289
-291
+288
+290
+368
 369
-370
-$ source /opt/ros/jazzy/setup.bash && source /ws/install/setup.bash && ros2 run ros_gz_bridge parameter_bridge /clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock > /out/bridge.log 2>&1
+$ source /opt/ros/jazzy/setup.bash && source /ws/install/setup.bash && for i in $(seq 20); do ros2 topic info /clock 2>/dev/null | grep -Eq 'Publisher count: [1-9]' && exit 0; sleep 1; done; exit 1
 exit=0
 $ source /opt/ros/jazzy/setup.bash && source /ws/install/setup.bash && ros2 launch /out/verify.launch.xml > /out/launch.log 2>&1
 exit=0
-$ source /opt/ros/jazzy/setup.bash && source /ws/install/setup.bash && for i in $(seq 30); do ros2 node list 2>/dev/null | grep -v doctor_ros_probe | grep -q . && break; sleep 1; done; sleep 3; ros2 node list
+$ source /opt/ros/jazzy/setup.bash && source /ws/install/setup.bash && for i in $(seq 30); do ros2 node list 2>/dev/null | grep -v doctor_ros_probe | grep -q . && break; sleep 1; done; for i in $(seq 90); do listed=$(ros2 node list 2>/dev/null); if printf "%s\n" "$listed" | grep -qxF /map_server && printf "%s\n" "$listed" | grep -qxF /meal_bot/amcl && printf "%s\n" "$listed" | grep -qxF /meal_bot/bt_navigator && printf "%s\n" "$listed" | grep -qxF /meal_bot/mission_runner && printf "%s\n" "$listed" | grep -qxF /meal_bot/robot_state_publisher; then break; fi; sleep 1; done; sleep 3; ros2 node list
 exit=0
 /clock_bridge
 /lifecycle_manager_map_server
@@ -50,13 +53,11 @@ exit=0
 /meal_bot/robot_state_publisher
 /meal_bot/route_server
 /meal_bot/smoother_server
-/meal_bot/spawn_urdf
 /meal_bot/spawn_urdf_bridge
-/meal_bot/transform_listener_impl_55d2174e9180
-/meal_bot/transform_listener_impl_55d8e15249f0
+/meal_bot/transform_listener_impl_5556cfbb3700
+/meal_bot/transform_listener_impl_55838580fe40
 /meal_bot/velocity_smoother
 /meal_bot/waypoint_follower
-/ros_gz_bridge
 /world_pose_bridge
 $ source /opt/ros/jazzy/setup.bash && source /ws/install/setup.bash && python3 /out/ros2_probe.py graph --out /out/graph.json
 exit=0
@@ -64,317 +65,373 @@ $ source /opt/ros/jazzy/setup.bash && source /ws/install/setup.bash && timeout 1
 exit=0
 $ source /opt/ros/jazzy/setup.bash && source /ws/install/setup.bash && timeout 60 bash -c 'until gz topic -l 2>/dev/null | grep -Eqi "scan|lidar|laser"; do sleep 2; done'
 exit=0
-$ source /opt/ros/jazzy/setup.bash && source /ws/install/setup.bash && python3 /out/ros2_probe.py navigate --goals /out/goals.json --out /out/navigation.json --odom /meal_bot/odom --action /meal_bot/navigate_to_pose
+$ source /opt/ros/jazzy/setup.bash && source /ws/install/setup.bash && python3 /out/ros2_probe.py navigate --goals /out/goals.json --out /out/navigation.json --base-frame meal_bot/base_footprint --pose-topic /meal_bot/amcl_pose --pose-timeout 90 --odom /meal_bot/odom --action /meal_bot/navigate_to_pose
 exit=0
 --- launch.log
-[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-03-12-37-50-870329-ee1ae3afaca0-489
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-03-14-36-45-464726-080374ebb832-522
 [INFO] [launch]: Default logging verbosity is set to INFO
-[INFO] [create-1]: process started with pid [553]
-[INFO] [parameter_bridge-2]: process started with pid [554]
-[INFO] [robot_state_publisher-3]: process started with pid [555]
-[INFO] [mission_runner.py-4]: process started with pid [556]
-[INFO] [amcl-5]: process started with pid [557]
-[INFO] [lifecycle_manager-6]: process started with pid [558]
-[INFO] [controller_server-7]: process started with pid [559]
-[INFO] [smoother_server-8]: process started with pid [560]
-[INFO] [planner_server-9]: process started with pid [561]
-[INFO] [route_server-10]: process started with pid [562]
-[INFO] [behavior_server-11]: process started with pid [563]
-[INFO] [bt_navigator-12]: process started with pid [564]
-[INFO] [waypoint_follower-13]: process started with pid [566]
-[INFO] [velocity_smoother-14]: process started with pid [632]
-[INFO] [collision_monitor-15]: process started with pid [643]
-[INFO] [opennav_docking-16]: process started with pid [649]
-[INFO] [lifecycle_manager-17]: process started with pid [683]
-[robot_state_publisher-3] [INFO] [1796301471.910341566] [meal_bot.robot_state_publisher]: Robot initialized
-[create-1] [INFO] [1796301471.944180230] [meal_bot.spawn_urdf]: Requesting list of world names.
-[planner_server-9] [INFO] [1796301471.954268878] [meal_bot.planner_server]: 
-[planner_server-9] 	planner_server lifecycle node launched. 
-[planner_server-9] 	Waiting on external lifecycle transitions to activate
-[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[planner_server-9] [INFO] [1796301471.956264629] [meal_bot.planner_server]: Creating
-[lifecycle_manager-6] [INFO] [1796301471.957395820] [meal_bot.lifecycle_manager_amcl]: Creating
-[bt_navigator-12] [INFO] [1796301472.035908368] [meal_bot.bt_navigator]: 
-[bt_navigator-12] 	bt_navigator lifecycle node launched. 
-[bt_navigator-12] 	Waiting on external lifecycle transitions to activate
-[bt_navigator-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[bt_navigator-12] [INFO] [1796301472.037746666] [meal_bot.bt_navigator]: Creating
-[smoother_server-8] [INFO] [1796301472.039279237] [meal_bot.smoother_server]: 
-[smoother_server-8] 	smoother_server lifecycle node launched. 
-[smoother_server-8] 	Waiting on external lifecycle transitions to activate
-[smoother_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[smoother_server-8] [INFO] [1796301472.044808875] [meal_bot.smoother_server]: Creating smoother server
-[lifecycle_manager-17] [INFO] [1796301472.345275897] [meal_bot.lifecycle_manager_navigation]: Creating
-[waypoint_follower-13] [INFO] [1796301472.346677639] [meal_bot.waypoint_follower]: 
-[waypoint_follower-13] 	waypoint_follower lifecycle node launched. 
-[waypoint_follower-13] 	Waiting on external lifecycle transitions to activate
-[waypoint_follower-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[waypoint_follower-13] [INFO] [1796301472.347861391] [meal_bot.waypoint_follower]: Creating
-[lifecycle_manager-17] [INFO] [1796301472.352549755] [meal_bot.lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
-[route_server-10] [INFO] [1796301472.358352793] [meal_bot.route_server]: 
+[INFO] [create-1]: process started with pid [545]
+[INFO] [parameter_bridge-2]: process started with pid [546]
+[INFO] [robot_state_publisher-3]: process started with pid [547]
+[INFO] [mission_runner.py-4]: process started with pid [548]
+[INFO] [amcl-5]: process started with pid [549]
+[INFO] [lifecycle_manager-6]: process started with pid [550]
+[INFO] [controller_server-7]: process started with pid [551]
+[INFO] [smoother_server-8]: process started with pid [552]
+[INFO] [planner_server-9]: process started with pid [553]
+[INFO] [route_server-10]: process started with pid [554]
+[INFO] [behavior_server-11]: process started with pid [555]
+[INFO] [bt_navigator-12]: process started with pid [556]
+[INFO] [waypoint_follower-13]: process started with pid [563]
+[INFO] [velocity_smoother-14]: process started with pid [712]
+[INFO] [collision_monitor-15]: process started with pid [726]
+[INFO] [opennav_docking-16]: process started with pid [731]
+[INFO] [lifecycle_manager-17]: process started with pid [733]
+[create-1] [INFO] [1796308606.282422711] [meal_bot.spawn_urdf]: Requesting list of world names.
+[lifecycle_manager-6] [INFO] [1796308606.324712167] [meal_bot.lifecycle_manager_amcl]: Creating
+[robot_state_publisher-3] [INFO] [1796308606.331257537] [meal_bot.robot_state_publisher]: Robot initialized
+[route_server-10] [INFO] [1796308606.345509306] [meal_bot.route_server]: 
 [route_server-10] 	route_server lifecycle node launched. 
 [route_server-10] 	Waiting on external lifecycle transitions to activate
 [route_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[lifecycle_manager-6] [INFO] [1796301472.438798755] [meal_bot.lifecycle_manager_amcl]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
-[amcl-5] [INFO] [1796301472.454937573] [meal_bot.amcl]: 
-[amcl-5] 	amcl lifecycle node launched. 
-[amcl-5] 	Waiting on external lifecycle transitions to activate
-[amcl-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[amcl-5] [INFO] [1796301472.455601120] [meal_bot.amcl]: Creating
-[controller_server-7] [INFO] [1796301472.471810583] [meal_bot.controller_server]: 
-[controller_server-7] 	controller_server lifecycle node launched. 
-[controller_server-7] 	Waiting on external lifecycle transitions to activate
-[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[lifecycle_manager-6] [INFO] [1796301472.472707527] [meal_bot.lifecycle_manager_amcl]: [34m[1mStarting managed nodes bringup...[0m[0m
-[lifecycle_manager-6] [INFO] [1796301472.472787947] [meal_bot.lifecycle_manager_amcl]: [34m[1mConfiguring amcl[0m[0m
-[controller_server-7] [INFO] [1796301472.493820720] [meal_bot.controller_server]: Creating controller server
-[opennav_docking-16] [INFO] [1796301472.517386627] [meal_bot.docking_server]: 
-[opennav_docking-16] 	docking_server lifecycle node launched. 
-[opennav_docking-16] 	Waiting on external lifecycle transitions to activate
-[opennav_docking-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[opennav_docking-16] [INFO] [1796301472.517750621] [meal_bot.docking_server]: Creating docking_server
-[collision_monitor-15] [INFO] [1796301472.586343400] [meal_bot.collision_monitor]: 
-[collision_monitor-15] 	collision_monitor lifecycle node launched. 
-[collision_monitor-15] 	Waiting on external lifecycle transitions to activate
-[collision_monitor-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[velocity_smoother-14] [INFO] [1796301472.615270412] [meal_bot.velocity_smoother]: 
-[velocity_smoother-14] 	velocity_smoother lifecycle node launched. 
-[velocity_smoother-14] 	Waiting on external lifecycle transitions to activate
-[velocity_smoother-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[controller_server-7] [INFO] [1796301472.618957874] [meal_bot.local_costmap.local_costmap]: 
-[controller_server-7] 	local_costmap lifecycle node launched. 
-[controller_server-7] 	Waiting on external lifecycle transitions to activate
-[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[controller_server-7] [INFO] [1796301472.623849925] [meal_bot.local_costmap.local_costmap]: Creating Costmap
-[behavior_server-11] [INFO] [1796301472.656031660] [meal_bot.behavior_server]: 
+[lifecycle_manager-6] [INFO] [1796308606.365766373] [meal_bot.lifecycle_manager_amcl]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[planner_server-9] [INFO] [1796308606.370722867] [meal_bot.planner_server]: 
+[planner_server-9] 	planner_server lifecycle node launched. 
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1796308606.391506054] [meal_bot.planner_server]: Creating
+[smoother_server-8] [INFO] [1796308606.395260374] [meal_bot.smoother_server]: 
+[smoother_server-8] 	smoother_server lifecycle node launched. 
+[smoother_server-8] 	Waiting on external lifecycle transitions to activate
+[smoother_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-8] [INFO] [1796308606.399769115] [meal_bot.smoother_server]: Creating smoother server
+[lifecycle_manager-6] [INFO] [1796308606.398598870] [meal_bot.lifecycle_manager_amcl]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-6] [INFO] [1796308606.398708409] [meal_bot.lifecycle_manager_amcl]: [34m[1mConfiguring amcl[0m[0m
+[bt_navigator-12] [INFO] [1796308606.402279052] [meal_bot.bt_navigator]: 
+[bt_navigator-12] 	bt_navigator lifecycle node launched. 
+[bt_navigator-12] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-12] [INFO] [1796308606.406289579] [meal_bot.bt_navigator]: Creating
+[behavior_server-11] [INFO] [1796308606.408135504] [meal_bot.behavior_server]: 
 [behavior_server-11] 	behavior_server lifecycle node launched. 
 [behavior_server-11] 	Waiting on external lifecycle transitions to activate
 [behavior_server-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[planner_server-9] [INFO] [1796301472.703269653] [meal_bot.global_costmap.global_costmap]: 
+[amcl-5] [INFO] [1796308606.432965607] [meal_bot.amcl]: 
+[amcl-5] 	amcl lifecycle node launched. 
+[amcl-5] 	Waiting on external lifecycle transitions to activate
+[amcl-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-5] [INFO] [1796308606.433837960] [meal_bot.amcl]: Creating
+[amcl-5] [INFO] [1796308606.452371351] [meal_bot.amcl]: Configuring
+[amcl-5] [INFO] [1796308606.452520039] [meal_bot.amcl]: initTransforms
+[velocity_smoother-14] [INFO] [1796308606.474831668] [meal_bot.velocity_smoother]: 
+[velocity_smoother-14] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-14] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-7] [INFO] [1796308606.571878544] [meal_bot.controller_server]: 
+[controller_server-7] 	controller_server lifecycle node launched. 
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-5] [INFO] [1796308606.578383569] [meal_bot.amcl]: initPubSub
+[planner_server-9] [INFO] [1796308606.591754955] [meal_bot.global_costmap.global_costmap]: 
 [planner_server-9] 	global_costmap lifecycle node launched. 
 [planner_server-9] 	Waiting on external lifecycle transitions to activate
 [planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[planner_server-9] [INFO] [1796301472.708698514] [meal_bot.global_costmap.global_costmap]: Creating Costmap
-[amcl-5] [INFO] [1796301472.827530430] [meal_bot.amcl]: Configuring
-[amcl-5] [INFO] [1796301472.827779059] [meal_bot.amcl]: initTransforms
-[amcl-5] [INFO] [1796301472.871193019] [meal_bot.amcl]: initPubSub
-[amcl-5] [INFO] [1796301472.899884395] [meal_bot.amcl]: Subscribed to map topic.
-[lifecycle_manager-6] [INFO] [1796301472.919192999] [meal_bot.lifecycle_manager_amcl]: [34m[1mActivating amcl[0m[0m
-[amcl-5] [INFO] [1796301472.919624366] [meal_bot.amcl]: Activating
-[amcl-5] [INFO] [1796301472.919674436] [meal_bot.amcl]: initialPoseReceived
-[amcl-5] [INFO] [1796301472.919792295] [meal_bot.amcl]: Setting pose (0.000000): 5.000 -9.000 -1.571
-[amcl-5] [INFO] [1796301472.920382783] [meal_bot.amcl]: Creating bond (amcl) to lifecycle manager.
-[amcl-5] [INFO] [1796301472.931222831] [meal_bot.amcl]: Received a 600 X 1100 map @ 0.050 m/pix
+[controller_server-7] [INFO] [1796308606.594064999] [meal_bot.controller_server]: Creating controller server
+[planner_server-9] [INFO] [1796308606.597063919] [meal_bot.global_costmap.global_costmap]: Creating Costmap
+[collision_monitor-15] [INFO] [1796308606.598468698] [meal_bot.collision_monitor]: 
+[collision_monitor-15] 	collision_monitor lifecycle node launched. 
+[collision_monitor-15] 	Waiting on external lifecycle transitions to activate
+[collision_monitor-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-13] [INFO] [1796308606.600862640] [meal_bot.waypoint_follower]: 
+[waypoint_follower-13] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-13] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-13] [INFO] [1796308606.601638827] [meal_bot.waypoint_follower]: Creating
+[amcl-5] [INFO] [1796308606.630126749] [meal_bot.amcl]: Subscribed to map topic.
+[lifecycle_manager-17] [INFO] [1796308606.664727280] [meal_bot.lifecycle_manager_navigation]: Creating
+[lifecycle_manager-6] [INFO] [1796308606.676079420] [meal_bot.lifecycle_manager_amcl]: [34m[1mActivating amcl[0m[0m
+[amcl-5] [INFO] [1796308606.681360863] [meal_bot.amcl]: Activating
+[amcl-5] [INFO] [1796308606.681501349] [meal_bot.amcl]: initialPoseReceived
+[amcl-5] [INFO] [1796308606.681783394] [meal_bot.amcl]: Setting pose (0.000000): 5.000 -9.000 -1.571
+[amcl-5] [INFO] [1796308606.682550778] [meal_bot.amcl]: Creating bond (amcl) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308606.696348322] [meal_bot.lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[opennav_docking-16] [INFO] [1796308606.718201308] [meal_bot.docking_server]: 
+[opennav_docking-16] 	docking_server lifecycle node launched. 
+[opennav_docking-16] 	Waiting on external lifecycle transitions to activate
+[opennav_docking-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[opennav_docking-16] [INFO] [1796308606.718520925] [meal_bot.docking_server]: Creating docking_server
+[controller_server-7] [INFO] [1796308606.768176270] [meal_bot.local_costmap.local_costmap]: 
+[controller_server-7] 	local_costmap lifecycle node launched. 
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-7] [INFO] [1796308606.768976368] [meal_bot.local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-6] [INFO] [1796308606.805714735] [meal_bot.lifecycle_manager_amcl]: Server amcl connected with bond.
+[lifecycle_manager-6] [INFO] [1796308606.805816716] [meal_bot.lifecycle_manager_amcl]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-6] [INFO] [1796308606.805831673] [meal_bot.lifecycle_manager_amcl]: [34m[1mCreating bond timer...[0m[0m
+[lifecycle_manager-17] [INFO] [1796308606.826797048] [meal_bot.lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-17] [INFO] [1796308606.827032804] [meal_bot.lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-7] [INFO] [1796308606.827998096] [meal_bot.controller_server]: Configuring controller interface
+[controller_server-7] [INFO] [1796308606.828035925] [meal_bot.controller_server]: getting progress checker plugins..
+[controller_server-7] [INFO] [1796308606.828854808] [meal_bot.controller_server]: getting goal checker plugins..
+[controller_server-7] [INFO] [1796308606.829275809] [meal_bot.controller_server]: Controller frequency set to 10.0000Hz
+[controller_server-7] [INFO] [1796308606.829407132] [meal_bot.local_costmap.local_costmap]: Configuring
+[controller_server-7] [INFO] [1796308606.854690303] [meal_bot.local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-7] [INFO] [1796308606.864283643] [meal_bot.local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-7] [INFO] [1796308606.876975083] [meal_bot.local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-7] [INFO] [1796308606.877056742] [meal_bot.local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-7] [INFO] [1796308606.879617724] [meal_bot.local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-7] [INFO] [1796308606.927464186] [meal_bot.controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-7] [INFO] [1796308606.928335211] [meal_bot.controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-7] [INFO] [1796308606.929736589] [meal_bot.controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-7] [INFO] [1796308606.930461315] [meal_bot.controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-7] [INFO] [1796308606.933934196] [meal_bot.controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[controller_server-7] [INFO] [1796308606.938901065] [meal_bot.controller_server]: Setting transform_tolerance to 0.100000
+[controller_server-7] [INFO] [1796308606.965514889] [meal_bot.controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-7] [INFO] [1796308606.966751662] [meal_bot.controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796308606.967034363] [meal_bot.controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-7] [INFO] [1796308606.968068355] [meal_bot.controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796308606.968805794] [meal_bot.controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-7] [INFO] [1796308606.970580404] [meal_bot.controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796308606.971526802] [meal_bot.controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-7] [INFO] [1796308606.973231850] [meal_bot.controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796308606.974000963] [meal_bot.controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-7] [INFO] [1796308606.975737578] [meal_bot.controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796308606.976116431] [meal_bot.controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-7] [INFO] [1796308606.977176448] [meal_bot.controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796308606.977580458] [meal_bot.controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-7] [INFO] [1796308606.978332906] [meal_bot.controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796308606.978395773] [meal_bot.controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-17] [INFO] [1796308607.002144747] [meal_bot.lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-8] [INFO] [1796308607.002680664] [meal_bot.smoother_server]: Configuring smoother server
+[smoother_server-8] [INFO] [1796308607.031563696] [meal_bot.smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-8] [INFO] [1796308607.033878385] [meal_bot.smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-17] [INFO] [1796308607.053024464] [meal_bot.lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-9] [INFO] [1796308607.053809496] [meal_bot.planner_server]: Configuring
+[planner_server-9] [INFO] [1796308607.053905608] [meal_bot.global_costmap.global_costmap]: Configuring
+[planner_server-9] [INFO] [1796308607.075565124] [meal_bot.global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-9] [INFO] [1796308607.082022328] [meal_bot.global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-9] [INFO] [1796308607.085330081] [meal_bot.global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-9] [INFO] [1796308607.085383325] [meal_bot.global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-9] [INFO] [1796308607.087801862] [meal_bot.global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-9] [INFO] [1796308607.095364054] [meal_bot.global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-9] [INFO] [1796308607.095438366] [meal_bot.global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-9] [INFO] [1796308607.096456344] [meal_bot.global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-9] [INFO] [1796308607.150218207] [meal_bot.planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-9] [INFO] [1796308607.150301439] [meal_bot.planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796308607.151349035] [meal_bot.planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-17] [INFO] [1796308607.182841292] [meal_bot.lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[route_server-10] [INFO] [1796308607.183402587] [meal_bot.route_server]: Configuring
+[route_server-10] [INFO] [1796308607.267593784] [meal_bot.route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[route_server-10] [INFO] [1796308607.267689873] [meal_bot.route_server]: Configuring geojson graph file loader
+[route_server-10] [INFO] [1796308607.267702237] [meal_bot.route_server]: No graph file provided to load yet.
+[route_server-10] [INFO] [1796308607.275638869] [meal_bot.route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[route_server-10] [INFO] [1796308607.275749884] [meal_bot.route_server]: Configuring distance scorer.
+[route_server-10] [INFO] [1796308607.277009370] [meal_bot.route_server]: Created edge cost function plugin DynamicEdgesScorer of type nav2_route::DynamicEdgesScorer
+[route_server-10] [INFO] [1796308607.277079055] [meal_bot.route_server]: Configuring adjust edges scorer.
+[route_server-10] [INFO] [1796308607.286679632] [meal_bot.route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[route_server-10] [INFO] [1796308607.286781436] [meal_bot.route_server]: Configuring Adjust speed limit operation.
+[route_server-10] [INFO] [1796308607.291458573] [meal_bot.route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[route_server-10] [INFO] [1796308607.291532685] [meal_bot.route_server]: Configuring Rerouting service operation.
+[lifecycle_manager-17] [INFO] [1796308607.301939359] [meal_bot.lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-11] [INFO] [1796308607.302438451] [meal_bot.behavior_server]: Configuring
+[behavior_server-11] [INFO] [1796308607.316040459] [meal_bot.behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-11] [INFO] [1796308607.317269619] [meal_bot.behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[behavior_server-11] [INFO] [1796308607.318575623] [meal_bot.behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
 [mission_runner.py-4] /opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py:481: UserWarning: when declaring parameter named 'mission_file', declaring a parameter only providing its name is deprecated. You have to either:
 [mission_runner.py-4] 	- Pass a name and a default value different to "PARAMETER NOT SET" (and optionally a descriptor).
 [mission_runner.py-4] 	- Pass a name and a parameter type.
 [mission_runner.py-4] 	- Pass a name and a descriptor with `dynamic_typing=True
 [mission_runner.py-4]   warnings.warn(
-[lifecycle_manager-6] [INFO] [1796301473.035553457] [meal_bot.lifecycle_manager_amcl]: Server amcl connected with bond.
-[lifecycle_manager-6] [INFO] [1796301473.035686599] [meal_bot.lifecycle_manager_amcl]: [34m[1mManaged nodes are active[0m[0m
-[lifecycle_manager-6] [INFO] [1796301473.035694686] [meal_bot.lifecycle_manager_amcl]: [34m[1mCreating bond timer...[0m[0m
-[mission_runner.py-4] [INFO] [1796301473.070140997] [meal_bot.mission_runner]: [Meal cart corridor shuttle] waiting for move_base
-[parameter_bridge-2] [INFO] [1796301473.498288321] [meal_bot.spawn_urdf_bridge]: Creating ROS->GZ Bridge: [cmd_vel (geometry_msgs/msg/Twist) -> /meal_bot/cmd_vel (gz.msgs.Twist)] (Lazy 0)
-[parameter_bridge-2] [INFO] [1796301473.504967977] [meal_bot.spawn_urdf_bridge]: Creating GZ->ROS Bridge: [/meal_bot/odom (gz.msgs.Odometry) -> odom (nav_msgs/msg/Odometry)] (Lazy 0)
-[parameter_bridge-2] [INFO] [1796301473.516577148] [meal_bot.spawn_urdf_bridge]: Creating GZ->ROS Bridge: [/meal_bot/tf (gz.msgs.Pose_V) -> tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
-[parameter_bridge-2] [INFO] [1796301473.521563558] [meal_bot.spawn_urdf_bridge]: Creating GZ->ROS Bridge: [/meal_bot/scan (gz.msgs.LaserScan) -> scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
-[lifecycle_manager-17] [INFO] [1796301473.613456073] [meal_bot.lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
-[lifecycle_manager-17] [INFO] [1796301473.613586450] [meal_bot.lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
-[controller_server-7] [INFO] [1796301473.614399190] [meal_bot.controller_server]: Configuring controller interface
-[controller_server-7] [INFO] [1796301473.614438249] [meal_bot.controller_server]: getting progress checker plugins..
-[controller_server-7] [INFO] [1796301473.615012181] [meal_bot.controller_server]: getting goal checker plugins..
-[controller_server-7] [INFO] [1796301473.615219426] [meal_bot.controller_server]: Controller frequency set to 10.0000Hz
-[controller_server-7] [INFO] [1796301473.615282458] [meal_bot.local_costmap.local_costmap]: Configuring
-[controller_server-7] [INFO] [1796301473.635575088] [meal_bot.local_costmap.local_costmap]: Using plugin "obstacle_layer"
-[controller_server-7] [INFO] [1796301473.644588707] [meal_bot.local_costmap.local_costmap]: Subscribed to Topics: scan
-[controller_server-7] [INFO] [1796301473.652786096] [meal_bot.local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
-[controller_server-7] [INFO] [1796301473.652856675] [meal_bot.local_costmap.local_costmap]: Using plugin "inflation_layer"
-[controller_server-7] [INFO] [1796301473.654365192] [meal_bot.local_costmap.local_costmap]: Initialized plugin "inflation_layer"
-[controller_server-7] [INFO] [1796301473.721613314] [meal_bot.controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
-[controller_server-7] [INFO] [1796301473.722129832] [meal_bot.controller_server]: Controller Server has progress_checker  progress checkers available.
-[controller_server-7] [INFO] [1796301473.722788594] [meal_bot.controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
-[controller_server-7] [INFO] [1796301473.726727910] [meal_bot.controller_server]: Controller Server has general_goal_checker  goal checkers available.
-[controller_server-7] [INFO] [1796301473.731596713] [meal_bot.controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
-[controller_server-7] [INFO] [1796301473.732588201] [meal_bot.controller_server]: Setting transform_tolerance to 0.100000
-[controller_server-7] [INFO] [1796301473.768529567] [meal_bot.controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
-[controller_server-7] [INFO] [1796301473.770140925] [meal_bot.controller_server]: Critic plugin initialized
-[controller_server-7] [INFO] [1796301473.770562436] [meal_bot.controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
-[controller_server-7] [INFO] [1796301473.772319638] [meal_bot.controller_server]: Critic plugin initialized
-[controller_server-7] [INFO] [1796301473.772829975] [meal_bot.controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
-[controller_server-7] [INFO] [1796301473.773386787] [meal_bot.controller_server]: Critic plugin initialized
-[controller_server-7] [INFO] [1796301473.773539551] [meal_bot.controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
-[controller_server-7] [INFO] [1796301473.774259260] [meal_bot.controller_server]: Critic plugin initialized
-[controller_server-7] [INFO] [1796301473.774430601] [meal_bot.controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
-[controller_server-7] [INFO] [1796301473.776473260] [meal_bot.controller_server]: Critic plugin initialized
-[controller_server-7] [INFO] [1796301473.778606751] [meal_bot.controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
-[controller_server-7] [INFO] [1796301473.780838885] [meal_bot.controller_server]: Critic plugin initialized
-[controller_server-7] [INFO] [1796301473.782285124] [meal_bot.controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
-[controller_server-7] [INFO] [1796301473.783265319] [meal_bot.controller_server]: Critic plugin initialized
-[controller_server-7] [INFO] [1796301473.783326511] [meal_bot.controller_server]: Controller Server has FollowPath  controllers available.
-[lifecycle_manager-17] [INFO] [1796301473.815347284] [meal_bot.lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
-[smoother_server-8] [INFO] [1796301473.816069360] [meal_bot.smoother_server]: Configuring smoother server
-[smoother_server-8] [INFO] [1796301473.853267069] [meal_bot.smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
-[smoother_server-8] [INFO] [1796301473.855196041] [meal_bot.smoother_server]: Smoother Server has simple_smoother  smoothers available.
-[lifecycle_manager-17] [INFO] [1796301473.880265280] [meal_bot.lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
-[planner_server-9] [INFO] [1796301473.881116426] [meal_bot.planner_server]: Configuring
-[planner_server-9] [INFO] [1796301473.881252932] [meal_bot.global_costmap.global_costmap]: Configuring
-[planner_server-9] [INFO] [1796301473.911619804] [meal_bot.global_costmap.global_costmap]: Using plugin "static_layer"
-[planner_server-9] [INFO] [1796301473.916655989] [meal_bot.global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
-[planner_server-9] [INFO] [1796301473.920840760] [meal_bot.global_costmap.global_costmap]: Initialized plugin "static_layer"
-[planner_server-9] [INFO] [1796301473.920936728] [meal_bot.global_costmap.global_costmap]: Using plugin "obstacle_layer"
-[planner_server-9] [INFO] [1796301473.927416514] [meal_bot.global_costmap.global_costmap]: Subscribed to Topics: scan
-[planner_server-9] [INFO] [1796301473.940283669] [meal_bot.global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
-[planner_server-9] [INFO] [1796301473.940415398] [meal_bot.global_costmap.global_costmap]: Using plugin "inflation_layer"
-[planner_server-9] [INFO] [1796301473.944933563] [meal_bot.global_costmap.global_costmap]: Initialized plugin "inflation_layer"
-[planner_server-9] [INFO] [1796301474.017422088] [meal_bot.global_costmap.global_costmap]: StaticLayer: Resizing costmap to 600 X 1100 at 0.050000 m/pix
-[planner_server-9] [INFO] [1796301474.017527755] [meal_bot.planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
-[planner_server-9] [INFO] [1796301474.017627286] [meal_bot.planner_server]: Configuring plugin GridBased of type NavfnPlanner
-[planner_server-9] [INFO] [1796301474.020441927] [meal_bot.planner_server]: Planner Server has GridBased  planners available.
-[lifecycle_manager-17] [INFO] [1796301474.057412675] [meal_bot.lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
-[route_server-10] [INFO] [1796301474.059175233] [meal_bot.route_server]: Configuring
-[route_server-10] [INFO] [1796301474.140220150] [meal_bot.route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
-[route_server-10] [INFO] [1796301474.140327810] [meal_bot.route_server]: Configuring geojson graph file loader
-[route_server-10] [INFO] [1796301474.140340718] [meal_bot.route_server]: No graph file provided to load yet.
-[route_server-10] [INFO] [1796301474.150473287] [meal_bot.route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
-[route_server-10] [INFO] [1796301474.150576574] [meal_bot.route_server]: Configuring distance scorer.
-[route_server-10] [INFO] [1796301474.151316765] [meal_bot.route_server]: Created edge cost function plugin DynamicEdgesScorer of type nav2_route::DynamicEdgesScorer
-[route_server-10] [INFO] [1796301474.151350251] [meal_bot.route_server]: Configuring adjust edges scorer.
-[route_server-10] [INFO] [1796301474.157436476] [meal_bot.route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
-[route_server-10] [INFO] [1796301474.157547746] [meal_bot.route_server]: Configuring Adjust speed limit operation.
-[route_server-10] [INFO] [1796301474.164540580] [meal_bot.route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
-[route_server-10] [INFO] [1796301474.164605299] [meal_bot.route_server]: Configuring Rerouting service operation.
-[lifecycle_manager-17] [INFO] [1796301474.172307828] [meal_bot.lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
-[behavior_server-11] [INFO] [1796301474.172739761] [meal_bot.behavior_server]: Configuring
-[behavior_server-11] [INFO] [1796301474.188837082] [meal_bot.behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
-[behavior_server-11] [INFO] [1796301474.190032144] [meal_bot.behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
-[behavior_server-11] [INFO] [1796301474.191837786] [meal_bot.behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
-[behavior_server-11] [INFO] [1796301474.193543163] [meal_bot.behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
-[behavior_server-11] [INFO] [1796301474.208515242] [meal_bot.behavior_server]: Configuring spin
-[behavior_server-11] [INFO] [1796301474.233666438] [meal_bot.behavior_server]: Configuring backup
-[behavior_server-11] [INFO] [1796301474.253874485] [meal_bot.behavior_server]: Configuring drive_on_heading
-[behavior_server-11] [INFO] [1796301474.275905121] [meal_bot.behavior_server]: Configuring wait
-[lifecycle_manager-17] [INFO] [1796301474.293376016] [meal_bot.lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
-[velocity_smoother-14] [INFO] [1796301474.294726172] [meal_bot.velocity_smoother]: Configuring velocity smoother
-[lifecycle_manager-17] [INFO] [1796301474.310937764] [meal_bot.lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
-[collision_monitor-15] [INFO] [1796301474.311761505] [meal_bot.collision_monitor]: Configuring
-[collision_monitor-15] [INFO] [1796301474.331386285] [collision_monitor]: [scan]: Creating Scan
-[collision_monitor-15] [INFO] [1796301474.339722118] [collision_monitor]: [FootprintApproach]: Creating Polygon
-[collision_monitor-15] [INFO] [1796301474.340955033] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
-[collision_monitor-15] [INFO] [1796301474.344633536] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on local_costmap/published_footprint topic
-[lifecycle_manager-17] [INFO] [1796301474.371504507] [meal_bot.lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
-[bt_navigator-12] [INFO] [1796301474.371966137] [meal_bot.bt_navigator]: Configuring
-[bt_navigator-12] [INFO] [1796301474.397800135] [meal_bot.bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
-[bt_navigator-12] [WARN] [1796301474.411495468] [meal_bot.bt_navigator]: Error_code parameters were not set. Using default values of: follow_path_error_code compute_path_error_code
+[behavior_server-11] [INFO] [1796308607.320484827] [meal_bot.behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-11] [INFO] [1796308607.339941950] [meal_bot.behavior_server]: Configuring spin
+[behavior_server-11] [INFO] [1796308607.364377005] [meal_bot.behavior_server]: Configuring backup
+[behavior_server-11] [INFO] [1796308607.379548219] [meal_bot.behavior_server]: Configuring drive_on_heading
+[behavior_server-11] [INFO] [1796308607.393743914] [meal_bot.behavior_server]: Configuring wait
+[mission_runner.py-4] [INFO] [1796308607.396860350] [meal_bot.mission_runner]: [Meal cart corridor shuttle] waiting for move_base
+[lifecycle_manager-17] [INFO] [1796308607.410372737] [meal_bot.lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-14] [INFO] [1796308607.410953501] [meal_bot.velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-17] [INFO] [1796308607.422387777] [meal_bot.lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[collision_monitor-15] [INFO] [1796308607.423046907] [meal_bot.collision_monitor]: Configuring
+[collision_monitor-15] [INFO] [1796308607.443028868] [collision_monitor]: [scan]: Creating Scan
+[collision_monitor-15] [INFO] [1796308607.450033050] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[collision_monitor-15] [INFO] [1796308607.450855408] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[collision_monitor-15] [INFO] [1796308607.458051709] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on local_costmap/published_footprint topic
+[lifecycle_manager-17] [INFO] [1796308607.480417909] [meal_bot.lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-12] [INFO] [1796308607.481078338] [meal_bot.bt_navigator]: Configuring
+[bt_navigator-12] [INFO] [1796308607.496942555] [meal_bot.bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-12] [WARN] [1796308607.504540958] [meal_bot.bt_navigator]: Error_code parameters were not set. Using default values of: follow_path_error_code compute_path_error_code
 [bt_navigator-12] Make sure these match your BT and there are not other sources of error codes youreported to your application
-[mission_runner.py-4] [INFO] [1796301474.578163088] [meal_bot.mission_runner]: [Meal cart corridor shuttle] ready, waiting for /start_gate/go
-[bt_navigator-12] [INFO] [1796301474.586124941] [meal_bot.bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
-[lifecycle_manager-17] [INFO] [1796301474.672944365] [meal_bot.lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
-[waypoint_follower-13] [INFO] [1796301474.673977040] [meal_bot.waypoint_follower]: Configuring
-[waypoint_follower-13] [INFO] [1796301474.743533150] [meal_bot.waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
-[waypoint_follower-13] [INFO] [1796301474.744748729] [meal_bot.waypoint_follower]: Waypoint pause duration is set to zero, disabling task executor plugin.
-[lifecycle_manager-17] [INFO] [1796301474.746743479] [meal_bot.lifecycle_manager_navigation]: [34m[1mConfiguring docking_server[0m[0m
-[opennav_docking-16] [INFO] [1796301474.747522263] [meal_bot.docking_server]: Configuring docking_server
-[opennav_docking-16] [INFO] [1796301474.747577718] [meal_bot.docking_server]: Controller frequency set to 50.0000Hz
-[opennav_docking-16] [INFO] [1796301474.822517953] [meal_bot.docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
-[opennav_docking-16] [WARN] [1796301474.841377208] [meal_bot.docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
-[opennav_docking-16] [INFO] [1796301474.841469302] [meal_bot.docking_server]: Docking Server has 1 dock types and 0 dock instances available.
-[lifecycle_manager-17] [INFO] [1796301474.847012349] [meal_bot.lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
-[controller_server-7] [INFO] [1796301474.847674302] [meal_bot.controller_server]: Activating
-[controller_server-7] [INFO] [1796301474.847800430] [meal_bot.local_costmap.local_costmap]: Activating
-[controller_server-7] [INFO] [1796301474.847896036] [meal_bot.local_costmap.local_costmap]: Checking transform
-[controller_server-7] [INFO] [1796301474.848016302] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301475.348122112] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301475.848196004] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301476.348181845] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301476.848147546] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[create-1] [INFO] [1796301476.948176466] [meal_bot.spawn_urdf]: Requesting list of world names.
-[controller_server-7] [INFO] [1796301477.348066415] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[create-1] [INFO] [1796301477.821881624] [meal_bot.spawn_urdf]: Waiting messages on topic [robot_description].
-[controller_server-7] [INFO] [1796301477.848105825] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[create-1] [INFO] [1796301477.920593087] [meal_bot.spawn_urdf]: Entity creation successful.
-[INFO] [create-1]: process has finished cleanly [pid 553]
-[controller_server-7] [INFO] [1796301478.348134911] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301478.848135635] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301479.348050537] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301479.848061658] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301480.348115419] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301480.848079524] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301481.348117424] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301481.848060604] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301482.348004251] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301482.848191146] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301483.348212937] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301483.848121091] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
-[controller_server-7] [INFO] [1796301484.348464009] [meal_bot.local_costmap.local_costmap]: start
-[amcl-5] [INFO] [1796301484.425902663] [meal_bot.amcl]: createLaserObject
-[controller_server-7] [INFO] [1796301484.551949007] [meal_bot.controller_server]: Creating bond (controller_server) to lifecycle manager.
-[lifecycle_manager-17] [INFO] [1796301484.663474417] [meal_bot.lifecycle_manager_navigation]: Server controller_server connected with bond.
-[lifecycle_manager-17] [INFO] [1796301484.663578812] [meal_bot.lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
-[smoother_server-8] [INFO] [1796301484.664156790] [meal_bot.smoother_server]: Activating
-[smoother_server-8] [INFO] [1796301484.664327730] [meal_bot.smoother_server]: Creating bond (smoother_server) to lifecycle manager.
-[lifecycle_manager-17] [INFO] [1796301484.774924044] [meal_bot.lifecycle_manager_navigation]: Server smoother_server connected with bond.
-[lifecycle_manager-17] [INFO] [1796301484.775050083] [meal_bot.lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
-[planner_server-9] [INFO] [1796301484.776016512] [meal_bot.planner_server]: Activating
-[planner_server-9] [INFO] [1796301484.776186166] [meal_bot.global_costmap.global_costmap]: Activating
-[planner_server-9] [INFO] [1796301484.776223846] [meal_bot.global_costmap.global_costmap]: Checking transform
-[planner_server-9] [INFO] [1796301484.776356065] [meal_bot.global_costmap.global_costmap]: Timed out waiting for transform from meal_bot/base_footprint to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
-[planner_server-9] [INFO] [1796301485.277188397] [meal_bot.global_costmap.global_costmap]: Timed out waiting for transform from meal_bot/base_footprint to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.300000 but the earliest data is at time 0.600000, when looking up transform from frame [meal_bot/base_footprint] to frame [map]
-[planner_server-9] [INFO] [1796301485.776544382] [meal_bot.global_costmap.global_costmap]: Timed out waiting for transform from meal_bot/base_footprint to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.420000 but the earliest data is at time 0.600000, when looking up transform from frame [meal_bot/base_footprint] to frame [map]
-[planner_server-9] [INFO] [1796301486.276481977] [meal_bot.global_costmap.global_costmap]: Timed out waiting for transform from meal_bot/base_footprint to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.540000 but the earliest data is at time 0.600000, when looking up transform from frame [meal_bot/base_footprint] to frame [map]
-[planner_server-9] [WARN] [1796301486.598920371] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[amcl-5] [WARN] [1796301486.598920981] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[bt_navigator-12] [WARN] [1796301486.599013651] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[controller_server-7] [WARN] [1796301486.599840230] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[behavior_server-11] [WARN] [1796301486.600848938] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[route_server-10] [WARN] [1796301486.600937644] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[opennav_docking-16] [WARN] [1796301486.601071873] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[smoother_server-8] [WARN] [1796301486.601094651] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[collision_monitor-15] [WARN] [1796301486.603292150] [tf2_buffer]: Detected jump back in time. Clearing TF buffer.
-[planner_server-9] [INFO] [1796301486.776471775] [meal_bot.global_costmap.global_costmap]: Timed out waiting for transform from meal_bot/base_footprint to map to become available, tf error: Could not find a connection between 'map' and 'meal_bot/base_footprint' because they are not part of the same tree.Tf has two or more unconnected trees.
-[planner_server-9] [INFO] [1796301487.276666245] [meal_bot.global_costmap.global_costmap]: Timed out waiting for transform from meal_bot/base_footprint to map to become available, tf error: Lookup would require extrapolation at time 0.800000, but only time 1.200000 is in the buffer, when looking up transform from frame [meal_bot/base_footprint] to frame [map]
-[planner_server-9] [INFO] [1796301487.776418741] [meal_bot.global_costmap.global_costmap]: Timed out waiting for transform from meal_bot/base_footprint to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.920000 but the earliest data is at time 1.200000, when looking up transform from frame [meal_bot/base_footprint] to frame [map]
-[bt_navigator-12] [INFO] [1796301488.113307652] [meal_bot.bt_navigator]: Action server is inactive. Rejecting the goal.
-[bt_navigator-12] [INFO] [1796301488.116736610] [meal_bot.bt_navigator]: Action server is inactive. Rejecting the goal.
-[planner_server-9] [INFO] [1796301488.276476010] [meal_bot.global_costmap.global_costmap]: Timed out waiting for transform from meal_bot/base_footprint to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.040000 but the earliest data is at time 1.200000, when looking up transform from frame [meal_bot/base_footprint] to frame [map]
+[parameter_bridge-2] [INFO] [1796308607.512285017] [meal_bot.spawn_urdf_bridge]: Creating ROS->GZ Bridge: [cmd_vel (geometry_msgs/msg/Twist) -> /meal_bot/cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796308607.521349729] [meal_bot.spawn_urdf_bridge]: Creating GZ->ROS Bridge: [/meal_bot/odom (gz.msgs.Odometry) -> odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796308607.533465563] [meal_bot.spawn_urdf_bridge]: Creating GZ->ROS Bridge: [/meal_bot/tf (gz.msgs.Pose_V) -> tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796308607.548278960] [meal_bot.spawn_urdf_bridge]: Creating GZ->ROS Bridge: [/meal_bot/scan (gz.msgs.LaserScan) -> scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[bt_navigator-12] [INFO] [1796308607.665927279] [meal_bot.bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[lifecycle_manager-17] [INFO] [1796308607.729960766] [meal_bot.lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-13] [INFO] [1796308607.730667279] [meal_bot.waypoint_follower]: Configuring
+[waypoint_follower-13] [INFO] [1796308607.798613546] [meal_bot.waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[waypoint_follower-13] [INFO] [1796308607.799159329] [meal_bot.waypoint_follower]: Waypoint pause duration is set to zero, disabling task executor plugin.
+[lifecycle_manager-17] [INFO] [1796308607.800126322] [meal_bot.lifecycle_manager_navigation]: [34m[1mConfiguring docking_server[0m[0m
+[opennav_docking-16] [INFO] [1796308607.800612479] [meal_bot.docking_server]: Configuring docking_server
+[opennav_docking-16] [INFO] [1796308607.800695566] [meal_bot.docking_server]: Controller frequency set to 50.0000Hz
+[opennav_docking-16] [INFO] [1796308607.860027887] [meal_bot.docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[opennav_docking-16] [WARN] [1796308607.875869167] [meal_bot.docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[opennav_docking-16] [INFO] [1796308607.876039517] [meal_bot.docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[lifecycle_manager-17] [INFO] [1796308607.879766993] [meal_bot.lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-7] [INFO] [1796308607.880248567] [meal_bot.controller_server]: Activating
+[controller_server-7] [INFO] [1796308607.880380036] [meal_bot.local_costmap.local_costmap]: Activating
+[controller_server-7] [INFO] [1796308607.880470651] [meal_bot.local_costmap.local_costmap]: Checking transform
+[controller_server-7] [INFO] [1796308607.880568766] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308608.380634686] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308608.880693669] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[planner_server-9] [INFO] [1796308609.131981513] [meal_bot.global_costmap.global_costmap]: StaticLayer: Resizing costmap to 600 X 1100 at 0.050000 m/pix
+[amcl-5] [INFO] [1796308609.224068417] [meal_bot.amcl]: Received a 600 X 1100 map @ 0.050 m/pix
+[controller_server-7] [INFO] [1796308609.380702592] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308609.880640836] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[create-1] [INFO] [1796308610.071458943] [meal_bot.spawn_urdf]: Waiting messages on topic [robot_description].
+[create-1] [INFO] [1796308610.085806311] [meal_bot.spawn_urdf]: Entity creation successful.
+[mission_runner.py-4] [INFO] [1796308610.150053475] [meal_bot.mission_runner]: [Meal cart corridor shuttle] ready, waiting for /start_gate/go
+[INFO] [create-1]: process has finished cleanly [pid 545]
+[controller_server-7] [INFO] [1796308610.380636652] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308610.880662758] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308611.380669324] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308611.880612318] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308612.380638838] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308612.880631447] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308613.380660891] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308613.880726829] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308614.380735822] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308614.880627744] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308615.380749632] [meal_bot.local_costmap.local_costmap]: Timed out waiting for transform from meal_bot/base_footprint to meal_bot/odom to become available, tf error: Invalid frame ID "meal_bot/odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796308615.880890148] [meal_bot.local_costmap.local_costmap]: start
+[amcl-5] [INFO] [1796308615.927999076] [meal_bot.amcl]: createLaserObject
+[controller_server-7] [INFO] [1796308616.082889456] [meal_bot.controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308616.189258637] [meal_bot.lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-17] [INFO] [1796308616.189392076] [meal_bot.lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-8] [INFO] [1796308616.190234623] [meal_bot.smoother_server]: Activating
+[smoother_server-8] [INFO] [1796308616.190313476] [meal_bot.smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308616.296847598] [meal_bot.lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-17] [INFO] [1796308616.296938199] [meal_bot.lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-9] [INFO] [1796308616.297551012] [meal_bot.planner_server]: Activating
+[planner_server-9] [INFO] [1796308616.297599322] [meal_bot.global_costmap.global_costmap]: Activating
+[planner_server-9] [INFO] [1796308616.297606535] [meal_bot.global_costmap.global_costmap]: Checking transform
+[planner_server-9] [INFO] [1796308616.297687628] [meal_bot.global_costmap.global_costmap]: Timed out waiting for transform from meal_bot/base_footprint to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.220000 but the earliest data is at time 0.600000, when looking up transform from frame [meal_bot/base_footprint] to frame [map]
+[planner_server-9] [INFO] [1796308616.797881022] [meal_bot.global_costmap.global_costmap]: Timed out waiting for transform from meal_bot/base_footprint to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.400000 but the earliest data is at time 0.600000, when looking up transform from frame [meal_bot/base_footprint] to frame [map]
+[planner_server-9] [INFO] [1796308617.297798328] [meal_bot.global_costmap.global_costmap]: Timed out waiting for transform from meal_bot/base_footprint to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.580000 but the earliest data is at time 0.600000, when looking up transform from frame [meal_bot/base_footprint] to frame [map]
+[planner_server-9] [INFO] [1796308617.797884912] [meal_bot.global_costmap.global_costmap]: start
+[planner_server-9] [INFO] [1796308618.350165349] [meal_bot.planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796308618.352459080] [meal_bot.planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308618.466524992] [meal_bot.lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-17] [INFO] [1796308618.466605149] [meal_bot.lifecycle_manager_navigation]: [34m[1mActivating route_server[0m[0m
+[route_server-10] [INFO] [1796308618.467874912] [meal_bot.route_server]: Activating
+[route_server-10] [INFO] [1796308618.468276365] [meal_bot.route_server]: Creating bond (route_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308618.581935849] [meal_bot.lifecycle_manager_navigation]: Server route_server connected with bond.
+[lifecycle_manager-17] [INFO] [1796308618.582016682] [meal_bot.lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-11] [INFO] [1796308618.582702266] [meal_bot.behavior_server]: Activating
+[behavior_server-11] [INFO] [1796308618.582750904] [meal_bot.behavior_server]: Activating spin
+[behavior_server-11] [INFO] [1796308618.582764637] [meal_bot.behavior_server]: Activating backup
+[behavior_server-11] [INFO] [1796308618.582812849] [meal_bot.behavior_server]: Activating drive_on_heading
+[behavior_server-11] [INFO] [1796308618.582830466] [meal_bot.behavior_server]: Activating wait
+[behavior_server-11] [INFO] [1796308618.582849559] [meal_bot.behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308618.698156771] [meal_bot.lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-17] [INFO] [1796308618.698321650] [meal_bot.lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-14] [INFO] [1796308618.699611118] [meal_bot.velocity_smoother]: Activating
+[velocity_smoother-14] [INFO] [1796308618.699740668] [meal_bot.velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308618.806393336] [meal_bot.lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-17] [INFO] [1796308618.806668069] [meal_bot.lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[collision_monitor-15] [INFO] [1796308618.808539786] [meal_bot.collision_monitor]: Activating
+[collision_monitor-15] [INFO] [1796308618.808662682] [meal_bot.collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308618.925025107] [meal_bot.lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[lifecycle_manager-17] [INFO] [1796308618.925190310] [meal_bot.lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-12] [INFO] [1796308618.926371502] [meal_bot.bt_navigator]: Activating
+[bt_navigator-12] [INFO] [1796308619.182067733] [meal_bot.bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308619.297551460] [meal_bot.lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-17] [INFO] [1796308619.297623950] [meal_bot.lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-13] [INFO] [1796308619.298273855] [meal_bot.waypoint_follower]: Activating
+[waypoint_follower-13] [INFO] [1796308619.298336225] [meal_bot.waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308619.419869139] [meal_bot.lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-17] [INFO] [1796308619.419980356] [meal_bot.lifecycle_manager_navigation]: [34m[1mActivating docking_server[0m[0m
+[opennav_docking-16] [INFO] [1796308619.422576578] [meal_bot.docking_server]: Activating docking_server
+[opennav_docking-16] [INFO] [1796308619.450800731] [meal_bot.docking_server]: Creating bond (docking_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308619.563975991] [meal_bot.lifecycle_manager_navigation]: Server docking_server connected with bond.
+[lifecycle_manager-17] [INFO] [1796308619.564061079] [meal_bot.lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-17] [INFO] [1796308619.564073169] [meal_bot.lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[bt_navigator-12] [INFO] [1796308625.298022289] [meal_bot.bt_navigator]: Begin navigating from current location (5.00, -9.00) to (5.00, -14.60)
+[controller_server-7] [INFO] [1796308625.340575542] [meal_bot.controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796308625.340785553] [meal_bot.controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-7] [WARN] [1796308625.340824501] [meal_bot.controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[parameter_bridge-2] [INFO] [1796308625.401790303] [meal_bot.spawn_urdf_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[controller_server-7] [INFO] [1796308626.441676775] [meal_bot.controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796308627.441746322] [meal_bot.controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796308628.441695369] [meal_bot.controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796308629.441644253] [meal_bot.controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796308630.541700793] [meal_bot.controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796308631.541646372] [meal_bot.controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796308632.541642235] [meal_bot.controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796308633.641647505] [meal_bot.controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796308634.641670117] [meal_bot.controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796308635.641693747] [meal_bot.controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796308636.641632985] [meal_bot.controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796308637.741767532] [meal_bot.controller_server]: Passing new path to controller.
+[lifecycle_manager-17] [INFO] [1796308641.364159863] [meal_bot.lifecycle_manager_navigation]: [34m[1mHave not received a heartbeat from collision_monitor.[0m[0m
+[lifecycle_manager-17] [ERROR] [1796308641.364252625] [meal_bot.lifecycle_manager_navigation]: CRITICAL FAILURE: SERVER collision_monitor IS DOWN after not receiving a heartbeat for 4000 ms. Shutting down related nodes.
+[lifecycle_manager-17] [INFO] [1796308641.364325775] [meal_bot.lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[lifecycle_manager-17] [INFO] [1796308641.364331197] [meal_bot.lifecycle_manager_navigation]: [34m[1mResetting managed nodes...[0m[0m
+[lifecycle_manager-17] [INFO] [1796308641.364335315] [meal_bot.lifecycle_manager_navigation]: [34m[1mDeactivating docking_server[0m[0m
+[opennav_docking-16] [INFO] [1796308641.364831376] [meal_bot.docking_server]: Deactivating docking_server
+[opennav_docking-16] [INFO] [1796308641.385060991] [meal_bot.docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308641.500387534] [meal_bot.lifecycle_manager_navigation]: [34m[1mDeactivating waypoint_follower[0m[0m
+[waypoint_follower-13] [INFO] [1796308641.500967455] [meal_bot.waypoint_follower]: Deactivating
+[waypoint_follower-13] [INFO] [1796308641.501096590] [meal_bot.waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-17] [INFO] [1796308641.618510203] [meal_bot.lifecycle_manager_navigation]: [34m[1mDeactivating bt_navigator[0m[0m
+[bt_navigator-12] [INFO] [1796308641.619363766] [meal_bot.bt_navigator]: Deactivating
+[bt_navigator-12] [WARN] [1796308641.619446518] [meal_bot.bt_navigator]: [navigate_to_pose] [ActionServer] Requested to deactivate server but goal is still executing. Should check if action server is running before deactivating.
+[controller_server-7] [INFO] [1796308641.641778721] [meal_bot.controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-7] [INFO] [1796308641.641992081] [meal_bot.controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-12] [WARN] [1796308641.642796903] [meal_bot.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-12] [INFO] [1796308641.643238736] [meal_bot.bt_navigator]: Goal canceled
+[bt_navigator-12] [WARN] [1796308641.643269698] [meal_bot.bt_navigator]: [navigate_to_pose] [ActionServer] Stopping the thread per request.
+[bt_navigator-12] [INFO] [1796308641.643390292] [meal_bot.bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-12] [INFO] [1796308641.749140470] [meal_bot.bt_navigator]: Action server is inactive. Rejecting the goal.
+[lifecycle_manager-17] [INFO] [1796308641.759923809] [meal_bot.lifecycle_manager_navigation]: [34m[1mDeactivating collision_monitor[0m[0m
 --- gz.log
-[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-03-12-37-45-417203-ee1ae3afaca0-284
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-03-14-36-38-577290-080374ebb832-283
 [INFO] [launch]: Default logging verbosity is set to INFO
-[INFO] [gazebo-1]: process started with pid [289]
-[INFO] [parameter_bridge-2]: process started with pid [290]
-[INFO] [parameter_bridge-3]: process started with pid [292]
-[INFO] [map_server-4]: process started with pid [293]
-[INFO] [lifecycle_manager-5]: process started with pid [294]
-[lifecycle_manager-5] [INFO] [1796301465.976972102] [lifecycle_manager_map_server]: Creating
-[lifecycle_manager-5] [INFO] [1796301465.983759420] [lifecycle_manager_map_server]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
-[lifecycle_manager-5] [INFO] [1796301465.995030874] [lifecycle_manager_map_server]: [34m[1mStarting managed nodes bringup...[0m[0m
-[lifecycle_manager-5] [INFO] [1796301465.996032492] [lifecycle_manager_map_server]: [34m[1mConfiguring map_server[0m[0m
-[map_server-4] [INFO] [1796301465.996517419] [map_server]: 
+[INFO] [gazebo-1]: process started with pid [288]
+[INFO] [parameter_bridge-2]: process started with pid [289]
+[INFO] [parameter_bridge-3]: process started with pid [291]
+[INFO] [map_server-4]: process started with pid [292]
+[INFO] [lifecycle_manager-5]: process started with pid [293]
+[lifecycle_manager-5] [INFO] [1796308599.035750428] [lifecycle_manager_map_server]: Creating
+[lifecycle_manager-5] [INFO] [1796308599.045963781] [lifecycle_manager_map_server]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[parameter_bridge-2] [INFO] [1796308599.056729389] [clock_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[lifecycle_manager-5] [INFO] [1796308599.057384220] [lifecycle_manager_map_server]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-5] [INFO] [1796308599.057440137] [lifecycle_manager_map_server]: [34m[1mConfiguring map_server[0m[0m
+[map_server-4] [INFO] [1796308599.060129752] [map_server]: 
 [map_server-4] 	map_server lifecycle node launched. 
 [map_server-4] 	Waiting on external lifecycle transitions to activate
 [map_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[map_server-4] [INFO] [1796301465.996766181] [map_server]: Creating
-[parameter_bridge-2] [INFO] [1796301466.013275282] [clock_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
-[parameter_bridge-3] [INFO] [1796301466.021633623] [world_pose_bridge]: Creating GZ->ROS Bridge: [/world/hospital_fleets/dynamic_pose/info (gz.msgs.Pose_V) -> /world/hospital_fleets/dynamic_pose/info (tf2_msgs/msg/TFMessage)] (Lazy 0)
-[map_server-4] [INFO] [1796301466.159020666] [map_server]: Configuring
-[map_server-4] [INFO] [1796301466.159200320] [map_io]: Loading yaml file: /ws/install/hospital_fleets/share/hospital_fleets/maps/hospital.yaml
-[map_server-4] [INFO] [1796301466.159788809] [map_io]: resolution: 0.05
-[map_server-4] [INFO] [1796301466.159814202] [map_io]: origin[0]: -15
-[map_server-4] [INFO] [1796301466.159818295] [map_io]: origin[1]: -33
-[map_server-4] [INFO] [1796301466.159822782] [map_io]: origin[2]: 0
-[map_server-4] [INFO] [1796301466.159826002] [map_io]: free_thresh: 0.196
-[map_server-4] [INFO] [1796301466.159829347] [map_io]: occupied_thresh: 0.65
-[map_server-4] [INFO] [1796301466.159834643] [map_io]: mode: trinary
-[map_server-4] [INFO] [1796301466.159839184] [map_io]: negate: 0
-[map_server-4] [INFO] [1796301466.160208322] [map_io]: Loading image_file: /ws/install/hospital_fleets/share/hospital_fleets/maps/hospital.pgm
-[map_server-4] [INFO] [1796301466.174972380] [map_io]: Read map /ws/install/hospital_fleets/share/hospital_fleets/maps/hospital.pgm: 600 X 1100 map @ 0.05 m/cell
-[lifecycle_manager-5] [INFO] [1796301466.183566278] [lifecycle_manager_map_server]: [34m[1mActivating map_server[0m[0m
-[map_server-4] [INFO] [1796301466.183839746] [map_server]: Activating
-[map_server-4] [INFO] [1796301466.184596961] [map_server]: Creating bond (map_server) to lifecycle manager.
+[map_server-4] [INFO] [1796308599.060428123] [map_server]: Creating
+[parameter_bridge-3] [INFO] [1796308599.060846158] [world_pose_bridge]: Creating GZ->ROS Bridge: [/world/hospital_fleets/dynamic_pose/info (gz.msgs.Pose_V) -> /world/hospital_fleets/dynamic_pose/info (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[map_server-4] [INFO] [1796308599.224328411] [map_server]: Configuring
+[map_server-4] [INFO] [1796308599.224504545] [map_io]: Loading yaml file: /ws/install/hospital_fleets/share/hospital_fleets/maps/hospital.yaml
+[map_server-4] [INFO] [1796308599.224786403] [map_io]: resolution: 0.05
+[map_server-4] [INFO] [1796308599.224795772] [map_io]: origin[0]: -15
+[map_server-4] [INFO] [1796308599.224797697] [map_io]: origin[1]: -33
+[map_server-4] [INFO] [1796308599.224813706] [map_io]: origin[2]: 0
+[map_server-4] [INFO] [1796308599.224818183] [map_io]: free_thresh: 0.196
+[map_server-4] [INFO] [1796308599.224820835] [map_io]: occupied_thresh: 0.65
+[map_server-4] [INFO] [1796308599.224824988] [map_io]: mode: trinary
+[map_server-4] [INFO] [1796308599.224829636] [map_io]: negate: 0
+[map_server-4] [INFO] [1796308599.225084151] [map_io]: Loading image_file: /ws/install/hospital_fleets/share/hospital_fleets/maps/hospital.pgm
+[map_server-4] [INFO] [1796308599.238176254] [map_io]: Read map /ws/install/hospital_fleets/share/hospital_fleets/maps/hospital.pgm: 600 X 1100 map @ 0.05 m/cell
+[lifecycle_manager-5] [INFO] [1796308599.246304538] [lifecycle_manager_map_server]: [34m[1mActivating map_server[0m[0m
+[map_server-4] [INFO] [1796308599.246588512] [map_server]: Activating
+[map_server-4] [INFO] [1796308599.247161393] [map_server]: Creating bond (map_server) to lifecycle manager.
 [gazebo-1] QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
 [gazebo-1] [1;33m[Wrn] [LocalCache.cc:104] [0m[1;33mServer directory does not exist [[0m[1;33m/root/.gz/fuel/fuel.gazebosim.org[0m[1;33m][0m
-[lifecycle_manager-5] [INFO] [1796301466.288964001] [lifecycle_manager_map_server]: Server map_server connected with bond.
-[lifecycle_manager-5] [INFO] [1796301466.289026016] [lifecycle_manager_map_server]: [34m[1mManaged nodes are active[0m[0m
-[lifecycle_manager-5] [INFO] [1796301466.289035528] [lifecycle_manager_map_server]: [34m[1mCreating bond timer...[0m[0m
+[lifecycle_manager-5] [INFO] [1796308599.351393897] [lifecycle_manager_map_server]: Server map_server connected with bond.
+[lifecycle_manager-5] [INFO] [1796308599.351447716] [lifecycle_manager_map_server]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-5] [INFO] [1796308599.351453313] [lifecycle_manager_map_server]: [34m[1mCreating bond timer...[0m[0m
 [gazebo-1] [1;36m[Dbg] [gz.cc:166] [0m[1;36mSubscribing to [[0m[1;36m/gazebo/starting_world[0m[1;36m].[0m[1;36m[0m
 [gazebo-1] [1;36m[Dbg] [gz.cc:168] [0m[1;36mWaiting for a world to be set from the GUI...[0m[1;36m[0m
 [gazebo-1] [1;32m[Msg] [0m[1;32mReceived world [[0m[1;32m/ws/install/hospital_fleets/share/hospital_fleets/worlds/hospital_fleets.world[0m[1;32m] from the GUI.[0m[1;32m[0m
@@ -382,14 +439,14 @@ exit=0
 [gazebo-1] [1;32m[Msg] [0m[1;32mGazebo Sim Server v[0m[1;32m8.15.0[0m[1;32m[0m
 [gazebo-1] [1;32m[Msg] [0m[1;32mLoading SDF world file[[0m[1;32m/ws/install/hospital_fleets/share/hospital_fleets/worlds/hospital_fleets.world[0m[1;32m].[0m
 [gazebo-1] [1;32m[Msg] [0m[1;32mDownloading model [[0m[1;32mfuel.gazebosim.org/openrobotics/models/sun[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;36m[Dbg] [FuelClient.cc:1968] [0m[1;36mDownloading from a referral link [[0m[1;36mhttps://gz-fuel-resources-production.s3.amazonaws.com/OpenRobotics/0aa70676-89ef-4553-b1a2-464131ad8155/.zips/3.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAS5OHIRKDBY6VUUFF%2F20261203%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261203T123748Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=6175cf4a4207c6e07b0d74c8437d28de5901b35b739adec5ef926d851a2cc2d3[0m[1;36m][0m
+[gazebo-1] [1;36m[Dbg] [FuelClient.cc:1968] [0m[1;36mDownloading from a referral link [[0m[1;36mhttps://gz-fuel-resources-production.s3.amazonaws.com/OpenRobotics/0aa70676-89ef-4553-b1a2-464131ad8155/.zips/3.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAS5OHIRKDBY6VUUFF%2F20261203%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261203T143640Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=708c35e8da485d4aa7c15d4084203b34c034a4b8d963b19f2da75c91b1fc3e5b[0m[1;36m][0m
 [gazebo-1] [1;36m[Dbg] [Zip.cc:180] [0m[1;36mCreated file [[0m[1;36m/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/sun/3/model-1_2.sdf[0m[1;36m][0m[1;36m[0m
 [gazebo-1] [1;36m[Dbg] [Zip.cc:180] [0m[1;36mCreated file [[0m[1;36m/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/sun/3/model-1_3.sdf[0m[1;36m][0m[1;36m[0m
 [gazebo-1] [1;36m[Dbg] [Zip.cc:180] [0m[1;36mCreated file [[0m[1;36m/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/sun/3/model-1_4.sdf[0m[1;36m][0m[1;36m[0m
 [gazebo-1] [1;36m[Dbg] [Zip.cc:180] [0m[1;36mCreated file [[0m[1;36m/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/sun/3/model.config[0m[1;36m][0m[1;36m[0m
 [gazebo-1] [1;36m[Dbg] [Zip.cc:180] [0m[1;36mCreated file [[0m[1;36m/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/sun/3/model.sdf[0m[1;36m][0m[1;36m[0m
 [gazebo-1] [1;32m[Msg] [0m[1;32mDownloading model [[0m[1;32mfuel.gazebosim.org/openrobotics/models/ground%20plane[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;36m[Dbg] [FuelClient.cc:1968] [0m[1;36mDownloading from a referral link [[0m[1;36mhttps://gz-fuel-resources-production.s3.amazonaws.com/OpenRobotics/0e89c80f-c5dd-416f-a365-c776bbf04a3a/.zips/5.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAS5OHIRKDBY6VUUFF%2F20261203%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261203T123750Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=684c74de01859b5d0d2e16b7a0e1995f04b7549b7578231657de9619f80365bd[0m[1;36m][0m
+[gazebo-1] [1;36m[Dbg] [FuelClient.cc:1968] [0m[1;36mDownloading from a referral link [[0m[1;36mhttps://gz-fuel-resources-production.s3.amazonaws.com/OpenRobotics/0e89c80f-c5dd-416f-a365-c776bbf04a3a/.zips/5.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAS5OHIRKDBY6VUUFF%2F20261203%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261203T143643Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=5ae85961772b88d0cd534e0829c616e2a53c6bd37be80200b1f65c9494509ce4[0m[1;36m][0m
 [gazebo-1] [1;36m[Dbg] [Zip.cc:180] [0m[1;36mCreated file [[0m[1;36m/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/ground%20plane/5/model-1_2.sdf[0m[1;36m][0m[1;36m[0m
 [gazebo-1] [1;36m[Dbg] [Zip.cc:180] [0m[1;36mCreated file [[0m[1;36m/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/ground%20plane/5/model-1_3.sdf[0m[1;36m][0m[1;36m[0m
 [gazebo-1] [1;36m[Dbg] [Zip.cc:180] [0m[1;36mCreated file [[0m[1;36m/root/.gz/fuel/fuel.gazebosim.org/openrobotics/models/ground%20plane/5/model-1_4.sdf[0m[1;36m][0m[1;36m[0m
@@ -448,15 +505,6 @@ exit=0
 [gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:627] [0m[1;36mCreating PostUpdate worker threads: [0m[1;36m3[0m[1;36m[0m
 [gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m0[0m[1;36m)[0m[1;36m[0m
 [gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m1[0m[1;36m)[0m[1;36m[0m
-[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="medical_bot"]/link[@name="meal_bot/base_footprint"]/sensor[@name="lidar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
-[gazebo-1] [1;32m[Msg] [0m[1;32mDiffDrive subscribing to twist messages on [[0m[1;32m/meal_bot/cmd_vel[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::DiffDrive[0m[1;36m] for entity [[0m[1;36m943[0m[1;36m][0m[1;36m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mOdometryPublisher publishing odometry on [[0m[1;32m/meal_bot/odom[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mOdometryPublisher publishing odometry with covariance on [[0m[1;32m/model/meal_bot/odometry_with_covariance[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mOdometryPublisher publishing Pose_V (TF) on [[0m[1;32m/meal_bot/tf[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::OdometryPublisher[0m[1;36m] for entity [[0m[1;36m943[0m[1;36m][0m[1;36m[0m
-[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::JointStatePublisher[0m[1;36m] for entity [[0m[1;36m943[0m[1;36m][0m[1;36m[0m
-[gazebo-1] [1;36m[Dbg] [UserCommands.cc:1093] [0m[1;36mCreated entity [[0m[1;36m943[0m[1;36m] named [[0m[1;36mmeal_bot[0m[1;36m][0m[1;36m[0m
 [gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
 [gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
 [gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
@@ -804,13 +852,6 @@ exit=0
 [gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
 [gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
 [gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
 [gazebo-1] [1;33m[Wrn] [ColladaLoader.cc:2232] [0m[1;33mUnable to add material[[0m[1;33m][0m
 [gazebo-1] [1;33m[Wrn] [ColladaLoader.cc:2232] [0m[1;33mUnable to add material[[0m[1;33m][0m
 [gazebo-1] [1;33m[Wrn] [ColladaLoader.cc:2232] [0m[1;33mUnable to add material[[0m[1;33m][0m
@@ -830,7 +871,24 @@ exit=0
 [gazebo-1] [1;33m[Wrn] [OBJLoader.cc:91] [0m[1;33mBoth `d` and `Tr` parameters defined for "IVStand". Use the value of `d` for dissolve (line 8 in .mtl.)
 [gazebo-1] Both `d` and `Tr` parameters defined for "Wheels". Use the value of `d` for dissolve (line 22 in .mtl.)[0m
 [gazebo-1] [1;33m[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the[1;32m[Msg] [0m[1;32mGazebo Sim GUI    v[0m[1;32m8.15.0[0m[1;32m[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing scene information on [[0m[1;32m/world/hospital_fleets[0m[1;32m/[0m[1;32mscene/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing graph information on [[0m[1;32m/world/hospital_fleets[0m[1;32m/[0m[1;32mscene/graph[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing full state on [1;32m[Msg] [0m[1;32mGazebo Sim GUI    v[0m[1;32m8.15.0[0m[1;32m[0m
 [gazebo-1] [1;32m[Msg] [0m[1;32mCopied installed config [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/share/gz/gz-sim8/gui/gui.config[0m[1;32m] to default config [[0m[1;32m/root/.gz/sim/8/gui.config[0m[1;32m].[0m[1;32m[0m
 [gazebo-1] [1;36m[Dbg] [Gui.cc:276] [0m[1;36mWaiting for subscribers to [[0m[1;36m/gazebo/starting_world[0m[1;36m]...[0m[1;36m[0m
 [gazebo-1] [1;36m[Dbg] [Application.cc:96] [0m[1;36mInitializing application.[0m[1;36m[0m
@@ -840,8 +898,8 @@ exit=0
 [gazebo-1] [1;36m[GUI] [Dbg] [Gui.cc:356] [0m[1;36mGUI requesting list of world names. The server may be busy [0m[1;36mdownloading resources. Please be patient.[0m[1;36m[0m
 [gazebo-1] [1;36m[GUI] [Dbg] [Gui.cc:356] [0m[1;36mGUI requesting list of world names. The server may be busy [0m[1;36mdownloading resources. Please be patient.[0m[1;36m[0m
 [gazebo-1] [1;36m[GUI] [Dbg] [Gui.cc:356] [0m[1;36mGUI requesting list of world names. The server may be busy [0m[1;36mdownloading resources. Please be patient.[0m[1;36m[0m
-[gazebo-1] [1;36m[GUI] [Dbg] [PathManager.cc:57] [0m[1;36mReceived resource paths.[0m[1;36m[0m
 [gazebo-1] [1;36m[GUI] [Dbg] [Gui.cc:414] [0m[1;36mRequesting GUI from [[0m[1;36m/world/hospital_fleets/gui/info[0m[1;36m]...[0m[1;36m[0m
+[gazebo-1] [1;36m[GUI] [Dbg] [PathManager.cc:57] [0m[1;36mReceived resource paths.[0m[1;36m[0m
 [gazebo-1] [1;36m[GUI] [Dbg] [GuiRunner.cc:149] [0m[1;36mRequesting initial state from [[0m[1;36m/world/hospital_fleets/state[0m[1;36m]...[0m[1;36m[0m
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoading config [[0m[1;32m/root/.gz/sim/8/gui.config[0m[1;32m][0m[1;32m[0m
 [gazebo-1] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mMinimalScene[0m[1;36m][0m[1;36m[0m
@@ -860,7 +918,16 @@ exit=0
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mScene Manager[0m[1;32m] to main window[0m[1;32m[0m
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mGzSceneManager[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libGzSceneManager.so[0m[1;32m][0m[1;32m[0m
 [gazebo-1] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mInteractiveViewControl[0m[1;36m][0m[1;36m[0m
-[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCamera view controller topic advertised on [[0m[1;32m/gui/camera/view_control[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[[[0m[1;32m/world/hospital_fleets[0m[1;32m/[0m[1;32mstate[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing full state (async) on [[0m[1;32m/world/hospital_fleets[0m[1;32m/[0m[1;32mstate_async[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing scene information on [[0m[1;32m/world/hospital_fleets/scene/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing entity deletions on [[0m[1;32m/world/hospital_fleets/scene/deletion[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing state changes on [[0m[1;32m/world/hospital_fleets/state[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing pose messages on [[0m[1;32m/world/hospital_fleets[0m[1;32m/[0m[1;32mpose/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing dynamic pose messages on [[0m[1;32m/world/hospital_fleets[0m[1;32m/[0m[1;32mdynamic_pose/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;36m[Dbg] [EntityComponentManager.cc:1710] [0m[1;36mUpdated state thread iterators: [0m[1;36m12[0m[1;36m threads processing around [0m[1;36m79[0m[1;36m entities each.[0m[1;36m[0m
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="medical_bot"]/link[@name="meal_bot/base_footprint"]/sensor[@name="lidar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] Msg] [0m[1;32mCamera view controller topic advertised on [[0m[1;32m/gui/camera/view_control[0m[1;32m][0m[1;32m[0m
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCamera reference visual topic advertised on [[0m[1;32m/gui/camera/view_control/reference_visual[0m[1;32m][0m[1;32m[0m
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCamera view control sensitivity advertised on [[0m[1;32m/gui/camera/view_control/sensitivity[0m[1;32m][0m[1;32m[0m
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mInteractive view control[0m[1;32m] to main window[0m[1;32m[0m
@@ -887,31 +954,7 @@ exit=0
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView joints service on [[0m[1;32m/gui/view/joints[0m[1;32m][0m[1;32m[0m
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView frames service on [[0m[1;32m/gui/view/frames[0m[1;32m][0m[1;32m[0m
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mVisualization capabilities[0m[1;32m] to main window[0m[1;32m[0m
-[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mVisualizationCapabilities[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/l mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
-[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mcollision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
-[gazebo-1] [1;36m[Dbg] [Sensors.cc:953] [0m[1;36mInitialization needed[0m[1;36m[0m
-[gazebo-1] [1;36m[Dbg] [Sensors.cc:349] [0m[1;36mInitializing render context[0m[1;36m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mLoading plugin [[0m[1;32mgz-rendering-ogre2[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mServing scene information on [[0m[1;32m/world/hospital_fleets[0m[1;32m/[0m[1;32mscene/info[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mServing graph information on [[0m[1;32m/world/hospital_fleets[0m[1;32m/[0m[1;32mscene/graph[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mServing full state on [[0m[1;32m/world/hospital_fleets[0m[1;32m/[0m[1;32mstate[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mServing full state (async) on [[0m[1;32m/world/hospital_fleets[0m[1;32m/[0m[1;32mstate_async[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing scene information on [[0m[1;32m/world/hospital_fleets/scene/info[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing entity deletions on [[0m[1;32m/world/hospital_fleets/scene/deletion[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing state changes on [[0m[1;32m/world/hospital_fleets/state[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing pose messages on [[0m[1;32m/world/hospital_fleets[0m[1;32m/[0m[1;32mpose/info[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing dynamic pose messages on [[0m[1;32m/world/hospital_fleets[0m[1;32m/[0m[1;32mdynamic_pose/info[0m[1;32m][0m[1;32m[0m
-[gazebo-1] [1;36m[Dbg] [EntityComponentManager.cc:1710] [0m[1;36mUpdated state thread iterators: [0m[1;36m12[0m[1;36m threads processing around [0m[1;36m81[0m[1;36m entities each.[0m[1;36m[0m
-[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m1[0m[1;36m)[0m[1;36m[0m
-[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m0[0m[1;36m)[0m[1;36m[0m
-[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:627] [0m[1;36mCreating PostUpdate worker threads: [0m[1;36m6[0m[1;36m[0m
-[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate workibVisualizationCapabilities.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mVisualizationCapabilities[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libVisualizationCapabilities.so[0m[1;32m][0m[1;32m[0m
 [gazebo-1] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mWorldControl[0m[1;36m][0m[1;36m[0m
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mUsing world control service [[0m[1;32m/world/hospital_fleets/control[0m[1;32m][0m[1;32m[0m
 [gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mListening to stats on [[0m[1;32m/world/hospital_fleets/stats[0m[1;32m][0m[1;32m[0m
@@ -950,3 +993,88 @@ exit=0
 [gazebo-1] [1;31m[Err] [Material.cc:176] [0m[1;31mUnable to find texture [[0m[1;31m../../../../photos/PortraitD_01.jpg[0m[1;31m] as a locally cached texture or in path [[0m[1;31m/ws/install/aws_robomaker_hospital_world/share/aws_robomaker_hospital_world/models/aws_robomaker_residential_PortraitD_01/meshes[0m[1;31m][0m
 [gazebo-1] [1;31m[Err] [SystemPaths.cc:526] [0m[1;31mCould not resolve file [[0m[1;31m../../../../photos/PortraitE_02.jpg[0m[1;31m][0m[1;31m[0m
 [gazebo-1] [1;31m[Err] [Material.cc:176] [0m[1;31mUnable to find texture [[0m[1;31m../../../../photos/PortraitE_02.jpg[0m[1;31m] as a locally cached texture or in path [[0m[1;31m/ws/install/aws_robomaker_hospital_world/share/aws_robomaker_hospital_world/models/aws_robomaker_residential_PortraitE_02/meshes[0m[1;31m][0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/WorldStats/WorldStats.qml:53:3: QML RowLayout: Binding loop detected for property "x"[0m[1;33m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1293] [0m[1;31m Unable to create the rendering window: [0m[1;31mOGRE EXCEPTION(3:RenderingAPIException): Invalid parentWindowHandle (wrong server or screen) in GLXWindow::create at ./.obj-x86_64-linux-gnu/gz_ogre_next_vendor-prefix/src/gz_ogre_next_vendor/RenderSystems/GL3Plus/src/windowing/GLX/OgreGLXWindow.cpp (line 276)[0m[1;31m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1293] [0m[1;31m Unable to create the rendering window: [0m[1;31mOGRE EXCEPTION(3:RenderingAPIException): Invalid parentWindowHandle (wrong server or screen) in GLXWindow::create at ./.obj-x86_64-linux-gnu/gz_ogre_next_vendor-prefix/src/gz_ogre_next_vendor/RenderSystems/GL3Plus/src/windowing/GLX/OgreGLXWindow.cpp (line 276)[0m[1;31m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1293] [0m[1;31m Unable to create the rendering window: [0m[1;31mOGRE EXCEPTION(3:RenderingAPIException): Invalid parentWindowHandle (wrong server or screen) in GLXWindow::create at ./.obj-x86_64-linux-gnu/gz_ogre_next_vendor-prefix/src/gz_ogre_next_vendor/RenderSystems/GL3Plus/src/windowing/GLX/OgreGLXWindow.cpp (line 276)[0m[1;31m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1293] [0m[1;31m Unable to create the rendering window: [0m[1;31mOGRE EXCEPTION(3:RenderingAPIException): Invalid parentWindowHandle (wrong server or screen) in GLXWindow::create at ./.obj-x86_64-linux-gnu/gz_ogre_next_vendor-prefix/src/gz_ogre_next_vendor/RenderSystems/GL3Plus/src/windowing/GLX/OgreGLXWindow.cpp (line 276)[0m[1;31m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1293] [0m[1;31m Unable to create the rendering window: [0m[1;31mOGRE EXCEPTION(3:RenderingAPIException): Invalid parentWindowHandle (wrong server or screen) in GLXWindow::create at ./.obj-x86_64-linux-gnu/gz_ogre_next_vendor-prefix/src/gz_ogre_next_vendor/RenderSystems/GL3Plus/src/windowing/GLX/OgreGLXWindow.cpp (line 276)[0m[1;31m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1293] [0m[1;31m Unable to create the rendering window: [0m[1;31mOGRE EXCEPTION(3:RenderingAPIException): Invalid parentWindowHandle (wrong server or screen) in GLXWindow::create at ./.obj-x86_64-linux-gnu/gz_ogre_next_vendor-prefix/src/gz_ogre_next_vendor/RenderSystems/GL3Plus/src/windowing/GLX/OgreGLXWindow.cpp (line 276)[0m[1;31m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1293] [0m[1;31m Unable to create the rendering window: [0m[1;31mOGRE EXCEPTION(3:RenderingAPIException): Invalid parentWindowHandle (wrong server or screen) in GLXWindow::create at ./.obj-x86_64-linux-gnu/gz_ogre_next_vendor-prefix/src/gz_ogre_next_vendor/RenderSystems/GL3Plus/src/windowing/GLX/OgreGLXWindow.cpp (line 276)[0m[1;31m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1293] [0m[1;31m Unable to create the rendering window: [0m[1;31mOGRE EXCEPTION(3:RenderingAPIException): Invalid parentWindowHandle (wrong server or screen) in GLXWindow::create at ./.obj-x86_64-linux-gnu/gz_ogre_next_vendor-prefix/src/gz_ogre_next_vendor/RenderSystems/GL3Plus/src/windowing/GLX/OgreGLXWindow.cpp (line 276)[0m[1;31m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1293] [0m[1;31m Unable to create the rendering window: [0m[1;31mOGRE EXCEPTION(3:RenderingAPIException): Invalid parentWindowHandle (wrong server or screen) in GLXWindow::create at ./.obj-x86_64-linux-gnu/gz_ogre_next_vendor-prefix/src/gz_ogre_next_vendor/RenderSystems/GL3Plus/src/windowing/GLX/OgreGLXWindow.cpp (line 276)[0m[1;31m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1293] [0m[1;31m Unable to create the rendering window: [0m[1;31mOGRE EXCEPTION(3:RenderingAPIException): Invalid parentWindowHandle (wrong server or screen) in GLXWindow::create at ./.obj-x86_64-linux-gnu/gz_ogre_next_vendor-prefix/src/gz_ogre_next_vendor/RenderSystems/GL3Plus/src/windowing/GLX/OgreGLXWindow.cpp (line 276)[0m[1;31m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1301] [0m[1;31mUnable to create the rendering window after [[0m[1;31m11[0m[1;31m] attempts.[0m[1;31m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1183] [0m[1;31mFailed to create dummy render window.[0m[1;31m[0m
+[gazebo-1] [1;31m[GUI] [Err] [Ogre2RenderEngine.cc:1184] [0m[1;31mPlease see the troubleshooting page for possible fixes: [0m[1;31mhttps://gazebosim.org/docs/fortress/troubleshooting[0m[1;31m[0m
+[gazebo-1] Stack trace (most recent call last):
+[gazebo-1] #31   Object "/opt/ros/jazzy/opt/gz_sim_vendor/lib/libgz-sim8-gui.so.8", at 0x7faf48f18bc0, in gz::sim::v8::gui::runGui(int&, char**, char const*, char const*, int, char const*, char const*)
+[gazebo-1] #30   Object "/lib/x86_64-linux-gnu/libQt5Core.so.5", at 0x7faf47fc53e7, in QCoreApplication::exec()
+[gazebo-1] #29   Object "/lib/x86_64-linux-gnu/libQt5Core.so.5", at 0x7faf47fbca7a, in QEventLoop::exec(QFlags<QEventLoop::ProcessEventsFlag>)
+[gazebo-1] #28   Object "/lib/x86_64-linux-gnu/libQt5Core.so.5", at 0x7faf4801b278, in QEventDispatcherGlib::processEvents(QFlags<QEventLoop::ProcessEventsFlag>)
+[gazebo-1] #27   Object "/lib/x86_64-linux-gnu/libglib-2.0.so.0", at 0x7faf4511cad2, in g_main_context_iteration
+[gazebo-1] #26   Object "/lib/x86_64-linux-gnu/libglib-2.0.so.0", at 0x7faf4517cbf6, in 
+[gazebo-1] #25   Object "/lib/x86_64-linux-gnu/libglib-2.0.so.0", at 0x7faf4511d634, in 
+[gazebo-1] #24   Object "/lib/x86_64-linux-gnu/libQt5Core.so.5", at 0x7faf4801bc0e, in 
+[gazebo-1] #23   Object "/lib/x86_64-linux-gnu/libQt5Core.so.5", at 0x7faf47fc194a, in QCoreApplicationPrivate::sendPostedEvents(QObject*, int, QThreadData*)
+[gazebo-1] #22   Object "/lib/x86_64-linux-gnu/libQt5Core.so.5", at 0x7faf47fbe117, in QCoreApplication::notifyInternal2(QObject*, QEvent*)
+[gazebo-1] #21   Object "/lib/x86_64-linux-gnu/libQt5Widgets.so.5", at 0x7faf476f9d44, in QApplicationPrivate::notify_helper(QObject*, QEvent*)
+[gazebo-1] #20   Object "/lib/x86_64-linux-gnu/libQt5Core.so.5", at 0x7faf47fec342, in QObject::event(QEvent*)
+[gazebo-1] #19   Object "/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libMinimalScene.so", at 0x7faf18160224, in gz::gui::plugins::RenderWindowItem::Ready()
+[gazebo-1] #18   Object "/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libMinimalScene.so", at 0x7faf1815feb4, in gz::gui::plugins::RenderThread::Initialize[abi:cxx11]()
+[gazebo-1] #17   Object "/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libMinimalScene.so", at 0x7faf181701df, in gz::gui::plugins::RenderThreadRhiOpenGL::Initialize[abi:cxx11]()
+[gazebo-1] #16   Object "/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libMinimalScene.so", at 0x7faf18164ac9, in gz::gui::plugins::GzRenderer::Initialize[abi:cxx11](gz::gui::plugins::RenderThreadRhi&)
+[gazebo-1] #15   Object "/opt/ros/jazzy/opt/gz_rendering_vendor/lib/libgz-rendering8.so.8", at 0x7faf180f9d22, in gz::rendering::v8::RenderEngineManager::Engine(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+[gazebo-1] #14   Object "/opt/ros/jazzy/opt/gz_rendering_vendor/lib/libgz-rendering8.so.8", at 0x7faf180f9a74, in gz::rendering::v8::RenderEngineManagerPrivate::Engine(EngineInfo, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+[gazebo-1] #13   Object "/opt/ros/jazzy/opt/gz_rendering_vendor/lib/libgz-rendering8.so.8", at 0x7faf18101e7f, in gz::rendering::v8::BaseRenderEngine::Init()
+[gazebo-1] #12   Object "/opt/ros/jazzy/opt/gz_rendering_vendor/lib/gz-rendering-8/engine-plugins/libgz-rendering-ogre2.so", at 0x7fae7218ea26, in gz::rendering::v8::Ogre2RenderEngine::InitImpl()
+[gazebo-1] #11   Object "/opt/ros/jazzy/opt/gz_rendering_vendor/lib/gz-rendering-8/engine-plugins/libgz-rendering-ogre2.so", at 0x7fae7219180b, in gz::rendering::v8::Ogre2RenderEngine::InitAttempt()
+[gazebo-1] #10   Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/libOgreNextMain.so.2.3.3", at 0x7fae71cf47bf, in Ogre::ResourceGroupManager::initialiseAllResourceGroups(bool)
+[gazebo-1] #9    Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/libOgreNextMain.so.2.3.3", at 0x7fae71cf3e43, in Ogre::ResourceGroupManager::parseResourceGroupScripts(Ogre::ResourceGroupManager::ResourceGroup*)
+[gazebo-1] #8    Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/libOgreNextMain.so.2.3.3", at 0x7fae71d35acc, in Ogre::ScriptCompilerManager::parseScript(Ogre::SharedPtr<Ogre::DataStream>&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+[gazebo-1] #7    Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/libOgreNextMain.so.2.3.3", at 0x7fae71d2e564, in Ogre::ScriptCompiler::compile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+[gazebo-1] #6    Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/libOgreNextMain.so.2.3.3", at 0x7fae71d2e29b, in Ogre::ScriptCompiler::compile(Ogre::SharedPtr<std::__cxx11::list<Ogre::SharedPtr<Ogre::ConcreteNode>, Ogre::STLAllocator<Ogre::SharedPtr<Ogre::ConcreteNode>, Ogre::CategorisedAllocPolicy<(Ogre::MemoryCategory)0> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+[gazebo-1] #5    Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/libOgreNextMain.so.2.3.3", at 0x7fae71d40483, in Ogre::MaterialTranslator::translate(Ogre::ScriptCompiler*, Ogre::SharedPtr<Ogre::AbstractNode> const&)
+[gazebo-1] #4    Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/libOgreNextMain.so.2.3.3", at 0x7fae71d41362, in Ogre::TechniqueTranslator::translate(Ogre::ScriptCompiler*, Ogre::SharedPtr<Ogre::AbstractNode> const&)
+[gazebo-1] #3    Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/libOgreNextMain.so.2.3.3", at 0x7fae71d43c76, in Ogre::PassTranslator::translate(Ogre::ScriptCompiler*, Ogre::SharedPtr<Ogre::AbstractNode> const&)
+[gazebo-1] #2    Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/libOgreNextMain.so.2.3.3", at 0x7fae71db52d6, in Ogre::Technique::createPass()
+[gazebo-1] #1    Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/libOgreNextMain.so.2.3.3", at 0x7fae71cafcaf, in Ogre::Pass::Pass(Ogre::Technique*, unsigned short)
+[gazebo-1] #0    Object "/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib/libOgreNextMain.so.2.3.3", at 0x7fae71bdf9e6, in Ogre::Hlms::createDatablock(Ogre::IdString, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, Ogre::HlmsMacroblock const&, Ogre::HlmsBlendblock const&, std::vector<std::pair<Ogre::IdString, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, Ogre::STLAllocator<std::pair<Ogre::IdString, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, Ogre::CategorisedAllocPolicy<(Ogre::MemoryCategory)0> > > const&, bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+[gazebo-1] Segmentation fault (Address not mapped to object [0x220])
+[gazebo-1] [1;32m[GUI] [0m[1;3[1;32m[Msg] [0m[1;32mDiffDrive subscribing to twist messages on [[0m[1;32m/meal_bot/cmd_vel[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::DiffDrive[0m[1;36m] for entity [[0m[1;36m943[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mOdometryPublisher publishing odometry on [[0m[1;32m/meal_bot/odom[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mOdometryPublisher publishing odometry with covariance on [[0m[1;32m/model/meal_bot/odometry_with_covariance[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mOdometryPublisher publishing Pose_V (TF) on [[0m[1;32m/meal_bot/tf[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::OdometryPublisher[0m[1;36m] for entity [[0m[1;36m943[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::JointStatePublisher[0m[1;36m] for entity [[0m[1;36m943[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [UserCommands.cc:1093] [0m[1;36mCreated entity [[0m[1;36m943[0m[1;36m] named [[0m[1;36mmeal_bot[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:953] [0m[1;36mInitialization needed[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:349] [0m[1;36mInitializing render context[0m[1;36m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoading plugin [[0m[1;32mgz-rendering-ogre2[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m1[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m0[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:627] [0m[1;36mCreating PostUpdate worker threads: [0m[1;36m6[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m0[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m1[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m2[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m3[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m4[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [RenderUtil.cc:2646] [0m[1;36mCreate scene [[0m[1;36mscene[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:391] [0m[1;36mRendering Thread initialized[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:953] [0m[1;36mInitialization needed[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Lidar.cc:139] [0m[1;36mLaser scans for [[0m[1;36mmeal_bot::meal_bot/base_footprint::lidar[0m[1;36m] advertised on [[0m[1;36m/meal_bot/scan[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [GpuLidarSensor.cc:164] [0m[1;36mLidar points for [[0m[1;36mmeal_bot::meal_bot/base_footprint::lidar[0m[1;36m] advertised on [[0m[1;36m/meal_bot/scan/points[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SignalHandler.cc:142] [0m[1;36mReceived signal[[0m[1;36m2[0m[1;36m].[0m
+[gazebo-1] [1;36m[Dbg] [ServerPrivate.cc:122] [0m[1;36mServer received signal[[0m[1;36m2[0m[1;36m][0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:565] [0m[1;36mSensorsPrivate::Stop[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:551] [0m[1;36mSensorsPrivate::RenderThread stopped[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [gz.cc:434] [0m[1;36mShutting down gz-sim-server[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m4[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m0[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36mExiting postupdate worker thread ([0m[1;36m2[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[0m
+[gazebo-1] [1;36mExiting postupdate worker thread ([0m[1;36m3[0m[1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m1[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:565] [0m[1;36mSensorsPrivate::Stop[0m[1;36m[0m
+[INFO] [gazebo-1]: process has finished cleanly [pid 288]
