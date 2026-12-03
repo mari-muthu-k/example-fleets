@@ -18,11 +18,11 @@ text-align:left;vertical-align:top;font-size:.9rem}th{background:#eef2f5}code{fo
 <tr><th>Source branch</th><th>Migration branch</th><th>Baseline commit</th></tr>
 <tr><td>main</td><td>ros2-jazzy-1.2.5</td><td>d138e1eb7f22e8fba3bfc3c3d24b32662ad143b7</td></tr>
 </table>
-<p>Latest stage: <strong>migrate</strong> (incomplete).</p>
+<p>Latest stage: <strong>migrate</strong> (success).</p>
 <table>
 <tr><th>Section</th><th>State</th><th>Outcome</th></tr>
 <tr><td>Analysis</td><td>ok</td><td>success</td></tr>
-<tr><td>Changes</td><td>ok</td><td>incomplete</td></tr>
+<tr><td>Changes</td><td>ok</td><td>success</td></tr>
 <tr><td>Build</td><td>not run</td><td></td></tr>
 <tr><td>Verification</td><td>not run</td><td></td></tr>
 <tr><td>Fleet assumptions</td><td>not run</td><td></td></tr>
@@ -53,7 +53,7 @@ text-align:left;vertical-align:top;font-size:.9rem}th{background:#eef2f5}code{fo
 <tr><td>meal_bot</td></tr>
 </table>
 <h2 id="changes">Changes <span class="state ok">ok</span></h2>
-<p>Outcome: <strong>incomplete</strong>.</p>
+<p>Outcome: <strong>success</strong>.</p>
 <h3>Rules</h3>
 <table>
 <tr><th>Rule ID</th><th>Changes</th></tr>
@@ -62,52 +62,20 @@ text-align:left;vertical-align:top;font-size:.9rem}th{background:#eef2f5}code{fo
 <tr><td>gazebo.harmonic</td><td>3</td></tr>
 <tr><td>interfaces.rosidl</td><td>1</td></tr>
 <tr><td>launch.nav2_params</td><td>1</td></tr>
-<tr><td>launch.reference_rewrite</td><td>9</td></tr>
-<tr><td>launch.ros2_xml</td><td>5</td></tr>
+<tr><td>launch.ros2_xml</td><td>10</td></tr>
 <tr><td>metadata.ament_cmake</td><td>1</td></tr>
-<tr><td>metadata.dependency_rename.package_xml</td><td>7</td></tr>
 <tr><td>metadata.package_format_3</td><td>1</td></tr>
-<tr><td>metadata.runtime_dependencies</td><td>1</td></tr>
-<tr><td>python.actionlib.move_base</td><td>14</td></tr>
-<tr><td>python.gazebo.msgs</td><td>6</td></tr>
-<tr><td>python.noop</td><td>6</td></tr>
-<tr><td>python.rospkg.get_path</td><td>2</td></tr>
-<tr><td>python.rospy.exception</td><td>3</td></tr>
-<tr><td>python.rospy.import</td><td>10</td></tr>
-<tr><td>python.rospy.lifecycle</td><td>34</td></tr>
-<tr><td>python.rospy.logging</td><td>13</td></tr>
-<tr><td>python.rospy.node</td><td>6</td></tr>
-<tr><td>python.rospy.parameter</td><td>19</td></tr>
-<tr><td>python.rospy.publisher</td><td>9</td></tr>
-<tr><td>python.rospy.service</td><td>5</td></tr>
-<tr><td>python.rospy.subscriber</td><td>6</td></tr>
-<tr><td>python.rospy.time</td><td>16</td></tr>
+<tr><td>python.noop</td><td>11</td></tr>
 <tr><td>vendored.repos</td><td>1</td></tr>
 </table>
 <h3>Status</h3>
 <table>
 <tr><th>Status</th><th>Changes</th></tr>
-<tr><td>changed</td><td>167</td></tr>
-<tr><td>todo</td><td>8</td></tr>
-<tr><td>unchanged</td><td>7</td></tr>
+<tr><td>changed</td><td>8</td></tr>
+<tr><td>unchanged</td><td>24</td></tr>
 </table>
 <h3>Open TODO markers</h3>
-<table>
-<tr><th>File</th><th>Rule ID</th><th>Reason</th></tr>
-<tr><td>src/hospital_fleets/move_base_hospital.launch.xml</td><td>launch.ros2_xml</td><td>move_base key DWAPlannerROS/holonomic_robot from src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from src/hospital_fleets/config/move_base_hospital_nav2_params.yaml</td></tr>
-<tr><td>src/hospital_fleets/move_base_hospital.launch.xml</td><td>launch.ros2_xml</td><td>move_base key clearing_rotation_allowed from src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from src/hospital_fleets/config/move_base_hospital_nav2_params.yaml</td></tr>
-<tr><td>src/hospital_fleets/move_base_hospital.launch.xml</td><td>launch.ros2_xml</td><td>move_base key controller_patience from src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from src/hospital_fleets/config/move_base_hospital_nav2_params.yaml</td></tr>
-<tr><td>src/hospital_fleets/move_base_hospital.launch.xml</td><td>launch.ros2_xml</td><td>move_base key planner_patience from src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from src/hospital_fleets/config/move_base_hospital_nav2_params.yaml</td></tr>
-<tr><td>src/hospital_fleets/move_base_hospital.launch.xml</td><td>launch.ros2_xml</td><td>move_base key recovery_behavior_enabled from src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from src/hospital_fleets/config/move_base_hospital_nav2_params.yaml</td></tr>
-<tr><td>src/hospital_fleets/scripts/build_map.py</td><td>python.gazebo.msgs</td><td>gazebo_msgs ModelState (gazebo_msgs.msg) has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge service /world/&lt;world&gt;/set_pose (ros_gz_interfaces/srv/SetEntityPose, pose and entity name)</td></tr>
-<tr><td>src/hospital_fleets/scripts/build_map.py</td><td>python.gazebo.msgs</td><td>gazebo_msgs SetModelState (gazebo_msgs.srv) has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge service /world/&lt;world&gt;/set_pose (ros_gz_interfaces/srv/SetEntityPose)</td></tr>
-<tr><td>src/hospital_fleets/scripts/build_map.py</td><td>python.gazebo.msgs</td><td>gazebo_msgs topic or service /gazebo/set_model_state has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge service /world/&lt;world&gt;/set_pose (ros_gz_interfaces/srv/SetEntityPose)</td></tr>
-<tr><td>src/hospital_fleets/scripts/build_map.py</td><td>python.gazebo.msgs</td><td>gazebo_msgs topic or service /gazebo/set_model_state has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge service /world/&lt;world&gt;/set_pose (ros_gz_interfaces/srv/SetEntityPose)</td></tr>
-<tr><td>src/hospital_fleets/scripts/corridor_watch.py</td><td>python.actionlib.move_base</td><td>actionlib_msgs.msg GoalStatusArray has no direct ROS 2 equivalent; use action_msgs.msg and the action&#x27;s status topic</td></tr>
-<tr><td>src/hospital_fleets/scripts/corridor_watch.py</td><td>python.actionlib.move_base</td><td>move_base_msgs has no ROS 2 equivalent for MoveBaseActionGoal; use nav2_msgs (NavigateToPose action) or the action&#x27;s own topics</td></tr>
-<tr><td>src/hospital_fleets/scripts/corridor_watch.py</td><td>python.gazebo.msgs</td><td>gazebo_msgs ModelStates (gazebo_msgs.msg) has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge topic /world/&lt;world&gt;/dynamic_pose/info (tf2_msgs/msg/TFMessage from gz.msgs.Pose_V)</td></tr>
-<tr><td>src/hospital_fleets/scripts/corridor_watch.py</td><td>python.gazebo.msgs</td><td>gazebo_msgs topic or service /gazebo/model_states has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge topic /world/&lt;world&gt;/dynamic_pose/info (tf2_msgs/msg/TFMessage from gz.msgs.Pose_V)</td></tr>
-</table>
+<p>None.</p>
 <h2 id="build">Build <span class="state not_run">not run</span></h2>
 <p>Not run yet: <code>migration/logs/build.json</code> does not exist.</p>
 <h2 id="verification">Verification <span class="state not_run">not run</span></h2>

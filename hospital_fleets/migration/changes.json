@@ -2,7 +2,7 @@
   "applications": [
     {
       "output_path": "Dockerfile",
-      "reason": null,
+      "reason": "no ROS 1 content found in this Dockerfile",
       "robot_id": null,
       "rule_id": "docker.jazzy",
       "source_location": {
@@ -11,11 +11,11 @@
         "path": "Dockerfile"
       },
       "source_path": "Dockerfile",
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "output_path": "docker-compose.yaml",
-      "reason": null,
+      "reason": "no ROS 1 content found in this compose file",
       "robot_id": null,
       "rule_id": "docker.jazzy",
       "source_location": {
@@ -24,11 +24,11 @@
         "path": "docker-compose.yaml"
       },
       "source_path": "docker-compose.yaml",
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/CMakeLists.txt",
-      "reason": null,
+      "reason": "input already uses the ROS 2 representation",
       "robot_id": null,
       "rule_id": "metadata.ament_cmake",
       "source_location": {
@@ -37,72 +37,59 @@
         "path": "src/hospital_fleets/CMakeLists.txt"
       },
       "source_path": "src/hospital_fleets/CMakeLists.txt",
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/build_map.launch.xml",
-      "reason": null,
+      "reason": "input already uses the ROS 2 launch representation",
       "robot_id": null,
       "rule_id": "launch.ros2_xml",
       "source_location": {
         "column": null,
         "line": null,
-        "path": "src/hospital_fleets/build_map.launch"
+        "path": "src/hospital_fleets/build_map.launch.xml"
       },
-      "source_path": "src/hospital_fleets/build_map.launch",
-      "status": "changed"
+      "source_path": "src/hospital_fleets/build_map.launch.xml",
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/hospital_fleets.launch.xml",
-      "reason": null,
+      "reason": "input already uses the ROS 2 launch representation",
       "robot_id": null,
       "rule_id": "launch.ros2_xml",
       "source_location": {
         "column": null,
         "line": null,
-        "path": "src/hospital_fleets/hospital_fleets.launch"
+        "path": "src/hospital_fleets/hospital_fleets.launch.xml"
       },
-      "source_path": "src/hospital_fleets/hospital_fleets.launch",
-      "status": "changed"
+      "source_path": "src/hospital_fleets/hospital_fleets.launch.xml",
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/hospital_sim.launch.xml",
-      "reason": null,
+      "reason": "input already uses the ROS 2 launch representation",
       "robot_id": null,
       "rule_id": "launch.ros2_xml",
       "source_location": {
         "column": null,
         "line": null,
-        "path": "src/hospital_fleets/hospital_sim.launch"
+        "path": "src/hospital_fleets/hospital_sim.launch.xml"
       },
-      "source_path": "src/hospital_fleets/hospital_sim.launch",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/config/move_base_hospital_nav2_params.yaml",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "launch.nav2_params",
-      "source_location": {
-        "column": null,
-        "line": null,
-        "path": "src/hospital_fleets/move_base_hospital.launch"
-      },
-      "source_path": "src/hospital_fleets/move_base_hospital.launch",
-      "status": "changed"
+      "source_path": "src/hospital_fleets/hospital_sim.launch.xml",
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/move_base_hospital.launch.xml",
-      "reason": null,
+      "reason": "input already uses the ROS 2 launch representation",
       "robot_id": null,
       "rule_id": "launch.ros2_xml",
       "source_location": {
         "column": null,
         "line": null,
-        "path": "src/hospital_fleets/move_base_hospital.launch"
+        "path": "src/hospital_fleets/move_base_hospital.launch.xml"
       },
-      "source_path": "src/hospital_fleets/move_base_hospital.launch",
-      "status": "changed"
+      "source_path": "src/hospital_fleets/move_base_hospital.launch.xml",
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/msg/CorridorSummary.msg",
@@ -119,98 +106,7 @@
     },
     {
       "output_path": "src/hospital_fleets/package.xml",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "metadata.dependency_rename.package_xml",
-      "source_location": {
-        "column": null,
-        "line": null,
-        "path": "src/hospital_fleets/package.xml"
-      },
-      "source_path": "src/hospital_fleets/package.xml",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/package.xml",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "metadata.dependency_rename.package_xml",
-      "source_location": {
-        "column": null,
-        "line": null,
-        "path": "src/hospital_fleets/package.xml"
-      },
-      "source_path": "src/hospital_fleets/package.xml",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/package.xml",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "metadata.dependency_rename.package_xml",
-      "source_location": {
-        "column": null,
-        "line": null,
-        "path": "src/hospital_fleets/package.xml"
-      },
-      "source_path": "src/hospital_fleets/package.xml",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/package.xml",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "metadata.dependency_rename.package_xml",
-      "source_location": {
-        "column": null,
-        "line": null,
-        "path": "src/hospital_fleets/package.xml"
-      },
-      "source_path": "src/hospital_fleets/package.xml",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/package.xml",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "metadata.dependency_rename.package_xml",
-      "source_location": {
-        "column": null,
-        "line": null,
-        "path": "src/hospital_fleets/package.xml"
-      },
-      "source_path": "src/hospital_fleets/package.xml",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/package.xml",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "metadata.dependency_rename.package_xml",
-      "source_location": {
-        "column": null,
-        "line": null,
-        "path": "src/hospital_fleets/package.xml"
-      },
-      "source_path": "src/hospital_fleets/package.xml",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/package.xml",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "metadata.dependency_rename.package_xml",
-      "source_location": {
-        "column": null,
-        "line": null,
-        "path": "src/hospital_fleets/package.xml"
-      },
-      "source_path": "src/hospital_fleets/package.xml",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/package.xml",
-      "reason": null,
+      "reason": "input already uses the ROS 2 representation",
       "robot_id": null,
       "rule_id": "metadata.package_format_3",
       "source_location": {
@@ -219,319 +115,33 @@
         "path": "src/hospital_fleets/package.xml"
       },
       "source_path": "src/hospital_fleets/package.xml",
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/robot.launch.xml",
-      "reason": null,
+      "reason": "input already uses the ROS 2 launch representation",
       "robot_id": null,
       "rule_id": "launch.ros2_xml",
       "source_location": {
         "column": null,
         "line": null,
-        "path": "src/hospital_fleets/robot.launch"
+        "path": "src/hospital_fleets/robot.launch.xml"
       },
-      "source_path": "src/hospital_fleets/robot.launch",
-      "status": "changed"
+      "source_path": "src/hospital_fleets/robot.launch.xml",
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
+      "reason": "no supported deterministic Python construct found",
       "robot_id": null,
-      "rule_id": "python.rospy.import",
+      "rule_id": "python.noop",
       "source_location": {
         "column": 1,
         "line": 1,
         "path": "src/hospital_fleets/scripts/build_map.py"
       },
       "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.import",
-      "source_location": {
-        "column": 1,
-        "line": 14,
-        "path": "src/hospital_fleets/scripts/build_map.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": "gazebo_msgs ModelState (gazebo_msgs.msg) has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge service /world/<world>/set_pose (ros_gz_interfaces/srv/SetEntityPose, pose and entity name)",
-      "robot_id": null,
-      "rule_id": "python.gazebo.msgs",
-      "source_location": {
-        "column": 1,
-        "line": 15,
-        "path": "src/hospital_fleets/scripts/build_map.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "todo"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": "gazebo_msgs SetModelState (gazebo_msgs.srv) has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge service /world/<world>/set_pose (ros_gz_interfaces/srv/SetEntityPose)",
-      "robot_id": null,
-      "rule_id": "python.gazebo.msgs",
-      "source_location": {
-        "column": 1,
-        "line": 16,
-        "path": "src/hospital_fleets/scripts/build_map.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "todo"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 1,
-        "line": 19,
-        "path": "src/hospital_fleets/scripts/build_map.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_location": {
-        "column": 16,
-        "line": 20,
-        "path": "src/hospital_fleets/scripts/build_map.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_location": {
-        "column": 43,
-        "line": 20,
-        "path": "src/hospital_fleets/scripts/build_map.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_location": {
-        "column": 16,
-        "line": 21,
-        "path": "src/hospital_fleets/scripts/build_map.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_location": {
-        "column": 43,
-        "line": 21,
-        "path": "src/hospital_fleets/scripts/build_map.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_location": {
-        "column": 8,
-        "line": 22,
-        "path": "src/hospital_fleets/scripts/build_map.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_location": {
-        "column": 7,
-        "line": 23,
-        "path": "src/hospital_fleets/scripts/build_map.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_location": {
-        "column": 7,
-        "line": 24,
-        "path": "src/hospital_fleets/scripts/build_map.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_location": {
-        "column": 9,
-        "line": 25,
-        "path": "src/hospital_fleets/scripts/build_map.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.service",
-      "source_location": {
-        "column": 1,
-        "line": 32,
-        "path": "src/hospital_fleets/scripts/build_map.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": "gazebo_msgs topic or service /gazebo/set_model_state has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge service /world/<world>/set_pose (ros_gz_interfaces/srv/SetEntityPose)",
-      "robot_id": null,
-      "rule_id": "python.gazebo.msgs",
-      "source_location": {
-        "column": 24,
-        "line": 32,
-        "path": "src/hospital_fleets/scripts/build_map.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "todo"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.service",
-      "source_location": {
-        "column": 13,
-        "line": 33,
-        "path": "src/hospital_fleets/scripts/build_map.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": "gazebo_msgs topic or service /gazebo/set_model_state has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge service /world/<world>/set_pose (ros_gz_interfaces/srv/SetEntityPose)",
-      "robot_id": null,
-      "rule_id": "python.gazebo.msgs",
-      "source_location": {
-        "column": 32,
-        "line": 33,
-        "path": "src/hospital_fleets/scripts/build_map.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "todo"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.service",
-      "source_location": {
-        "column": 5,
-        "line": 50,
-        "path": "src/hospital_fleets/scripts/build_map.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 5,
-        "line": 51,
-        "path": "src/hospital_fleets/scripts/build_map.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 5,
-        "line": 53,
-        "path": "src/hospital_fleets/scripts/build_map.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 12,
-        "line": 54,
-        "path": "src/hospital_fleets/scripts/build_map.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_location": {
-        "column": 9,
-        "line": 75,
-        "path": "src/hospital_fleets/scripts/build_map.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_location": {
-        "column": 1,
-        "line": 92,
-        "path": "src/hospital_fleets/scripts/build_map.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/scripts/check_only_route.py",
@@ -587,432 +197,16 @@
     },
     {
       "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
+      "reason": "no supported deterministic Python construct found",
       "robot_id": null,
-      "rule_id": "python.rospy.import",
+      "rule_id": "python.noop",
       "source_location": {
         "column": 1,
         "line": 1,
         "path": "src/hospital_fleets/scripts/corridor_watch.py"
       },
       "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospkg.get_path",
-      "source_location": {
-        "column": 1,
-        "line": 27,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.import",
-      "source_location": {
-        "column": 1,
-        "line": 28,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": "actionlib_msgs.msg GoalStatusArray has no direct ROS 2 equivalent; use action_msgs.msg and the action's status topic",
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_location": {
-        "column": 1,
-        "line": 29,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "todo"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": "gazebo_msgs ModelStates (gazebo_msgs.msg) has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge topic /world/<world>/dynamic_pose/info (tf2_msgs/msg/TFMessage from gz.msgs.Pose_V)",
-      "robot_id": null,
-      "rule_id": "python.gazebo.msgs",
-      "source_location": {
-        "column": 1,
-        "line": 30,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "todo"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": "move_base_msgs has no ROS 2 equivalent for MoveBaseActionGoal; use nav2_msgs (NavigateToPose action) or the action's own topics",
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_location": {
-        "column": 1,
-        "line": 31,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "todo"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.node",
-      "source_location": {
-        "column": 1,
-        "line": 51,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.node",
-      "source_location": {
-        "column": 1,
-        "line": 53,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_location": {
-        "column": 27,
-        "line": 54,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_location": {
-        "column": 29,
-        "line": 55,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_location": {
-        "column": 22,
-        "line": 57,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_location": {
-        "column": 16,
-        "line": 61,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospkg.get_path",
-      "source_location": {
-        "column": 24,
-        "line": 62,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_location": {
-        "column": 19,
-        "line": 66,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_location": {
-        "column": 13,
-        "line": 69,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.publisher",
-      "source_location": {
-        "column": 20,
-        "line": 92,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.subscriber",
-      "source_location": {
-        "column": 9,
-        "line": 93,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": "gazebo_msgs topic or service /gazebo/model_states has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge topic /world/<world>/dynamic_pose/info (tf2_msgs/msg/TFMessage from gz.msgs.Pose_V)",
-      "robot_id": null,
-      "rule_id": "python.gazebo.msgs",
-      "source_location": {
-        "column": 26,
-        "line": 93,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "todo"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.subscriber",
-      "source_location": {
-        "column": 13,
-        "line": 95,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.subscriber",
-      "source_location": {
-        "column": 13,
-        "line": 96,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_location": {
-        "column": 15,
-        "line": 100,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_location": {
-        "column": 24,
-        "line": 101,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_location": {
-        "column": 43,
-        "line": 101,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_location": {
-        "column": 9,
-        "line": 104,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.publisher",
-      "source_location": {
-        "column": 9,
-        "line": 118,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_location": {
-        "column": 9,
-        "line": 121,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_location": {
-        "column": 21,
-        "line": 176,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_location": {
-        "column": 17,
-        "line": 181,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 5,
-        "line": 251,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_location": {
-        "column": 9,
-        "line": 255,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 9,
-        "line": 256,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 5,
-        "line": 258,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 11,
-        "line": 263,
-        "path": "src/hospital_fleets/scripts/corridor_watch.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/scripts/deadlock_tracker.py",
@@ -1029,211 +223,16 @@
     },
     {
       "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
+      "reason": "no supported deterministic Python construct found",
       "robot_id": null,
-      "rule_id": "python.rospy.import",
+      "rule_id": "python.noop",
       "source_location": {
         "column": 1,
         "line": 1,
         "path": "src/hospital_fleets/scripts/fleet_monitor.py"
       },
       "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.import",
-      "source_location": {
-        "column": 1,
-        "line": 7,
-        "path": "src/hospital_fleets/scripts/fleet_monitor.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.node",
-      "source_location": {
-        "column": 1,
-        "line": 12,
-        "path": "src/hospital_fleets/scripts/fleet_monitor.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.node",
-      "source_location": {
-        "column": 1,
-        "line": 14,
-        "path": "src/hospital_fleets/scripts/fleet_monitor.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 25,
-        "line": 19,
-        "path": "src/hospital_fleets/scripts/fleet_monitor.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.subscriber",
-      "source_location": {
-        "column": 38,
-        "line": 24,
-        "path": "src/hospital_fleets/scripts/fleet_monitor.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_location": {
-        "column": 77,
-        "line": 33,
-        "path": "src/hospital_fleets/scripts/fleet_monitor.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_location": {
-        "column": 59,
-        "line": 39,
-        "path": "src/hospital_fleets/scripts/fleet_monitor.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_location": {
-        "column": 59,
-        "line": 39,
-        "path": "src/hospital_fleets/scripts/fleet_monitor.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 5,
-        "line": 45,
-        "path": "src/hospital_fleets/scripts/fleet_monitor.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_location": {
-        "column": 12,
-        "line": 47,
-        "path": "src/hospital_fleets/scripts/fleet_monitor.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 5,
-        "line": 48,
-        "path": "src/hospital_fleets/scripts/fleet_monitor.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 11,
-        "line": 49,
-        "path": "src/hospital_fleets/scripts/fleet_monitor.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 9,
-        "line": 51,
-        "path": "src/hospital_fleets/scripts/fleet_monitor.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 9,
-        "line": 55,
-        "path": "src/hospital_fleets/scripts/fleet_monitor.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_location": {
-        "column": 27,
-        "line": 55,
-        "path": "src/hospital_fleets/scripts/fleet_monitor.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/scripts/footprint_overlap.py",
@@ -1250,930 +249,33 @@
     },
     {
       "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
+      "reason": "no supported deterministic Python construct found",
       "robot_id": null,
-      "rule_id": "python.rospy.import",
+      "rule_id": "python.noop",
       "source_location": {
         "column": 1,
         "line": 1,
         "path": "src/hospital_fleets/scripts/mission_runner.py"
       },
       "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_location": {
-        "column": 1,
-        "line": 14,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.import",
-      "source_location": {
-        "column": 1,
-        "line": 15,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_location": {
-        "column": 1,
-        "line": 17,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_location": {
-        "column": 1,
-        "line": 19,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.node",
-      "source_location": {
-        "column": 1,
-        "line": 24,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.node",
-      "source_location": {
-        "column": 1,
-        "line": 26,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_location": {
-        "column": 19,
-        "line": 26,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 22,
-        "line": 28,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.publisher",
-      "source_location": {
-        "column": 27,
-        "line": 36,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_location": {
-        "column": 31,
-        "line": 38,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.publisher",
-      "source_location": {
-        "column": 30,
-        "line": 40,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_location": {
-        "column": 23,
-        "line": 42,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.service",
-      "source_location": {
-        "column": 31,
-        "line": 43,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.publisher",
-      "source_location": {
-        "column": 24,
-        "line": 44,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_location": {
-        "column": 9,
-        "line": 54,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.publisher",
-      "source_location": {
-        "column": 9,
-        "line": 55,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_location": {
-        "column": 15,
-        "line": 62,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_location": {
-        "column": 34,
-        "line": 62,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 16,
-        "line": 65,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_location": {
-        "column": 15,
-        "line": 66,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 42,
-        "line": 66,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_location": {
-        "column": 16,
-        "line": 73,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_location": {
-        "column": 9,
-        "line": 74,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_location": {
-        "column": 9,
-        "line": 75,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_location": {
-        "column": 9,
-        "line": 76,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_location": {
-        "column": 9,
-        "line": 78,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_location": {
-        "column": 9,
-        "line": 79,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_location": {
-        "column": 13,
-        "line": 82,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_location": {
-        "column": 45,
-        "line": 82,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_location": {
-        "column": 48,
-        "line": 84,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_location": {
-        "column": 52,
-        "line": 85,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 16,
-        "line": 87,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_location": {
-        "column": 13,
-        "line": 92,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.service",
-      "source_location": {
-        "column": 17,
-        "line": 96,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.exception",
-      "source_location": {
-        "column": 20,
-        "line": 97,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 13,
-        "line": 99,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.publisher",
-      "source_location": {
-        "column": 13,
-        "line": 107,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 13,
-        "line": 109,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 9,
-        "line": 110,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 15,
-        "line": 113,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 20,
-        "line": 117,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 24,
-        "line": 123,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 17,
-        "line": 128,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 13,
-        "line": 132,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 5,
-        "line": 136,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.exception",
-      "source_location": {
-        "column": 12,
-        "line": 139,
-        "path": "src/hospital_fleets/scripts/mission_runner.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
+      "reason": "no supported deterministic Python construct found",
       "robot_id": null,
-      "rule_id": "python.rospy.import",
+      "rule_id": "python.noop",
       "source_location": {
         "column": 1,
         "line": 1,
         "path": "src/hospital_fleets/scripts/start_gate.py"
       },
       "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.import",
-      "source_location": {
-        "column": 1,
-        "line": 13,
-        "path": "src/hospital_fleets/scripts/start_gate.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 5,
-        "line": 19,
-        "path": "src/hospital_fleets/scripts/start_gate.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_location": {
-        "column": 18,
-        "line": 20,
-        "path": "src/hospital_fleets/scripts/start_gate.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_location": {
-        "column": 21,
-        "line": 21,
-        "path": "src/hospital_fleets/scripts/start_gate.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.subscriber",
-      "source_location": {
-        "column": 21,
-        "line": 32,
-        "path": "src/hospital_fleets/scripts/start_gate.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.subscriber",
-      "source_location": {
-        "column": 21,
-        "line": 33,
-        "path": "src/hospital_fleets/scripts/start_gate.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.publisher",
-      "source_location": {
-        "column": 14,
-        "line": 34,
-        "path": "src/hospital_fleets/scripts/start_gate.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 11,
-        "line": 37,
-        "path": "src/hospital_fleets/scripts/start_gate.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_location": {
-        "column": 39,
-        "line": 37,
-        "path": "src/hospital_fleets/scripts/start_gate.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_location": {
-        "column": 39,
-        "line": 37,
-        "path": "src/hospital_fleets/scripts/start_gate.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 9,
-        "line": 38,
-        "path": "src/hospital_fleets/scripts/start_gate.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_location": {
-        "column": 16,
-        "line": 39,
-        "path": "src/hospital_fleets/scripts/start_gate.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_location": {
-        "column": 35,
-        "line": 39,
-        "path": "src/hospital_fleets/scripts/start_gate.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 12,
-        "line": 41,
-        "path": "src/hospital_fleets/scripts/start_gate.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 11,
-        "line": 42,
-        "path": "src/hospital_fleets/scripts/start_gate.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.publisher",
-      "source_location": {
-        "column": 13,
-        "line": 44,
-        "path": "src/hospital_fleets/scripts/start_gate.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_location": {
-        "column": 13,
-        "line": 45,
-        "path": "src/hospital_fleets/scripts/start_gate.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 13,
-        "line": 46,
-        "path": "src/hospital_fleets/scripts/start_gate.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_location": {
-        "column": 12,
-        "line": 48,
-        "path": "src/hospital_fleets/scripts/start_gate.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_location": {
-        "column": 21,
-        "line": 51,
-        "path": "src/hospital_fleets/scripts/start_gate.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_location": {
-        "column": 21,
-        "line": 53,
-        "path": "src/hospital_fleets/scripts/start_gate.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_location": {
-        "column": 13,
-        "line": 55,
-        "path": "src/hospital_fleets/scripts/start_gate.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.exception",
-      "source_location": {
-        "column": 16,
-        "line": 59,
-        "path": "src/hospital_fleets/scripts/start_gate.py"
-      },
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/urdf/map_probe.sdf",
-      "reason": null,
+      "reason": "no Gazebo Classic plugin found in this SDF model",
       "robot_id": null,
       "rule_id": "gazebo.harmonic",
       "source_location": {
@@ -2182,24 +284,11 @@
         "path": "src/hospital_fleets/urdf/map_probe.sdf"
       },
       "source_path": "src/hospital_fleets/urdf/map_probe.sdf",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/config/medical_bot_bridge.yaml",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "gazebo.bridge_yaml",
-      "source_location": {
-        "column": null,
-        "line": null,
-        "path": "src/hospital_fleets/urdf/medical_bot.urdf.xacro"
-      },
-      "source_path": "src/hospital_fleets/urdf/medical_bot.urdf.xacro",
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/urdf/medical_bot.urdf.xacro",
-      "reason": null,
+      "reason": "no Gazebo Classic diff drive, laser or Gazebo/<Color> material found",
       "robot_id": null,
       "rule_id": "gazebo.harmonic",
       "source_location": {
@@ -2208,11 +297,11 @@
         "path": "src/hospital_fleets/urdf/medical_bot.urdf.xacro"
       },
       "source_path": "src/hospital_fleets/urdf/medical_bot.urdf.xacro",
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/worlds/hospital_fleets.world",
-      "reason": null,
+      "reason": "world already uses Gazebo Harmonic systems and Fuel or provided model URIs",
       "robot_id": null,
       "rule_id": "gazebo.harmonic",
       "source_location": {
@@ -2221,66 +310,34 @@
         "path": "src/hospital_fleets/worlds/hospital_fleets.world"
       },
       "source_path": "src/hospital_fleets/worlds/hospital_fleets.world",
-      "status": "changed"
+      "status": "unchanged"
     }
   ],
   "applied_rule_ids": [
     "docker.jazzy",
-    "gazebo.bridge_yaml",
     "gazebo.harmonic",
     "interfaces.rosidl",
-    "launch.nav2_params",
     "launch.ros2_xml",
     "metadata.ament_cmake",
-    "metadata.dependency_rename.package_xml",
     "metadata.package_format_3",
-    "python.actionlib.move_base",
-    "python.gazebo.msgs",
-    "python.noop",
-    "python.rospkg.get_path",
-    "python.rospy.exception",
-    "python.rospy.import",
-    "python.rospy.lifecycle",
-    "python.rospy.logging",
-    "python.rospy.node",
-    "python.rospy.parameter",
-    "python.rospy.publisher",
-    "python.rospy.service",
-    "python.rospy.subscriber",
-    "python.rospy.time"
+    "python.noop"
   ],
   "changes": [
     {
       "output_path": "Dockerfile",
-      "reason": null,
+      "reason": "no ROS 1 content found in this Dockerfile",
       "robot_id": null,
       "rule_id": "docker.jazzy",
       "source_path": "Dockerfile",
-      "status": "changed"
-    },
-    {
-      "output_path": "README.md",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "launch.reference_rewrite",
-      "source_path": "README.md",
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "output_path": "docker-compose.yaml",
-      "reason": null,
+      "reason": "no ROS 1 content found in this compose file",
       "robot_id": null,
       "rule_id": "docker.jazzy",
       "source_path": "docker-compose.yaml",
-      "status": "changed"
-    },
-    {
-      "output_path": "docker-compose.yaml",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "launch.reference_rewrite",
-      "source_path": "docker-compose.yaml",
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "output_path": "fleet.repos",
@@ -2292,19 +349,11 @@
     },
     {
       "output_path": "src/hospital_fleets/CMakeLists.txt",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "launch.reference_rewrite",
-      "source_path": "src/hospital_fleets/CMakeLists.txt",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/CMakeLists.txt",
-      "reason": null,
+      "reason": "input already uses the ROS 2 representation",
       "robot_id": null,
       "rule_id": "metadata.ament_cmake",
       "source_path": "src/hospital_fleets/CMakeLists.txt",
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/build_map.launch.xml",
@@ -2315,36 +364,12 @@
       "status": "changed"
     },
     {
-      "output_path": "src/hospital_fleets/config/base_local_planner_params.yaml",
-      "reason": null,
+      "output_path": "src/hospital_fleets/build_map.launch.xml",
+      "reason": "input already uses the ROS 2 launch representation",
       "robot_id": null,
-      "rule_id": "launch.reference_rewrite",
-      "source_path": "src/hospital_fleets/config/base_local_planner_params.yaml",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/config/costmap_common_params.yaml",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "launch.reference_rewrite",
-      "source_path": "src/hospital_fleets/config/costmap_common_params.yaml",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/config/local_costmap_params.yaml",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "launch.reference_rewrite",
-      "source_path": "src/hospital_fleets/config/local_costmap_params.yaml",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/config/move_base_hospital_nav2_params.yaml",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "launch.reference_rewrite",
-      "source_path": "src/hospital_fleets/config/move_base_hospital_nav2_params.yaml",
-      "status": "changed"
+      "rule_id": "launch.ros2_xml",
+      "source_path": "src/hospital_fleets/build_map.launch.xml",
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/hospital_fleets.launch.xml",
@@ -2353,6 +378,14 @@
       "rule_id": "launch.ros2_xml",
       "source_path": "src/hospital_fleets/hospital_fleets.launch",
       "status": "changed"
+    },
+    {
+      "output_path": "src/hospital_fleets/hospital_fleets.launch.xml",
+      "reason": "input already uses the ROS 2 launch representation",
+      "robot_id": null,
+      "rule_id": "launch.ros2_xml",
+      "source_path": "src/hospital_fleets/hospital_fleets.launch.xml",
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/hospital_sim.launch.xml",
@@ -2364,11 +397,11 @@
     },
     {
       "output_path": "src/hospital_fleets/hospital_sim.launch.xml",
-      "reason": null,
+      "reason": "input already uses the ROS 2 launch representation",
       "robot_id": null,
-      "rule_id": "launch.reference_rewrite",
+      "rule_id": "launch.ros2_xml",
       "source_path": "src/hospital_fleets/hospital_sim.launch.xml",
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/config/move_base_hospital_nav2_params.yaml",
@@ -2387,6 +420,14 @@
       "status": "changed"
     },
     {
+      "output_path": "src/hospital_fleets/move_base_hospital.launch.xml",
+      "reason": "input already uses the ROS 2 launch representation",
+      "robot_id": null,
+      "rule_id": "launch.ros2_xml",
+      "source_path": "src/hospital_fleets/move_base_hospital.launch.xml",
+      "status": "unchanged"
+    },
+    {
       "output_path": "src/hospital_fleets/msg/CorridorSummary.msg",
       "reason": "definition is valid ROS 2 interface syntax; kept in place and generated by rosidl_generate_interfaces",
       "robot_id": null,
@@ -2396,75 +437,11 @@
     },
     {
       "output_path": "src/hospital_fleets/package.xml",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "metadata.dependency_rename.package_xml",
-      "source_path": "src/hospital_fleets/package.xml",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/package.xml",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "metadata.dependency_rename.package_xml",
-      "source_path": "src/hospital_fleets/package.xml",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/package.xml",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "metadata.dependency_rename.package_xml",
-      "source_path": "src/hospital_fleets/package.xml",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/package.xml",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "metadata.dependency_rename.package_xml",
-      "source_path": "src/hospital_fleets/package.xml",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/package.xml",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "metadata.dependency_rename.package_xml",
-      "source_path": "src/hospital_fleets/package.xml",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/package.xml",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "metadata.dependency_rename.package_xml",
-      "source_path": "src/hospital_fleets/package.xml",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/package.xml",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "metadata.dependency_rename.package_xml",
-      "source_path": "src/hospital_fleets/package.xml",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/package.xml",
-      "reason": null,
+      "reason": "input already uses the ROS 2 representation",
       "robot_id": null,
       "rule_id": "metadata.package_format_3",
       "source_path": "src/hospital_fleets/package.xml",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/package.xml",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "metadata.runtime_dependencies",
-      "source_path": "src/hospital_fleets/package.xml",
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/robot.launch.xml",
@@ -2475,196 +452,20 @@
       "status": "changed"
     },
     {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
+      "output_path": "src/hospital_fleets/robot.launch.xml",
+      "reason": "input already uses the ROS 2 launch representation",
       "robot_id": null,
-      "rule_id": "launch.reference_rewrite",
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
+      "rule_id": "launch.ros2_xml",
+      "source_path": "src/hospital_fleets/robot.launch.xml",
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": "gazebo_msgs ModelState (gazebo_msgs.msg) has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge service /world/<world>/set_pose (ros_gz_interfaces/srv/SetEntityPose, pose and entity name)",
+      "reason": "no supported deterministic Python construct found",
       "robot_id": null,
-      "rule_id": "python.gazebo.msgs",
+      "rule_id": "python.noop",
       "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "todo"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": "gazebo_msgs SetModelState (gazebo_msgs.srv) has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge service /world/<world>/set_pose (ros_gz_interfaces/srv/SetEntityPose)",
-      "robot_id": null,
-      "rule_id": "python.gazebo.msgs",
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "todo"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": "gazebo_msgs topic or service /gazebo/set_model_state has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge service /world/<world>/set_pose (ros_gz_interfaces/srv/SetEntityPose)",
-      "robot_id": null,
-      "rule_id": "python.gazebo.msgs",
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "todo"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": "gazebo_msgs topic or service /gazebo/set_model_state has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge service /world/<world>/set_pose (ros_gz_interfaces/srv/SetEntityPose)",
-      "robot_id": null,
-      "rule_id": "python.gazebo.msgs",
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "todo"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.import",
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.import",
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.service",
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.service",
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/build_map.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.service",
-      "source_path": "src/hospital_fleets/scripts/build_map.py",
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/scripts/check_only_route.py",
@@ -2700,267 +501,11 @@
     },
     {
       "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": "actionlib_msgs.msg GoalStatusArray has no direct ROS 2 equivalent; use action_msgs.msg and the action's status topic",
+      "reason": "no supported deterministic Python construct found",
       "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
+      "rule_id": "python.noop",
       "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "todo"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": "move_base_msgs has no ROS 2 equivalent for MoveBaseActionGoal; use nav2_msgs (NavigateToPose action) or the action's own topics",
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "todo"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": "gazebo_msgs ModelStates (gazebo_msgs.msg) has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge topic /world/<world>/dynamic_pose/info (tf2_msgs/msg/TFMessage from gz.msgs.Pose_V)",
-      "robot_id": null,
-      "rule_id": "python.gazebo.msgs",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "todo"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": "gazebo_msgs topic or service /gazebo/model_states has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge topic /world/<world>/dynamic_pose/info (tf2_msgs/msg/TFMessage from gz.msgs.Pose_V)",
-      "robot_id": null,
-      "rule_id": "python.gazebo.msgs",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "todo"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospkg.get_path",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospkg.get_path",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.import",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.import",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.node",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.node",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.publisher",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.publisher",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.subscriber",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.subscriber",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.subscriber",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py",
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/scripts/deadlock_tracker.py",
@@ -2972,131 +517,11 @@
     },
     {
       "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
+      "reason": "no supported deterministic Python construct found",
       "robot_id": null,
-      "rule_id": "python.rospy.import",
+      "rule_id": "python.noop",
       "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.import",
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.node",
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.node",
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.subscriber",
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_path": "src/hospital_fleets/scripts/fleet_monitor.py",
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/scripts/footprint_overlap.py",
@@ -3108,579 +533,27 @@
     },
     {
       "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
+      "reason": "no supported deterministic Python construct found",
       "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
+      "rule_id": "python.noop",
       "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.exception",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.exception",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.import",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.import",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.node",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.node",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.publisher",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.publisher",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.publisher",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.publisher",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.publisher",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.service",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.service",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_path": "src/hospital_fleets/scripts/mission_runner.py",
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
+      "reason": "no supported deterministic Python construct found",
       "robot_id": null,
-      "rule_id": "python.rospy.exception",
+      "rule_id": "python.noop",
       "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.import",
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.import",
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.lifecycle",
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.logging",
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.parameter",
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.publisher",
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.publisher",
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.subscriber",
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.subscriber",
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
-    },
-    {
-      "output_path": "src/hospital_fleets/scripts/start_gate.py",
-      "reason": null,
-      "robot_id": null,
-      "rule_id": "python.rospy.time",
-      "source_path": "src/hospital_fleets/scripts/start_gate.py",
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/urdf/map_probe.sdf",
-      "reason": null,
+      "reason": "no Gazebo Classic plugin found in this SDF model",
       "robot_id": null,
       "rule_id": "gazebo.harmonic",
       "source_path": "src/hospital_fleets/urdf/map_probe.sdf",
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/config/medical_bot_bridge.yaml",
@@ -3692,106 +565,27 @@
     },
     {
       "output_path": "src/hospital_fleets/urdf/medical_bot.urdf.xacro",
-      "reason": null,
+      "reason": "no Gazebo Classic diff drive, laser or Gazebo/<Color> material found",
       "robot_id": null,
       "rule_id": "gazebo.harmonic",
       "source_path": "src/hospital_fleets/urdf/medical_bot.urdf.xacro",
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "output_path": "src/hospital_fleets/worlds/hospital_fleets.world",
-      "reason": null,
+      "reason": "world already uses Gazebo Harmonic systems and Fuel or provided model URIs",
       "robot_id": null,
       "rule_id": "gazebo.harmonic",
       "source_path": "src/hospital_fleets/worlds/hospital_fleets.world",
-      "status": "changed"
+      "status": "unchanged"
     }
   ],
   "diagnostics": [],
   "migration_branch": "ros2-jazzy-1.2.5",
-  "outcome": "incomplete",
+  "outcome": "success",
   "schema_version": 1,
-  "todo_count": 13,
-  "todos": [
-    {
-      "reason": "move_base key DWAPlannerROS/holonomic_robot from src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from src/hospital_fleets/config/move_base_hospital_nav2_params.yaml",
-      "robot_id": null,
-      "rule_id": "launch.ros2_xml",
-      "source_path": "src/hospital_fleets/move_base_hospital.launch.xml"
-    },
-    {
-      "reason": "move_base key clearing_rotation_allowed from src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from src/hospital_fleets/config/move_base_hospital_nav2_params.yaml",
-      "robot_id": null,
-      "rule_id": "launch.ros2_xml",
-      "source_path": "src/hospital_fleets/move_base_hospital.launch.xml"
-    },
-    {
-      "reason": "move_base key controller_patience from src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from src/hospital_fleets/config/move_base_hospital_nav2_params.yaml",
-      "robot_id": null,
-      "rule_id": "launch.ros2_xml",
-      "source_path": "src/hospital_fleets/move_base_hospital.launch.xml"
-    },
-    {
-      "reason": "move_base key planner_patience from src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from src/hospital_fleets/config/move_base_hospital_nav2_params.yaml",
-      "robot_id": null,
-      "rule_id": "launch.ros2_xml",
-      "source_path": "src/hospital_fleets/move_base_hospital.launch.xml"
-    },
-    {
-      "reason": "move_base key recovery_behavior_enabled from src/hospital_fleets/config/base_local_planner_params.yaml has no Nav2 mapping and was omitted from src/hospital_fleets/config/move_base_hospital_nav2_params.yaml",
-      "robot_id": null,
-      "rule_id": "launch.ros2_xml",
-      "source_path": "src/hospital_fleets/move_base_hospital.launch.xml"
-    },
-    {
-      "reason": "gazebo_msgs ModelState (gazebo_msgs.msg) has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge service /world/<world>/set_pose (ros_gz_interfaces/srv/SetEntityPose, pose and entity name)",
-      "robot_id": null,
-      "rule_id": "python.gazebo.msgs",
-      "source_path": "src/hospital_fleets/scripts/build_map.py"
-    },
-    {
-      "reason": "gazebo_msgs SetModelState (gazebo_msgs.srv) has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge service /world/<world>/set_pose (ros_gz_interfaces/srv/SetEntityPose)",
-      "robot_id": null,
-      "rule_id": "python.gazebo.msgs",
-      "source_path": "src/hospital_fleets/scripts/build_map.py"
-    },
-    {
-      "reason": "gazebo_msgs topic or service /gazebo/set_model_state has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge service /world/<world>/set_pose (ros_gz_interfaces/srv/SetEntityPose)",
-      "robot_id": null,
-      "rule_id": "python.gazebo.msgs",
-      "source_path": "src/hospital_fleets/scripts/build_map.py"
-    },
-    {
-      "reason": "gazebo_msgs topic or service /gazebo/set_model_state has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge service /world/<world>/set_pose (ros_gz_interfaces/srv/SetEntityPose)",
-      "robot_id": null,
-      "rule_id": "python.gazebo.msgs",
-      "source_path": "src/hospital_fleets/scripts/build_map.py"
-    },
-    {
-      "reason": "actionlib_msgs.msg GoalStatusArray has no direct ROS 2 equivalent; use action_msgs.msg and the action's status topic",
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py"
-    },
-    {
-      "reason": "move_base_msgs has no ROS 2 equivalent for MoveBaseActionGoal; use nav2_msgs (NavigateToPose action) or the action's own topics",
-      "robot_id": null,
-      "rule_id": "python.actionlib.move_base",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py"
-    },
-    {
-      "reason": "gazebo_msgs ModelStates (gazebo_msgs.msg) has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge topic /world/<world>/dynamic_pose/info (tf2_msgs/msg/TFMessage from gz.msgs.Pose_V)",
-      "robot_id": null,
-      "rule_id": "python.gazebo.msgs",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py"
-    },
-    {
-      "reason": "gazebo_msgs topic or service /gazebo/model_states has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge topic /world/<world>/dynamic_pose/info (tf2_msgs/msg/TFMessage from gz.msgs.Pose_V)",
-      "robot_id": null,
-      "rule_id": "python.gazebo.msgs",
-      "source_path": "src/hospital_fleets/scripts/corridor_watch.py"
-    }
-  ],
+  "todo_count": 0,
+  "todos": [],
   "vendored": [
     {
       "branch": "ros2",
