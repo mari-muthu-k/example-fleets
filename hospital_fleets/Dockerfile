@@ -31,6 +31,17 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends git python3-vcstool \
     && rm -rf /var/lib/apt/lists/* \
     && vcs import src < fleet.repos
+
+# Jazzy has no gazebo_ros (Gazebo Classic); the world only installs models/worlds, so drop it
+ENV PIP_BREAK_SYSTEM_PACKAGES=1
+RUN sed -i '/gazebo_ros/d' src/aws_robomaker_hospital_world/CMakeLists.txt \
+    && sed -i -e '/<exec_depend>gazebo/d' -e '/<gazebo_ros /d' src/aws_robomaker_hospital_world/package.xml
+
 RUN source /opt/ros/jazzy/setup.bash && colcon build --symlink-install
 
 RUN echo "source /root/catkin_ws/install/setup.bash" >> /root/.bashrc
+
+# Gazebo GUI opens looking straight down at the corridor (0, -14.6)
+RUN f=$(find /opt/ros/jazzy -path '*gz-sim8/gui/gui.config' | head -1) \
+    && grep -q '<camera_pose>' "$f" \
+    && sed 's#<camera_pose>[^<]*</camera_pose>#<camera_pose>0 -14.6 9 0 1.5697 0</camera_pose>#' "$f" > /root/gui_corridor.config

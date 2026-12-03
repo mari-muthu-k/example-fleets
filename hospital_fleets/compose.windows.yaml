@@ -47,10 +47,14 @@ services:
   linen-bot:
     environment: *zenoh-env
     command: *robot-sim-command
+    network_mode: "service:gazebo-hospital-sim"
+    networks: !reset null
 
   meal-bot:
     environment: *zenoh-env
     command: *robot-sim-command
+    network_mode: "service:gazebo-hospital-sim"
+    networks: !reset null
 
   # Runs on the Mac.
   corridor-watch:
