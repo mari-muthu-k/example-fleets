@@ -1,0 +1,15 @@
+# Verify scenario for linen_bot. Spawn from docker-compose.yaml (linen-bot env),
+# goals from config/missions/linen_bot.yaml route (yaw converted to rad).
+scenario:
+  classic_world: src/hospital_fleets/worlds/hospital_fleets.world
+  harmonic_world: src/hospital_fleets/worlds/hospital_fleets.world
+  map: src/hospital_fleets/maps/hospital.yaml
+  robot_model: src/hospital_fleets/urdf/medical_bot.urdf.xacro
+  spawn: {x: -5.0, y: -17.5, yaw: 0.0}
+  world_launch:
+    ros1: src/hospital_fleets/hospital_sim.launch
+    ros2: src/hospital_fleets/hospital_sim.launch.xml
+  robot_spawns_itself: true
+  goals:
+    - {id: corridor_west, x: -5.0, y: -14.6, yaw: 0.0}
+    - {id: corridor_east, x: 5.0, y: -14.6, yaw: 3.14159}
