@@ -10,7 +10,9 @@ Params:
   ~sizes              {cart: [length, width]} footprints in metres
   ~collision_margin   m added to each cart's length and width (default 0.02)
 
-Inputs:  /gazebo/model_states, /<cart>/move_base/goal, /<cart>/move_base/status
+Inputs:  /world/world/dynamic_pose/info (tf2_msgs/TFMessage, bridged from gz.msgs.Pose_V by ros_gz_bridge),
+         /<cart>/mission/goal (geometry_msgs/PoseStamped, published by mission_runner for every goal it sends),
+         /<cart>/navigate_to_pose/_action/status (action_msgs/GoalStatusArray, Nav2)
 Output:  /corridor_watch/summary (hospital_fleets/CorridorSummary, every 1 s sim time)
 
 Collisions use footprint overlap only. The URDF has no contact sensor, so there is no
@@ -28,12 +30,9 @@ from ament_index_python.packages import get_package_share_directory
 import rclpy
 from rclpy.node import Node
 from rclpy.qos import QoSProfile, QoSDurabilityPolicy
-# TODO(doctor-ros): actionlib_msgs.msg GoalStatusArray has no direct ROS 2 equivalent; use action_msgs.msg and the action's status topic
-from actionlib_msgs.msg import GoalStatusArray
-# TODO(doctor-ros): gazebo_msgs ModelStates (gazebo_msgs.msg) has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge topic /world/<world>/dynamic_pose/info (tf2_msgs/msg/TFMessage from gz.msgs.Pose_V)
-from gazebo_msgs.msg import ModelStates
-# TODO(doctor-ros): move_base_msgs has no ROS 2 equivalent for MoveBaseActionGoal; use nav2_msgs (NavigateToPose action) or the action's own topics
-from move_base_msgs.msg import MoveBaseActionGoal
+from action_msgs.msg import GoalStatus, GoalStatusArray
+from geometry_msgs.msg import PoseStamped
+from tf2_msgs.msg import TFMessage
 
 # Run via catkin's devel wrapper, sys.path[0] is devel/lib; import the modules next to this file.
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
@@ -113,8 +112,8 @@ def _doctor_ros_is_zero(value):
 
 DEFAULT_SIZES = {"linen_bot": [0.70, 0.50], "meal_bot": [0.60, 0.48]}
 MIN_DIRECTION_DIFF = 0.5  # m of along-axis difference below which a goal is not tracked
-ACTIVE_STATES = (0, 1, 6, 7)  # PENDING, ACTIVE, PREEMPTING, RECALLING
-ABORTED = 4
+ACTIVE_STATES = (GoalStatus.STATUS_ACCEPTED, GoalStatus.STATUS_EXECUTING, GoalStatus.STATUS_CANCELING)
+ABORTED = GoalStatus.STATUS_ABORTED
 
 
 def fmt_t(t):
@@ -146,10 +145,12 @@ class CorridorWatch(Node):
         self.detector = DeadlockDetector(self.axis, self.timeout)
 
         self.poses = {}               # cart -> (x, y, yaw)
-        self.goal_progress = {}       # cart -> (goal_id, along-axis progress of goal), not yet resolved
-        self.goal_id = {}             # cart -> id of the goal that defines the direction
+        self.goal_progress = {}       # cart -> (goal_seq, along-axis progress of goal), not yet resolved
+        self.goal_id = {}             # cart -> sequence number of the goal that defines the direction
+        self.goal_stamp = {}          # cart -> stamp (s) of the goal that defines the direction
+        self.goal_seq = 0
         self.direction = {}           # cart -> +1 / -1 / None
-        self.seen_in_status = set()   # goal ids that have appeared in a status array
+        self.tracked_active = set()   # carts whose current goal has appeared as active in a status array
         self.aborted_ids = set()
         self.entry_side = {}          # cart -> -1 west / +1 east while inside the corridor
         self.inside = {c: False for c in self.carts}
@@ -164,11 +165,11 @@ class CorridorWatch(Node):
         self.shutdown_done = False
 
         self.pub = self.create_publisher(CorridorSummary, "/corridor_watch/summary", QoSProfile(depth=1, durability=QoSDurabilityPolicy.TRANSIENT_LOCAL))
-        # TODO(doctor-ros): gazebo_msgs topic or service /gazebo/model_states has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge topic /world/<world>/dynamic_pose/info (tf2_msgs/msg/TFMessage from gz.msgs.Pose_V)
-        self.create_subscription(ModelStates, "/gazebo/model_states", self.on_models, QoSProfile(depth=1))
+        # World poses come from the ros_gz_bridge of /world/world/dynamic_pose/info (started in hospital_sim.launch.xml).
+        self.create_subscription(TFMessage, "/world/world/dynamic_pose/info", self.on_models, QoSProfile(depth=10))
         for c in self.carts:
-            self.create_subscription(MoveBaseActionGoal, "/%s/move_base/goal" % c, lambda msg, _arg=c: self.on_goal(msg, _arg), QoSProfile(depth=10))
-            self.create_subscription(GoalStatusArray, "/%s/move_base/status" % c, lambda msg, _arg=c: self.on_status(msg, _arg), QoSProfile(depth=10))
+            self.create_subscription(PoseStamped, "/%s/mission/goal" % c, lambda msg, _arg=c: self.on_goal(msg, _arg), QoSProfile(depth=10))
+            self.create_subscription(GoalStatusArray, "/%s/navigate_to_pose/_action/status" % c, lambda msg, _arg=c: self.on_status(msg, _arg), QoSProfile(depth=10))
 
     # ---- helpers -------------------------------------------------------
     def sim_t(self):
@@ -198,20 +199,23 @@ class CorridorWatch(Node):
     # ---- callbacks -----------------------------------------------------
     def on_models(self, msg):
         with self.lock:
-            for name, pose in zip(msg.name, msg.pose):
-                if name in self.sizes:
-                    q = pose.orientation
-                    self.poses[name] = (pose.position.x, pose.position.y,
-                                        yaw_from_quat(q.x, q.y, q.z, q.w))
+            for tf in msg.transforms:
+                name = tf.child_frame_id
+                if name in self.sizes:  # the model entry; its links have other names
+                    t, q = tf.transform.translation, tf.transform.rotation
+                    self.poses[name] = (t.x, t.y, yaw_from_quat(q.x, q.y, q.z, q.w))
             for c in self.carts:  # resolve goals that arrived before the first pose
                 if c in self.goal_progress and c in self.poses:
                     self._resolve_goal(c)
 
     def on_goal(self, msg, cart):
-        p = msg.goal.target_pose.pose.position
+        p = msg.pose.position
         with self.lock:
-            self.goal_id[cart] = msg.goal_id.id
-            self.goal_progress[cart] = (msg.goal_id.id, self.axis.progress(p.x, p.y))
+            self.goal_seq += 1
+            self.goal_id[cart] = self.goal_seq
+            self.goal_stamp[cart] = _doctor_ros_to_sec(msg.header.stamp)
+            self.tracked_active.discard(cart)
+            self.goal_progress[cart] = (self.goal_seq, self.axis.progress(p.x, p.y))
             self.direction[cart] = None
             if cart in self.poses:
                 self._resolve_goal(cart)
@@ -227,18 +231,24 @@ class CorridorWatch(Node):
     def on_status(self, msg, cart):
         with self.lock:
             current = self.goal_id.get(cart)
-            current_state = None
+            stamp = self.goal_stamp.get(cart)
+            current_active = False
             for st in msg.status_list:
-                gid = st.goal_id.id
-                self.seen_in_status.add(gid)
+                gid = bytes(st.goal_info.goal_id.uuid)
                 if st.status == ABORTED and gid not in self.aborted_ids:
                     self.aborted_ids.add(gid)
                     self.aborted_goals += 1
                     self.say("ABORTED %s" % cart)
-                if gid == current:
-                    current_state = st.status
-            # clear the direction once the current goal is terminal (or has dropped out of the list)
-            if current is not None and current in self.seen_in_status and current_state not in ACTIVE_STATES:
+                # Nav2 accepts a goal after mission_runner published it, so a status entry
+                # stamped at or after the goal's stamp belongs to the current goal.
+                if (current is not None and st.status in ACTIVE_STATES
+                        and _doctor_ros_to_sec(st.goal_info.stamp) >= stamp):
+                    current_active = True
+            if current_active:
+                self.tracked_active.add(cart)
+            # clear the direction once the current goal is no longer active
+            elif current is not None and cart in self.tracked_active:
+                self.tracked_active.discard(cart)
                 self.direction[cart] = None
                 self.goal_progress.pop(cart, None)
 

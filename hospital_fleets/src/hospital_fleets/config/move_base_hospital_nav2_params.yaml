@@ -5,6 +5,7 @@
 controller_server:
   ros__parameters:
     controller_frequency: 10.0
+    failure_tolerance: 15.0  # move_base controller_patience
     goal_checker_plugins:
     - general_goal_checker
     general_goal_checker:

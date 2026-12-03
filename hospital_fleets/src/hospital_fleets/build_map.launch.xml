@@ -11,6 +11,9 @@
   <node pkg="ros_gz_bridge" exec="parameter_bridge" name="clock_bridge" args="/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock">
     <param name="use_sim_time" value="true" />
   </node>
+  <!-- Teleports the probe: ROS service /world/world/set_pose into Gazebo's set_pose service
+       (the world is named "world" in hospital_fleets.world). -->
+  <node pkg="ros_gz_bridge" exec="parameter_bridge" name="set_pose_bridge" args="/world/world/set_pose@ros_gz_interfaces/srv/SetEntityPose" />
   <node pkg="ros_gz_sim" exec="create" name="spawn_probe" args="-name map_probe -file $(find-pkg-share hospital_fleets)/urdf/map_probe.sdf -x 0 -y 0 -z 0" />
   <!-- Bounds cover the whole hospital floor plan -->
   <node pkg="hospital_fleets" exec="build_map.py" name="build_map" output="screen" on_exit="shutdown">

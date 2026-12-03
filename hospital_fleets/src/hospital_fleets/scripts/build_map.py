@@ -12,10 +12,8 @@ import os
 
 import numpy as np
 import rclpy
-# TODO(doctor-ros): gazebo_msgs ModelState (gazebo_msgs.msg) has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge service /world/<world>/set_pose (ros_gz_interfaces/srv/SetEntityPose, pose and entity name)
-from gazebo_msgs.msg import ModelState
-# TODO(doctor-ros): gazebo_msgs SetModelState (gazebo_msgs.srv) has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge service /world/<world>/set_pose (ros_gz_interfaces/srv/SetEntityPose)
-from gazebo_msgs.srv import SetModelState
+from ros_gz_interfaces.msg import Entity
+from ros_gz_interfaces.srv import SetEntityPose
 from sensor_msgs.msg import LaserScan
 
 from rclpy.duration import Duration
@@ -113,10 +111,9 @@ h = int(math.ceil((y_max - y_min) / res))
 hits = np.zeros((h, w), np.int32)
 miss = np.zeros((h, w), np.int32)
 
-# TODO(doctor-ros): gazebo_msgs topic or service /gazebo/set_model_state has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge service /world/<world>/set_pose (ros_gz_interfaces/srv/SetEntityPose)
-_doctor_ros_wait_for_service(node, "/gazebo/set_model_state")
-# TODO(doctor-ros): gazebo_msgs topic or service /gazebo/set_model_state has no mechanical ros_gz equivalent; keep the code and configure ros_gz_bridge service /world/<world>/set_pose (ros_gz_interfaces/srv/SetEntityPose)
-set_state = node.create_client(SetModelState, "/gazebo/set_model_state")
+# Gazebo's set_pose service, bridged by the ros_gz_bridge in build_map.launch.xml.
+_doctor_ros_wait_for_service(node, "/world/world/set_pose")
+set_pose = node.create_client(SetEntityPose, "/world/world/set_pose")
 
 
 def to_cells(xs, ys):
@@ -130,10 +127,13 @@ poses = [(x, y) for x in np.arange(x_min + step / 2, x_max, step)
          for y in np.arange(y_min + step / 2, y_max, step)]
 used = 0
 for i, (px, py) in enumerate(poses):
-    s = ModelState(model_name=model, reference_frame="world")
+    s = SetEntityPose.Request()
+    s.entity = Entity(name=model, type=Entity.MODEL)
     s.pose.position.x, s.pose.position.y = px, py
     s.pose.orientation.w = 1.0
-    _doctor_ros_call_service(set_state, s)
+    reply = _doctor_ros_call_service(set_pose, s)
+    if not reply.success:
+        raise _DoctorRosServiceException("set_pose rejected for model %s" % model)
     node.get_clock().sleep_for(Duration(seconds=0.15))
     # first scan after the move may still be from the old pose; take the second one
     _doctor_ros_wait_for_message(node, "/map_probe/scan", LaserScan, timeout=5)

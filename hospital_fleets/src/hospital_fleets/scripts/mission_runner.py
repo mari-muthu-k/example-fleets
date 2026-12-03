@@ -7,6 +7,8 @@ the cart plans on its own.
 
 Publishes (in the robot's namespace):
   mission/status  std_msgs/String  human-readable state, e.g. "[3/6] -> East corridor mouth"
+  mission/goal    geometry_msgs/PoseStamped  every navigation goal just before it is sent (corridor_watch reads it;
+                                             Nav2 has no goal topic like move_base's /goal)
   mission/ready   std_msgs/Bool    latched; only with ~use_start_gate: move_base is up, waiting for the gate
 """
 import math
@@ -17,7 +19,7 @@ from rclpy.node import Node
 from rclpy.qos import QoSProfile, QoSDurabilityPolicy
 import yaml
 from action_msgs.msg import GoalStatus
-from geometry_msgs.msg import Twist
+from geometry_msgs.msg import PoseStamped, Twist
 from nav2_msgs.action import NavigateToPose
 from std_msgs.msg import Bool, String
 from std_srvs.srv import Empty
@@ -239,6 +241,8 @@ class MissionRunner(Node):
 
         self.status_pub = self.create_publisher(String, "mission/status", QoSProfile(depth=1, durability=QoSDurabilityPolicy.TRANSIENT_LOCAL))
 
+        self.goal_pub = self.create_publisher(PoseStamped, "mission/goal", QoSProfile(depth=10))
+
         self.use_start_gate = self.declare_parameter('use_start_gate', False).value
         if self.use_start_gate:
             self.ready_pub = self.create_publisher(Bool, "mission/ready", QoSProfile(depth=1, durability=QoSDurabilityPolicy.TRANSIENT_LOCAL))
@@ -284,6 +288,7 @@ class MissionRunner(Node):
 
         for attempt in range(1 + self.retries):
             goal.pose.header.stamp = self.get_clock().now().to_msg()
+            self.goal_pub.publish(goal.pose)
             self.client.send_goal(goal)
             done = self.client.wait_for_result(Duration(seconds=self.goal_timeout))
             if done and self.client.get_state() == GoalStatus.STATUS_SUCCEEDED:
