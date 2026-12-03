@@ -218,7 +218,7 @@ def _doctor_ros_wait_for_shutdown():
 def _doctor_ros_wait_for_message(node, topic, msg_type, timeout=None):
     """ROS 1 wait_for_message: return the next message, raise TimeoutError after ``timeout`` seconds."""
     seconds = -1.0 if timeout is None else _doctor_ros_seconds(timeout)
-    received, message = _doctor_ros_rclpy_wait_for_message(msg_type, node, topic, time_to_wait=seconds)
+    received, message = _doctor_ros_rclpy_wait_for_message(msg_type, node, topic, qos_profile=QoSProfile(depth=1, durability=QoSDurabilityPolicy.TRANSIENT_LOCAL), time_to_wait=seconds)
     if not received:
         raise TimeoutError("timed out waiting for a message on %s" % topic)
     return message

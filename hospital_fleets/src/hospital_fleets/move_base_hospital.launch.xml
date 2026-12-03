@@ -50,6 +50,7 @@
       <param name="node_names" value="[amcl]" />
     </node>
     <!-- Navigation Stack (move_base) -->
+    <set_parameter name="bond_timeout" value="0.0" />
     <include file="$(find-pkg-share nav2_bringup)/launch/navigation_launch.py">
       <arg name="namespace" value="$(var robot_name)" />
       <arg name="params_file" value="$(find-pkg-share hospital_fleets)/config/move_base_hospital_nav2_params.yaml" />
