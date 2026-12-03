@@ -1,0 +1,38 @@
+{
+  "config_inputs": [
+    "src/hospital_fleets/config/base_local_planner_params.yaml",
+    "src/hospital_fleets/config/corridor_config.yaml",
+    "src/hospital_fleets/config/missions/linen_bot.yaml",
+    "src/hospital_fleets/config/missions/meal_bot.yaml"
+  ],
+  "counts": {
+    "default": 28,
+    "inferred": 9,
+    "provided": 12
+  },
+  "diagnostics": [],
+  "generated": {
+    "migration/fleet/rmf/fleet.building.yaml": "97e6dbbcd656b5587299c84d875bcd02d7bdceca4f59940993749bef3e85cc52",
+    "migration/fleet/rmf/fleet_adapter.yaml": "e940b2d64911925956781070ddd5ae590a00e3fd7e3867ad309b7ea417d036d7",
+    "migration/fleet/rmf/lane_closures.yaml": "3157361766c42cc29d3d6f8836da6b91a9c92dcfcc163c8d4caef439aa0f4fb9",
+    "migration/fleet/rmf/maps/L1.pgm": "28ab2287290ea9eb083e54fe78d6068f078038c806b5f2e9207bc4c8ed7571a7",
+    "migration/fleet/rmf/nav_graphs/fleet.yaml": "4d6172f3fe83679919942f9a65cb561eb4b381453735fab190101f9ed61de7fd"
+  },
+  "maps": {
+    "src/hospital_fleets/maps/hospital.pgm": "28ab2287290ea9eb083e54fe78d6068f078038c806b5f2e9207bc4c8ed7571a7",
+    "src/hospital_fleets/maps/hospital.yaml": "07276a9c3a6e600ef00998c9bf54ac98085d4e5036508ac9aba3e38990454a5e"
+  },
+  "outcome": "success",
+  "profile_sha256": "9c476ee19e25e18f369724a518193098e76d906e9903b544968c50c035fe74b4",
+  "schema_version": 1,
+  "unsupported": [
+    {
+      "area": "traffic",
+      "description": "Corridor capacity is 1 cart at a time (corridor_config.yaml corridor.capacity).",
+      "provenance": "provided",
+      "reason": "not_in_profile_schema_v1",
+      "source": "src/hospital_fleets/config/corridor_config.yaml"
+    }
+  ],
+  "validation": []
+}

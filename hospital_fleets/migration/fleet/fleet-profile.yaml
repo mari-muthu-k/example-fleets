@@ -1,0 +1,264 @@
+access:
+  doors:
+    basis: no_doors
+    provenance: default
+    value: []
+  emergency_stop:
+    basis: estop_pause
+    provenance: default
+    value: pause
+charging:
+  recharge_soc:
+    basis: recharge_threshold
+    provenance: default
+    value: 1.0
+  recharge_threshold:
+    basis: recharge_threshold
+    provenance: default
+    value: 0.2
+  robots:
+    linen_bot:
+      charger:
+        provenance: inferred
+        source: src/hospital_fleets/config/missions/linen_bot.yaml#stations/home
+        value: linen_home
+    meal_bot:
+      charger:
+        provenance: inferred
+        source: src/hospital_fleets/config/missions/meal_bot.yaml#stations/home
+        value: meal_home
+fleet:
+  account_for_battery_drain:
+    basis: fleet_settings
+    provenance: default
+    value: true
+  ambient_system:
+    power:
+      basis: fleet_physics
+      provenance: default
+      value: 20.0
+  battery_system:
+    capacity:
+      basis: fleet_physics
+      provenance: default
+      value: 24.0
+    charging_current:
+      basis: fleet_physics
+      provenance: default
+      value: 5.0
+    voltage:
+      basis: fleet_physics
+      provenance: default
+      value: 12.0
+  finishing_request:
+    basis: fleet_settings
+    provenance: default
+    value: park
+  footprint:
+    basis: fleet_physics
+    provenance: default
+    value: 0.3
+  limits:
+    angular:
+      provenance: provided
+      source: src/hospital_fleets/config/base_local_planner_params.yaml
+      value:
+      - 1.2
+      - 2.0
+    linear:
+      provenance: provided
+      source: src/hospital_fleets/config/base_local_planner_params.yaml
+      value:
+      - 0.5
+      - 1.0
+  mechanical_system:
+    friction_coefficient:
+      basis: fleet_physics
+      provenance: default
+      value: 0.22
+    mass:
+      basis: fleet_physics
+      provenance: default
+      value: 20.0
+    moment_of_inertia:
+      basis: fleet_physics
+      provenance: default
+      value: 10.0
+  name:
+    basis: fleet_name
+    provenance: default
+    value: fleet
+  publish_fleet_state:
+    basis: fleet_settings
+    provenance: default
+    value: 10.0
+  reversible:
+    basis: fleet_physics
+    provenance: default
+    value: true
+  tool_system:
+    power:
+      basis: fleet_physics
+      provenance: default
+      value: 0.0
+  vicinity:
+    basis: fleet_physics
+    provenance: default
+    value: 0.5
+maps:
+  levels:
+  - provenance: inferred
+    source: src/hospital_fleets/maps/hospital.yaml
+    value:
+      elevation: 0.0
+      map_file: src/hospital_fleets/maps/hospital.yaml
+      name: L1
+  robots:
+    linen_bot:
+      level:
+        basis: single_level
+        provenance: default
+        value: L1
+      transform:
+        basis: single_level
+        provenance: default
+        value:
+          scale: 1.0
+          tx: 0.0
+          ty: 0.0
+          yaw: 0.0
+    meal_bot:
+      level:
+        basis: single_level
+        provenance: default
+        value: L1
+      transform:
+        basis: single_level
+        provenance: default
+        value:
+          scale: 1.0
+          tx: 0.0
+          ty: 0.0
+          yaw: 0.0
+robots:
+- id: linen_bot
+  namespace:
+    provenance: inferred
+    source: migration/fleet/fleet-interface.yaml#robots/linen_bot/namespace
+    value: /linen_bot
+  navigation_stack:
+    provenance: inferred
+    source: migration/fleet/fleet-interface.yaml#robots/linen_bot
+    value: ros1_move_base
+  start:
+    provenance: provided
+    source: src/hospital_fleets/config/missions/linen_bot.yaml
+    value: linen_home
+- id: meal_bot
+  namespace:
+    provenance: inferred
+    source: migration/fleet/fleet-interface.yaml#robots/meal_bot/namespace
+    value: /meal_bot
+  navigation_stack:
+    provenance: inferred
+    source: migration/fleet/fleet-interface.yaml#robots/meal_bot
+    value: ros1_move_base
+  start:
+    provenance: provided
+    source: src/hospital_fleets/config/missions/meal_bot.yaml
+    value: meal_home
+schema: doctor-ros/fleet-profile
+state_tracking:
+  robots:
+    linen_bot:
+      battery_topic:
+        basis: state_from_analyzed_topics
+        provenance: default
+        value: null
+      mode_topic:
+        basis: state_from_analyzed_topics
+        provenance: default
+        value: null
+      odometry_topic:
+        provenance: inferred
+        source: src/hospital_fleets/config/medical_bot_bridge.yaml#odom
+        value: /linen_bot/odom
+    meal_bot:
+      battery_topic:
+        basis: state_from_analyzed_topics
+        provenance: default
+        value: null
+      mode_topic:
+        basis: state_from_analyzed_topics
+        provenance: default
+        value: null
+      odometry_topic:
+        provenance: inferred
+        source: src/hospital_fleets/config/medical_bot_bridge.yaml#odom
+        value: /meal_bot/odom
+tasks:
+  task_types:
+    basis: task_types
+    provenance: default
+    value:
+    - patrol
+    - go-to-place
+traffic:
+  lanes:
+  - provenance: provided
+    source: src/hospital_fleets/config/corridor_config.yaml
+    value:
+      bidirectional: true
+      from: corridor_west
+      to: corridor_east
+  - provenance: provided
+    source: src/hospital_fleets/config/missions/linen_bot.yaml
+    value:
+      bidirectional: true
+      from: linen_home
+      to: corridor_west
+  - provenance: provided
+    source: src/hospital_fleets/config/missions/meal_bot.yaml
+    value:
+      bidirectional: true
+      from: meal_home
+      to: corridor_east
+  waypoints:
+  - provenance: provided
+    source: src/hospital_fleets/config/corridor_config.yaml
+    value:
+      level: L1
+      name: corridor_west
+      x: -5.0
+      y: -14.6
+  - provenance: provided
+    source: src/hospital_fleets/config/corridor_config.yaml
+    value:
+      level: L1
+      name: corridor_east
+      x: 5.0
+      y: -14.6
+  - provenance: provided
+    source: src/hospital_fleets/config/missions/linen_bot.yaml
+    value:
+      is_charger: true
+      level: L1
+      name: linen_home
+      x: -5.0
+      y: -17.5
+  - provenance: provided
+    source: src/hospital_fleets/config/missions/meal_bot.yaml
+    value:
+      is_charger: true
+      level: L1
+      name: meal_home
+      x: 5.0
+      y: -9.0
+unsupported_rules:
+- provenance: provided
+  source: src/hospital_fleets/config/corridor_config.yaml
+  value:
+    area: traffic
+    description: Corridor capacity is 1 cart at a time (corridor_config.yaml corridor.capacity).
+    reason: not_in_profile_schema_v1
+version: 1

@@ -1,0 +1,78 @@
+reference_coordinates:
+  L1:
+    rmf:
+    - - 0.0
+      - 0.0
+    - - 10.0
+      - 0.0
+    - - 0.0
+      - 10.0
+    - - 10.0
+      - 10.0
+    robot:
+    - - 0.0
+      - 0.0
+    - - 10.0
+      - 0.0
+    - - 0.0
+      - 10.0
+    - - 10.0
+      - 10.0
+rmf_fleet:
+  account_for_battery_drain: true
+  ambient_system:
+    power: 20.0
+  battery_system:
+    capacity: 24.0
+    charging_current: 5.0
+    voltage: 12.0
+  finishing_request: park
+  limits:
+    angular:
+    - 1.2
+    - 2.0
+    linear:
+    - 0.5
+    - 1.0
+  mechanical_system:
+    friction_coefficient: 0.22
+    mass: 20.0
+    moment_of_inertia: 10.0
+  name: fleet
+  profile:
+    footprint: 0.3
+    vicinity: 0.5
+  publish_fleet_state: 10.0
+  recharge_soc: 1.0
+  recharge_threshold: 0.2
+  reversible: true
+  robots:
+    linen_bot:
+      charger: linen_home
+      doctor_ros:
+        battery_topic: null
+        emergency_stop: pause
+        level: L1
+        manual_mode_topic: null
+        mode_topic: null
+        namespace: /linen_bot
+        navigation_stack: ros1_move_base
+        odometry_topic: /linen_bot/odom
+        start: linen_home
+    meal_bot:
+      charger: meal_home
+      doctor_ros:
+        battery_topic: null
+        emergency_stop: pause
+        level: L1
+        manual_mode_topic: null
+        mode_topic: null
+        namespace: /meal_bot
+        navigation_stack: ros1_move_base
+        odometry_topic: /meal_bot/odom
+        start: meal_home
+  task_capabilities:
+    delivery: false
+    loop: true
+  tool_system:
+    power: 0.0

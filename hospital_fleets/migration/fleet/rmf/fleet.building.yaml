@@ -1,0 +1,81 @@
+coordinate_system: cartesian_meters
+levels:
+  L1:
+    doors: []
+    drawing:
+      filename: maps/L1.pgm
+    elevation: 0.0
+    lanes:
+    - - 1
+      - 0
+      - bidirectional:
+        - 4
+        - true
+        graph_idx:
+        - 2
+        - 0
+        orientation:
+        - 1
+        - ''
+        speed_limit:
+        - 3
+        - 0.0
+    - - 2
+      - 1
+      - bidirectional:
+        - 4
+        - true
+        graph_idx:
+        - 2
+        - 0
+        orientation:
+        - 1
+        - ''
+        speed_limit:
+        - 3
+        - 0.0
+    - - 3
+      - 0
+      - bidirectional:
+        - 4
+        - true
+        graph_idx:
+        - 2
+        - 0
+        orientation:
+        - 1
+        - ''
+        speed_limit:
+        - 3
+        - 0.0
+    vertices:
+    - - 5.0
+      - -14.6
+      - 0.0
+      - corridor_east
+      - is_charger:
+        - 4
+        - false
+    - - -5.0
+      - -14.6
+      - 0.0
+      - corridor_west
+      - is_charger:
+        - 4
+        - false
+    - - -5.0
+      - -17.5
+      - 0.0
+      - linen_home
+      - is_charger:
+        - 4
+        - true
+    - - 5.0
+      - -9.0
+      - 0.0
+      - meal_home
+      - is_charger:
+        - 4
+        - true
+lifts: {}
+name: fleet
