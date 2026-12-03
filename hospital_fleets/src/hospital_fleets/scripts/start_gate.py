@@ -105,9 +105,9 @@ def main():
     subs = []
     for c in carts:
         # NOTE(doctor-ros): no queue_size was given, so this subscriber uses the default depth 10
-        subs.append(node.create_subscription(PoseWithCovarianceStamped, "/%s/amcl_pose" % c, mark(localized, c), QoSProfile(depth=10)))
+        subs.append(node.create_subscription(PoseWithCovarianceStamped, "/%s/amcl_pose" % c, mark(localized, c), QoSProfile(depth=1, durability=QoSDurabilityPolicy.TRANSIENT_LOCAL)))
         # NOTE(doctor-ros): no queue_size was given, so this subscriber uses the default depth 10
-        subs.append(node.create_subscription(Bool, "/%s/mission/ready" % c, mark(ready, c), QoSProfile(depth=10)))
+        subs.append(node.create_subscription(Bool, "/%s/mission/ready" % c, mark(ready, c), QoSProfile(depth=1, durability=QoSDurabilityPolicy.TRANSIENT_LOCAL)))
     go_pub = node.create_publisher(Bool, "/start_gate/go", QoSProfile(depth=1, durability=QoSDurabilityPolicy.TRANSIENT_LOCAL))
 
     # sim time: wait for /clock (Time.now() is 0 until the first message)
