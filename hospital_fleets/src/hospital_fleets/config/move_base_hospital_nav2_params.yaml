@@ -23,6 +23,9 @@ controller_server:
     - FollowPath
     FollowPath:
       plugin: dwb_core::DWBLocalPlanner
+      # Default is 0.1 s. On the two-machine setup, scan and TF reach the Mac through the Zenoh
+      # router on Windows; map->odom was seen 0.1-0.4 s old, so FollowPath aborted.
+      transform_tolerance: 1.0
       max_vel_x: 0.5
       min_vel_x: 0.0
       max_vel_y: 0.0
@@ -34,6 +37,12 @@ controller_server:
       acc_lim_x: 1.0
       acc_lim_y: 0.0
       acc_lim_theta: 2.0
+      # DWB has separate (negative) deceleration limits; move_base/DWA had none, so they were missing
+      # and defaulted to 0.0. DWB then never sampled a slower speed or turn rate than the current one,
+      # and the robot locked into a full-speed circle (vx ~0.45, wz pinned at 1.2).
+      decel_lim_x: -1.0
+      decel_lim_y: 0.0
+      decel_lim_theta: -2.0
       sim_time: 1.7
       vx_samples: 10
       vtheta_samples: 20
@@ -49,6 +58,19 @@ controller_server:
         scale: 32.0
       GoalDist:
         scale: 20.0
+      # Heading critics at Nav2's stock DWB values. Left unset they score at 1.0 against
+      # PathDist 32 / GoalDist 20, so heading barely counts and the robot drove in tight
+      # circles (vx 0.48, wz 1.2) instead of turning to face the path.
+      PathAlign:
+        scale: 32.0
+        forward_point_distance: 0.1
+      GoalAlign:
+        scale: 24.0
+        forward_point_distance: 0.1
+      RotateToGoal:
+        scale: 32.0
+        slowing_factor: 5.0
+        lookahead_time: -1.0
       BaseObstacle:
         scale: 0.05
 planner_server:
@@ -62,8 +84,12 @@ planner_server:
     expected_planner_frequency: 0.5
 bt_navigator:
   ros__parameters:
-    default_server_timeout: 200
+    default_server_timeout: 2000  # ms; 200 timed out over the Zenoh router
     wait_for_service_timeout: 2000
+    # Stock tree minus the Spin/BackUp recoveries (see the comment in the XML). Source path, not the
+    # install share: the config dir is installed as per-file symlinks, so a new file there would need a
+    # rebuild, while src/hospital_fleets is mounted into the robot containers.
+    default_nav_to_pose_bt_xml: /root/catkin_ws/src/hospital_fleets/config/navigate_to_pose_no_spin.xml
     global_frame: map
     robot_base_frame: $(var robot_name)/base_footprint
 behavior_server:
@@ -100,7 +126,9 @@ collision_monitor:
     cmd_vel_in_topic: cmd_vel_smoothed
     cmd_vel_out_topic: cmd_vel
     transform_tolerance: 0.5
-    source_timeout: 5.0
+    # Sim seconds. Was 5.0 (25 s real time at 0.2x sim speed). When data from Windows stalls, stop the
+    # robot quickly instead of letting it drive blind on its last command and overshoot.
+    source_timeout: 0.5
     base_shift_correction: true
     stop_pub_timeout: 2.0
     polygons:

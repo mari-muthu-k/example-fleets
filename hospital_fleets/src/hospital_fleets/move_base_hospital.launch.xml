@@ -38,8 +38,13 @@
       <param name="max_particles" value="2000" />
       <param name="update_min_d" value="0.1" />
       <param name="update_min_a" value="0.15" />
-      <!-- Post-date map->odom so move_base doesn't hit TF extrapolation errors -->
-      <param name="transform_tolerance" value="0.5" />
+      <!-- Post-date map->odom so move_base doesn't hit TF extrapolation errors.
+           2.0 s, not 0.5: over the Zenoh link to Windows, scans to both robots stalled for more than
+           1 s of sim time at once, map->odom went stale and both Nav2 goals aborted. -->
+      <param name="transform_tolerance" value="2.0" />
+      <!-- Over the Zenoh router the latched /map is re-delivered every 15-60 s. Each delivery made
+           AMCL rebuild and reinitialize, map->odom went stale, and Nav2 aborted goals. -->
+      <param name="first_map_only" value="true" />
       <param name="scan_topic" value="scan" />
       <param name="set_initial_pose" value="true" />
       <remap from="/tf" to="tf" />

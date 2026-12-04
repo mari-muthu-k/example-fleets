@@ -52,6 +52,9 @@ DEFAULT_BATTERY = 100.0
 DEFAULT_NOMINAL_SPEED = 0.5
 NAV2_ACTION = "navigate_to_pose"
 AMCL_TOPIC = "amcl_pose"
+# Enough to outlast a ~10 s stall of the Zenoh link to Windows, which fails both robots' goals at once.
+GOAL_RETRIES = 10
+GOAL_RETRY_DELAY_S = 2.0
 
 
 # --------------------------------------------------------------------------- configuration
@@ -211,8 +214,10 @@ class FleetManager:
             if succeeded:
                 state.last_completed = cmd_id
                 state.replan = False
-            elif not canceled:
-                state.replan = True  # Nav2 gave up: ask the adapter to plan again
+            else:
+                # Nav2 gave up, or the goal was canceled by something other than stop() (stop clears
+                # active_cmd first, so its cancel never gets here): ask the adapter to plan again.
+                state.replan = True
 
     # -- endpoint logic; every method returns the JSON body
 
@@ -245,6 +250,10 @@ class FleetManager:
             state = self.robots.get(robot)
             if state is None:
                 return _failure(f"unknown robot {robot}")
+            if state.active_cmd is not None and state.active_cmd != cmd_id:
+                # A newer navigate already replaced this command (the HTTP server is threaded, so a
+                # stop can arrive after it). Canceling now would kill the new goal.
+                return {"success": True, "msg": ""}
             state.active_cmd, state.destination, state.remaining_s = None, None, None
         if not self.nav2.cancel(robot):
             return _failure(f"Nav2 could not cancel the goal for {robot}")
@@ -436,6 +445,14 @@ def run_ros(manager: FleetManager, config: ManagerConfig) -> tuple[Any, Any]:
             super().__init__(f"{config.fleet or 'fleet'}_fleet_manager")
             self.nav_clients: dict[str, Any] = {}
             self.handles: dict[str, Any] = {}
+            # Nav2's action server cancels the pending goal too when the goal it replaces is canceled,
+            # so a goal sent right after a stop waits until that cancel is answered.
+            self.cancels: dict[str, Any] = {}
+            # rmf_demos_fleet_adapter ignores "replan" and only waits for last_completed_request, so a
+            # goal that Nav2 rejects, aborts or cancels on its own would leave the task waiting forever.
+            # The active command is sent again instead, up to GOAL_RETRIES times.
+            self.attempts: dict[tuple[str, int], int] = {}
+            self.goals: dict[tuple[str, int], tuple[float, float, float]] = {}
             # amcl_pose is latched: TRANSIENT_LOCAL with depth 1 gives the last pose to a late joiner.
             latched = QoSProfile(
                 history=QoSHistoryPolicy.KEEP_LAST, depth=1,
@@ -502,14 +519,25 @@ def run_ros(manager: FleetManager, config: ManagerConfig) -> tuple[Any, Any]:
                 seconds = remaining.sec + remaining.nanosec * 1e-9
                 manager.goal_feedback(robot, cmd_id, seconds if seconds > 0.0 else None)
 
-            future = client.send_goal_async(goal, feedback_callback=feedback)
-            future.add_done_callback(lambda done: self._accepted(robot, cmd_id, done))
+            self.goals[(robot, cmd_id)] = (x, y, yaw)
+
+            def send(*_args: Any) -> None:
+                if not manager.is_active(robot, cmd_id):
+                    return  # stopped or replaced while waiting for the cancel
+                future = client.send_goal_async(goal, feedback_callback=feedback)
+                future.add_done_callback(lambda done: self._accepted(robot, cmd_id, done))
+
+            pending_cancel = self.cancels.get(robot)
+            if pending_cancel is not None and not pending_cancel.done():
+                pending_cancel.add_done_callback(send)
+            else:
+                send()
             return True
 
         def _accepted(self, robot: str, cmd_id: int, done: Any) -> None:
             handle = done.result()
             if handle is None or not handle.accepted:
-                manager.goal_finished(robot, cmd_id, succeeded=False)
+                self._retry_or_fail(robot, cmd_id, "Nav2 did not accept the goal", canceled=False)
                 return
             if not manager.is_active(robot, cmd_id):
                 handle.cancel_goal_async()  # stopped or replaced while Nav2 was accepting it
@@ -519,13 +547,45 @@ def run_ros(manager: FleetManager, config: ManagerConfig) -> tuple[Any, Any]:
 
         def _finished(self, robot: str, cmd_id: int, result: Any) -> None:
             status = result.result().status
-            manager.goal_finished(robot, cmd_id, status == GoalStatus.STATUS_SUCCEEDED,
-                                  canceled=status == GoalStatus.STATUS_CANCELED)
+            if status == GoalStatus.STATUS_SUCCEEDED:
+                self.attempts.pop((robot, cmd_id), None)
+                self.goals.pop((robot, cmd_id), None)
+                manager.goal_finished(robot, cmd_id, True)
+                return
+            reason = "canceled" if status == GoalStatus.STATUS_CANCELED else f"ended with status {status}"
+            self._retry_or_fail(robot, cmd_id, f"Nav2 goal {reason}",
+                                canceled=status == GoalStatus.STATUS_CANCELED)
+
+        def _retry_or_fail(self, robot: str, cmd_id: int, reason: str, canceled: bool) -> None:
+            key = (robot, cmd_id)
+            if not manager.is_active(robot, cmd_id):
+                self.attempts.pop(key, None)
+                self.goals.pop(key, None)
+                return  # replaced or stopped: nothing to retry, the result is ignored
+            attempt = self.attempts.get(key, 0) + 1
+            if attempt > GOAL_RETRIES or key not in self.goals:
+                self.get_logger().error(f"{robot} cmd {cmd_id}: {reason}; giving up after {GOAL_RETRIES} retries")
+                self.attempts.pop(key, None)
+                self.goals.pop(key, None)
+                manager.goal_finished(robot, cmd_id, False, canceled=canceled)
+                return
+            self.attempts[key] = attempt
+            self.get_logger().warn(f"{robot} cmd {cmd_id}: {reason}; retry {attempt}/{GOAL_RETRIES} in {GOAL_RETRY_DELAY_S} s")
+            timer = None
+
+            def resend() -> None:
+                timer.cancel()
+                self.destroy_timer(timer)
+                if manager.is_active(robot, cmd_id) and key in self.goals:
+                    if not self.send_goal(robot, cmd_id, *self.goals[key]):
+                        self._retry_or_fail(robot, cmd_id, "Nav2 action server unavailable", canceled=False)
+
+            timer = self.create_timer(GOAL_RETRY_DELAY_S, resend)
 
         def cancel(self, robot: str) -> bool:
             held = self.handles.pop(robot, None)
             if held is not None:
-                held[1].cancel_goal_async()
+                self.cancels[robot] = held[1].cancel_goal_async()
             return True
 
     rclpy.init()
