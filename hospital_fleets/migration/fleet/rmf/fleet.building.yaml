@@ -48,6 +48,34 @@ levels:
         speed_limit:
         - 3
         - 0.0
+    - - 4
+      - 0
+      - bidirectional:
+        - 4
+        - true
+        graph_idx:
+        - 2
+        - 0
+        orientation:
+        - 1
+        - ''
+        speed_limit:
+        - 3
+        - 0.0
+    - - 5
+      - 1
+      - bidirectional:
+        - 4
+        - true
+        graph_idx:
+        - 2
+        - 0
+        orientation:
+        - 1
+        - ''
+        speed_limit:
+        - 3
+        - 0.0
     vertices:
     - - 5.0
       - -14.6
@@ -77,5 +105,19 @@ levels:
       - is_charger:
         - 4
         - true
+    - - 5.8
+      - -14.6
+      - 0.0
+      - east_bay
+      - is_charger:
+        - 4
+        - false
+    - - -5.8
+      - -14.6
+      - 0.0
+      - west_bay
+      - is_charger:
+        - 4
+        - false
 lifts: {}
 name: fleet

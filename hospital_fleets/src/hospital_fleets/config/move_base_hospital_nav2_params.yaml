@@ -62,6 +62,8 @@ planner_server:
     expected_planner_frequency: 0.5
 bt_navigator:
   ros__parameters:
+    default_server_timeout: 200
+    wait_for_service_timeout: 2000
     global_frame: map
     robot_base_frame: $(var robot_name)/base_footprint
 behavior_server:

@@ -79,6 +79,11 @@ Open-RMF dispatches the trips instead of `mission_runner`. `DOCTOR_ROS_RMF_MODE=
    ```bash
    WINDOWS_IP=192.168.1.50 docker compose -f docker-compose.yaml -f migration/fleet/rmf/docker-compose.rmf.yml -f compose.mac.yaml exec rmf-fleet-manager bash -lc "source /opt/ros/jazzy/setup.bash && python3 /rmf/dispatch.py linen_bot=corridor_east meal_bot=corridor_west"
    ```
+   
+   Two-machine RMF dispatch with bay swap (uses the east_bay and west_bay waypoints added to resolve head-ons):
+   ```bash
+   WINDOWS_IP=192.168.1.50 docker compose -f docker-compose.yaml -f migration/fleet/rmf/docker-compose.rmf.yml -f compose.mac.yaml exec rmf-fleet-manager bash -lc "source /opt/ros/jazzy/setup.bash && python3 /rmf/dispatch.py linen_bot=east_bay meal_bot=west_bay"
+   ```
 
 ## Point the Gazebo camera at the corridor
 

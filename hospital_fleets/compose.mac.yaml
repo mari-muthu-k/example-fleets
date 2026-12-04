@@ -50,7 +50,9 @@ services:
     command: *robot-nav-command
 
   corridor-watch:
-    environment: *zenoh-env
+    environment:
+      <<: *zenoh-env
+      DOCTOR_ROS_RMF_MODE: "1"
     depends_on: !reset null
 
   # Defined in migration/fleet/rmf/docker-compose.rmf.yml; only RMW, Zenoh and image are set here.

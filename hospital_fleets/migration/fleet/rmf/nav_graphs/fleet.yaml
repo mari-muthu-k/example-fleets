@@ -21,6 +21,18 @@ levels:
     - - 0
       - 3
       - speed_limit: 0.0
+    - - 4
+      - 0
+      - speed_limit: 0.0
+    - - 0
+      - 4
+      - speed_limit: 0.0
+    - - 5
+      - 1
+      - speed_limit: 0.0
+    - - 1
+      - 5
+      - speed_limit: 0.0
     vertices:
     - - 5.0
       - -14.6
@@ -38,5 +50,13 @@ levels:
       - -9.0
       - is_charger: true
         name: meal_home
+    - - 5.8
+      - -14.6
+      - is_charger: false
+        name: east_bay
+    - - -5.8
+      - -14.6
+      - is_charger: false
+        name: west_bay
 lifts: {}
 zones: {}
