@@ -1,0 +1,47 @@
+<!-- The whole fleet: world, both robots, navigation and the missions.
+     roslaunch warehouse_bringup warehouse.launch
+     Spawn pose = the robot's dock; the mission drives dock -> drop-off -> dock. -->
+<launch>
+  <arg name="gui" default="true"/>
+  <param name="/use_sim_time" value="true"/>
+
+  <include file="$(find warehouse_gazebo)/warehouse_sim.launch">
+    <arg name="gui" value="$(arg gui)"/>
+  </include>
+
+  <!-- picker_bot: upper dock -->
+  <include file="$(find warehouse_gazebo)/robot.launch">
+    <arg name="name" value="picker_bot"/>
+    <arg name="x" value="-4.0"/>
+    <arg name="y" value="1.0"/>
+    <arg name="color" value="Blue"/>
+  </include>
+  <include file="$(find warehouse_navigation)/move_base_warehouse.launch">
+    <arg name="robot_name" value="picker_bot"/>
+    <arg name="initial_x" value="-4.0"/>
+    <arg name="initial_y" value="1.0"/>
+  </include>
+  <group ns="picker_bot">
+    <node name="mission_runner" pkg="warehouse_bringup" type="mission_runner.py" output="screen">
+      <param name="mission_file" value="$(find warehouse_bringup)/config/missions/picker_bot.yaml"/>
+    </node>
+  </group>
+
+  <!-- packer_bot: lower dock -->
+  <include file="$(find warehouse_gazebo)/robot.launch">
+    <arg name="name" value="packer_bot"/>
+    <arg name="x" value="-4.0"/>
+    <arg name="y" value="-1.0"/>
+    <arg name="color" value="Orange"/>
+  </include>
+  <include file="$(find warehouse_navigation)/move_base_warehouse.launch">
+    <arg name="robot_name" value="packer_bot"/>
+    <arg name="initial_x" value="-4.0"/>
+    <arg name="initial_y" value="-1.0"/>
+  </include>
+  <group ns="packer_bot">
+    <node name="mission_runner" pkg="warehouse_bringup" type="mission_runner.py" output="screen">
+      <param name="mission_file" value="$(find warehouse_bringup)/config/missions/packer_bot.yaml"/>
+    </node>
+  </group>
+</launch>

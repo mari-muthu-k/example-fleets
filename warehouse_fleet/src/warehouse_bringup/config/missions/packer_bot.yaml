@@ -1,0 +1,10 @@
+# packer_bot: west dock (lower) -> east drop-off (upper) through the doorway, then back.
+# Map coordinates (m) and heading (deg). Doorway: x = 0, y -0.4..0.4.
+mission: Packer run
+start_delay: 5       # s for amcl to publish map -> odom
+dwell: 2             # s pause after each leg
+goal_timeout: 120    # s per leg
+stations:
+  dock:    {x: -4.0, y: -1.0, yaw: 0}
+  dropoff: {x:  4.0, y:  1.0, yaw: 0}
+route: [dropoff, dock]
