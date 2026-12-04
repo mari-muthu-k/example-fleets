@@ -37,6 +37,12 @@
       <param name="min_particles" value="300" />
       <param name="max_particles" value="2000" />
       <param name="update_min_d" value="0.1" />
+      <!-- Gazebo odometry is exact. At the default 0.2 noise the particles spread so far during a link
+           stall that AMCL settled on the mirror heading in the symmetric corridor (165 deg vs a true -28). -->
+      <param name="alpha1" value="0.02" />
+      <param name="alpha2" value="0.02" />
+      <param name="alpha3" value="0.02" />
+      <param name="alpha4" value="0.02" />
       <param name="update_min_a" value="0.15" />
       <!-- Post-date map->odom so move_base doesn't hit TF extrapolation errors.
            2.0 s, not 0.5: over the Zenoh link to Windows, scans to both robots stalled for more than
