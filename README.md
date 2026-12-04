@@ -2,10 +2,11 @@
 
 Each sub-folder is one self-contained ROS 1 fleet: its own Docker image, ROS master, simulator,
 robots and catkin package. Fleets share nothing, so you can run one, or several at once.
-There is one fleet today.
+There are two fleets today. Start with [warehouse_fleet/](warehouse_fleet/), the quick-start fleet.
 
 | Fleet | Folder | What it is |
 |---|---|---|
+| Warehouse fleet (quick start) | [warehouse_fleet/](warehouse_fleet/) | 2 small robots (picker, packer) sharing one doorway in a 10 x 6 m room, built to try `doctor-ros` in a few minutes |
 | Hospital corridor fleet | [hospital_fleets/](hospital_fleets/) | 2 service robots (linen, meal) sharing one narrow corridor in the AWS RoboMaker hospital world (Gazebo + move_base), set up so a corridor deadlock can be watched and measured |
 
 ## Running a fleet

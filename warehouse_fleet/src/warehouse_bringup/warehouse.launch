@@ -1,0 +1,24 @@
+<!-- The whole fleet in one process tree, for running without Docker:
+     roslaunch warehouse_bringup warehouse.launch
+     docker-compose.yaml runs the same pieces as separate containers instead. -->
+<launch>
+  <arg name="gui" default="true"/>
+
+  <include file="$(find warehouse_gazebo)/warehouse_sim.launch">
+    <arg name="gui" value="$(arg gui)"/>
+  </include>
+
+  <include file="$(find warehouse_bringup)/robot.launch">
+    <arg name="name" value="picker_bot"/>
+    <arg name="x" value="-4.0"/>
+    <arg name="y" value="1.0"/>
+    <arg name="color" value="Blue"/>
+  </include>
+
+  <include file="$(find warehouse_bringup)/robot.launch">
+    <arg name="name" value="packer_bot"/>
+    <arg name="x" value="-4.0"/>
+    <arg name="y" value="-1.0"/>
+    <arg name="color" value="Orange"/>
+  </include>
+</launch>

@@ -1,0 +1,21 @@
+# Shared by global_costmap and local_costmap of every robot.
+# Frame names are set per robot in move_base_warehouse.launch.
+transform_tolerance: 0.5
+footprint: [[0.22, 0.17], [0.22, -0.17], [-0.2, -0.17], [-0.2, 0.17]]
+obstacle_layer:
+  observation_sources: scan
+  scan:
+    data_type: LaserScan
+    topic: scan            # resolves to /<robot_name>/scan
+    marking: true
+    clearing: true
+    obstacle_range: 3.0
+    raytrace_range: 5.0
+    inf_is_valid: true
+# Small inflation: the doorway is only 0.8 m wide and the robot 0.34 m wide.
+inflation_layer:
+  inflation_radius: 0.3
+  cost_scaling_factor: 5.0
+static_layer:
+  map_topic: map           # resolves to /<robot_name>/map (per-robot map_server)
+  subscribe_to_updates: false

@@ -1,0 +1,143 @@
+<?xml version="1.0"?>
+<!-- Small differential-drive warehouse robot: box base, 2 drive wheels, 1 caster, front lidar.
+     All link/frame names are prefixed with the robot name (e.g. picker_bot/base_link)
+     so both robots share one TF tree.
+     Args: prefix, color = a Gazebo material colour name (Blue | Orange | ...)
+     Gazebo Classic ignores URDF <material> colours, so the base carries a <gazebo><material> tag. -->
+<robot name="warehouse_bot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="prefix" default="robot"/>
+  <xacro:arg name="color" default="Blue"/>
+  <xacro:property name="p" value="$(arg prefix)"/>
+  <xacro:property name="color" value="$(arg color)"/>
+  <xacro:property name="L" value="0.40"/>          <!-- base length, m -->
+  <xacro:property name="W" value="0.30"/>          <!-- base width, m -->
+  <xacro:property name="body_h" value="0.20"/>
+  <xacro:property name="clearance" value="0.04"/>  <!-- base_link height above floor -->
+  <xacro:property name="wheel_r" value="0.05"/>
+  <xacro:property name="wheel_w" value="0.03"/>
+  <xacro:property name="wheel_sep" value="${W + wheel_w}"/>
+  <xacro:property name="lidar_z" value="0.15"/>    <!-- above floor -->
+  <xacro:property name="rgb" value="${dict(
+      Blue='0.1 0.3 0.85', Orange='1.0 0.5 0.0', DarkGrey='0.2 0.2 0.2', Black='0.05 0.05 0.05')}"/>
+  <link name="${p}/base_footprint"/>
+  <link name="${p}/base_link">
+    <visual>
+      <origin xyz="0 0 ${body_h/2}"/>
+      <geometry><box size="${L} ${W} ${body_h}"/></geometry>
+      <material name="${color}"><color rgba="${rgb[color]} 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${body_h/2}"/>
+      <geometry><box size="${L} ${W} ${body_h}"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 ${body_h/2}"/>
+      <mass value="8.0"/>
+      <inertia ixx="${8*(W*W+body_h*body_h)/12}" ixy="0" ixz="0"
+               iyy="${8*(L*L+body_h*body_h)/12}" iyz="0" izz="${8*(L*L+W*W)/12}"/>
+    </inertial>
+  </link>
+  <joint name="${p}/base_joint" type="fixed">
+    <parent link="${p}/base_footprint"/>
+    <child link="${p}/base_link"/>
+    <origin xyz="0 0 ${clearance}"/>
+  </joint>
+  <gazebo reference="${p}/base_link"><material>Gazebo/${color}</material></gazebo>
+
+  <!-- Drive wheels (centre) -->
+  <xacro:macro name="wheel" params="side y">
+    <link name="${p}/wheel_${side}">
+      <visual>
+        <origin rpy="${pi/2} 0 0"/>
+        <geometry><cylinder radius="${wheel_r}" length="${wheel_w}"/></geometry>
+        <material name="Black"><color rgba="${rgb['Black']} 1"/></material>
+      </visual>
+      <collision>
+        <origin rpy="${pi/2} 0 0"/>
+        <geometry><cylinder radius="${wheel_r}" length="${wheel_w}"/></geometry>
+      </collision>
+      <inertial>
+        <mass value="0.4"/>
+        <inertia ixx="4e-4" ixy="0" ixz="0" iyy="7e-4" iyz="0" izz="4e-4"/>
+      </inertial>
+    </link>
+    <joint name="${p}/wheel_${side}_joint" type="continuous">
+      <parent link="${p}/base_link"/>
+      <child link="${p}/wheel_${side}"/>
+      <origin xyz="0 ${y} ${wheel_r - clearance}"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+    <gazebo reference="${p}/wheel_${side}">
+      <mu1>1.0</mu1><mu2>1.0</mu2>
+      <material>Gazebo/Black</material>
+    </gazebo>
+  </xacro:macro>
+  <xacro:wheel side="left"  y="${wheel_sep/2}"/>
+  <xacro:wheel side="right" y="${-wheel_sep/2}"/>
+
+  <!-- Frictionless casters front and back (the wheels sit at the centre) -->
+  <xacro:macro name="caster" params="name x">
+    <link name="${p}/${name}">
+      <collision><geometry><sphere radius="0.02"/></geometry></collision>
+      <inertial><mass value="0.1"/>
+        <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/></inertial>
+    </link>
+    <joint name="${p}/${name}_joint" type="fixed">
+      <parent link="${p}/base_link"/>
+      <child link="${p}/${name}"/>
+      <origin xyz="${x} 0 ${0.02 - clearance}"/>
+    </joint>
+    <gazebo reference="${p}/${name}"><mu1>0.0</mu1><mu2>0.0</mu2></gazebo>
+  </xacro:macro>
+  <xacro:caster name="caster_front" x="${L/2 - 0.05}"/>
+  <xacro:caster name="caster_back"  x="${-L/2 + 0.05}"/>
+
+  <!-- Front-bumper lidar, 180 deg field of view -->
+  <link name="${p}/base_scan">
+    <visual><geometry><box size="0.04 0.06 0.04"/></geometry>
+      <material name="DarkGrey"><color rgba="${rgb['DarkGrey']} 1"/></material></visual>
+    <inertial><mass value="0.05"/>
+      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/></inertial>
+  </link>
+  <joint name="${p}/scan_joint" type="fixed">
+    <parent link="${p}/base_link"/>
+    <child link="${p}/base_scan"/>
+    <origin xyz="${L/2 + 0.02} 0 ${lidar_z - clearance}"/>
+  </joint>
+  <gazebo reference="${p}/base_scan">
+    <material>Gazebo/DarkGrey</material>
+    <sensor type="ray" name="lidar">
+      <update_rate>10</update_rate>
+      <ray>
+        <scan><horizontal>
+          <samples>180</samples><resolution>1</resolution>
+          <min_angle>-1.5708</min_angle><max_angle>1.5708</max_angle>
+        </horizontal></scan>
+        <range><min>0.05</min><max>8.0</max><resolution>0.01</resolution></range>
+      </ray>
+      <plugin name="lidar_plugin" filename="libgazebo_ros_laser.so">
+        <topicName>scan</topicName>
+        <frameName>${p}/base_scan</frameName>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <gazebo>
+    <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so">
+      <updateRate>30</updateRate>
+      <leftJoint>${p}/wheel_left_joint</leftJoint>
+      <rightJoint>${p}/wheel_right_joint</rightJoint>
+      <wheelSeparation>${wheel_sep}</wheelSeparation>
+      <wheelDiameter>${2*wheel_r}</wheelDiameter>
+      <wheelTorque>20</wheelTorque>
+      <commandTopic>cmd_vel</commandTopic>
+      <odometryTopic>odom</odometryTopic>
+      <odometryFrame>${p}/odom</odometryFrame>
+      <robotBaseFrame>${p}/base_footprint</robotBaseFrame>
+      <odometrySource>world</odometrySource>
+      <publishOdomTF>true</publishOdomTF>
+      <publishWheelTF>false</publishWheelTF>
+      <publishWheelJointState>true</publishWheelJointState>
+    </plugin>
+  </gazebo>
+</robot>

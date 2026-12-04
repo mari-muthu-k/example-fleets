@@ -1,0 +1,17 @@
+<!-- Spawn ONE robot into Gazebo and publish its TF tree. -->
+<launch>
+  <arg name="name"/>                          <!-- also the ROS namespace and TF prefix -->
+  <arg name="x"/>                             <!-- spawn pose = the robot's dock -->
+  <arg name="y"/>
+  <arg name="yaw" default="0.0"/>             <!-- radians -->
+  <arg name="color" default="Blue"/>          <!-- Gazebo material colour name -->
+  <group ns="$(arg name)">
+    <param name="robot_description"
+           command="$(find xacro)/xacro '$(find warehouse_description)/urdf/warehouse_bot.urdf.xacro'
+                    prefix:=$(arg name) color:='$(arg color)'" />
+    <node name="spawn_urdf" pkg="gazebo_ros" type="spawn_model"
+          args="-urdf -model $(arg name) -robot_namespace $(arg name)
+                -x $(arg x) -y $(arg y) -z 0.05 -Y $(arg yaw) -param robot_description" />
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+  </group>
+</launch>
