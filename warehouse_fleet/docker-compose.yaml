@@ -1,0 +1,53 @@
+# Fixed project name: keeps this fleet's network, containers and image separate
+# from the other fleets in this repo, whatever folder compose is run from.
+name: warehouse_fleet
+
+networks:
+  warehouse_fleet_net:
+    driver: bridge
+
+services:
+  # ------------------------------------------------------------------
+  # Central Master Node
+  # ------------------------------------------------------------------
+  ros-master:
+    image: ros:noetic-ros-core
+    container_name: warehouse_fleet_ros_master
+    networks:
+      - warehouse_fleet_net
+    environment:
+      - "ROS_MASTER_URI=http://ros-master:11311"
+      - "ROS_HOSTNAME=ros-master"
+    command: roscore
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'source /opt/ros/noetic/setup.bash && rosparam get /run_id'"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  # ------------------------------------------------------------------
+  # Gazebo world, both robots, navigation and the missions: one launch file
+  # ------------------------------------------------------------------
+  warehouse:
+    build:
+      context: .
+    image: warehouse_fleet:noetic
+    container_name: warehouse_fleet_sim
+    networks:
+      - warehouse_fleet_net
+    depends_on:
+      ros-master:
+        condition: service_healthy
+    environment:
+      - "ROS_MASTER_URI=http://ros-master:11311"
+      - "ROS_HOSTNAME=warehouse"
+      - "DISPLAY=${DISPLAY:-:0}"
+      - "QT_X11_NO_MITSHM=1"
+      - "GUI=${GUI:-true}"
+    volumes:
+      # Live-mount the packages so edits apply without rebuilding the image
+      - ./src:/root/catkin_ws/src
+      - ${X11_SOCKET_DIR:-/tmp/.X11-unix}:/tmp/.X11-unix:rw
+    command: >
+      bash -c "source /root/catkin_ws/devel/setup.bash &&
+               roslaunch warehouse_bringup warehouse.launch gui:=$${GUI}"
