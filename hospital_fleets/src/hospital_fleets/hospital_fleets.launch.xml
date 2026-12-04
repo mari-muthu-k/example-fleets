@@ -9,7 +9,7 @@
   <arg name="timeout" default="120.0" />
   <!-- sim seconds start_gate waits for all carts -->
   <set_parameter name="use_sim_time" value="true" />
-  <node pkg="hospital_fleets" exec="start_gate.py" name="start_gate" output="screen">
+  <node pkg="hospital_fleets" exec="start_gate.py" name="start_gate" output="screen" unless="$(env DOCTOR_ROS_RMF_MODE 0)">
     <param name="carts" value="[linen_bot, meal_bot]" />
     <param name="timeout" value="$(var timeout)" />
   </node>

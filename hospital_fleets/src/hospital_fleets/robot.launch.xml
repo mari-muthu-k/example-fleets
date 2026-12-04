@@ -40,7 +40,7 @@
   </group>
   <group if="$(eval &quot;'$(var part)' in ('all', 'nav')&quot;)">
     <push-ros-namespace namespace="$(var name)" />
-    <node pkg="hospital_fleets" exec="mission_runner.py" name="mission_runner" output="screen">
+    <node pkg="hospital_fleets" exec="mission_runner.py" name="mission_runner" output="screen" unless="$(env DOCTOR_ROS_RMF_MODE 0)">
       <param name="mission_file" value="$(find-pkg-share hospital_fleets)/config/missions/$(var mission).yaml" />
       <param name="use_start_gate" value="$(var use_start_gate)" />
     </node>
