@@ -12,8 +12,11 @@
   },
   "diagnostics": [],
   "generated": {
+    "migration/fleet/rmf/dispatch.py": "6c973faf5cf726d10973227ede0c92bad493a7b00edafc6de7a357c10effd28d",
+    "migration/fleet/rmf/docker-compose.rmf.yml": "eaed15f48e08712254d7180f203762c2f72850ec763901cbdd7fef0645f8d1ab",
     "migration/fleet/rmf/fleet.building.yaml": "97e6dbbcd656b5587299c84d875bcd02d7bdceca4f59940993749bef3e85cc52",
-    "migration/fleet/rmf/fleet_adapter.yaml": "e940b2d64911925956781070ddd5ae590a00e3fd7e3867ad309b7ea417d036d7",
+    "migration/fleet/rmf/fleet_adapter.yaml": "c7a9c5be9ccb2694cf2264c9fb86acfceba8995b81b75f4fa2275868f00ec1cd",
+    "migration/fleet/rmf/fleet_manager.py": "7ec8bf3efab21b7087d205f95b87c3d5e5c15901b0822ccb889aa700baa1f235",
     "migration/fleet/rmf/lane_closures.yaml": "3157361766c42cc29d3d6f8836da6b91a9c92dcfcc163c8d4caef439aa0f4fb9",
     "migration/fleet/rmf/maps/L1.pgm": "28ab2287290ea9eb083e54fe78d6068f078038c806b5f2e9207bc4c8ed7571a7",
     "migration/fleet/rmf/nav_graphs/fleet.yaml": "4d6172f3fe83679919942f9a65cb561eb4b381453735fab190101f9ed61de7fd"

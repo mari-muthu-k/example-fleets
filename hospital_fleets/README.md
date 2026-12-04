@@ -65,6 +65,21 @@ dispatcher) and `corridor_watch`, and connects to `tcp/${WINDOWS_IP}:7447`. Need
 3. Check the link from the Mac: `docker exec hospital_fleets_corridor_watch bash -c "source /opt/ros/jazzy/setup.bash && ros2 topic list"` lists `/clock` and `/map`.
    Watch the corridor with `docker logs -f hospital_fleets_corridor_watch`.
 
+## Open-RMF run
+Open-RMF dispatches the trips instead of `mission_runner`. `DOCTOR_ROS_RMF_MODE=1` (set by `migration/fleet/rmf/docker-compose.rmf.yml`) switches off `mission_runner` and `start_gate`. In this mode `corridor_watch` gets no `mission/goal` messages, because only `mission_runner` publishes them.
+1. Windows (Gazebo and router), unchanged:
+   ```powershell
+   docker compose -f docker-compose.yaml -f compose.windows.yaml up --build
+   ```
+2. Mac (Nav2 and Open-RMF). `compose.mac.yaml` goes last so its Zenoh settings win:
+   ```bash
+   WINDOWS_IP=192.168.1.50 docker compose -f docker-compose.yaml -f migration/fleet/rmf/docker-compose.rmf.yml -f compose.mac.yaml up --build
+   ```
+3. Send both corridor trips at once (linen_bot west to east, meal_bot east to west):
+   ```bash
+   WINDOWS_IP=192.168.1.50 docker compose -f docker-compose.yaml -f migration/fleet/rmf/docker-compose.rmf.yml -f compose.mac.yaml exec rmf-fleet-manager bash -lc "source /opt/ros/jazzy/setup.bash && python3 /rmf/dispatch.py linen_bot=corridor_east meal_bot=corridor_west"
+   ```
+
 ## Point the Gazebo camera at the corridor
 
 The corridor centre is at about (0, -14.6) in the world and runs along x from -3.5 to 3.5.

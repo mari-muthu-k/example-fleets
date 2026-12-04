@@ -1,0 +1,98 @@
+# Open-RMF mode. Add it to the fleet's compose project from the repository root:
+#   docker compose -f <base compose file> -f migration/fleet/rmf/docker-compose.rmf.yml up
+services:
+  linen-bot:
+    environment:
+      DOCTOR_ROS_RMF_DISABLE_NODES: mission_runner
+      DOCTOR_ROS_RMF_MODE: '1'
+  meal-bot:
+    environment:
+      DOCTOR_ROS_RMF_DISABLE_NODES: mission_runner
+      DOCTOR_ROS_RMF_MODE: '1'
+  rmf-fleet-adapter:
+    command:
+    - bash
+    - -lc
+    - source /opt/ros/jazzy/setup.bash && exec ros2 run rmf_demos_fleet_adapter fleet_adapter --config_file /rmf/fleet_adapter.yaml --nav_graph /rmf/nav_graphs/fleet.yaml
+    depends_on:
+    - rmf-fleet-manager
+    - rmf-traffic-schedule
+    - rmf-task-dispatcher
+    env_file:
+    - path: ${DOCTOR_ROS_MIGRATION_DIR:-./migration}/deploy/dds/fleet.env
+      required: false
+    environment:
+    - RMW_IMPLEMENTATION
+    - ROS_DOMAIN_ID
+    - ROS_AUTOMATIC_DISCOVERY_RANGE
+    - ROS_STATIC_PEERS
+    - ZENOH_ROUTER_CONFIG_URI
+    - ZENOH_SESSION_CONFIG_URI
+    - ZENOH_CONFIG_OVERRIDE
+    - ZENOH_ROUTER_CHECK_ATTEMPTS
+    - RUST_LOG
+    image: ${DOCTOR_ROS_RMF_IMAGE:-doctor-ros-rmf-demo:latest}
+    network_mode: service:rmf-fleet-manager
+    volumes:
+    - ${DOCTOR_ROS_MIGRATION_DIR:-./migration}/fleet/rmf:/rmf:ro
+  rmf-fleet-manager:
+    command:
+    - bash
+    - -lc
+    - source /opt/ros/jazzy/setup.bash && exec python3 /rmf/fleet_manager.py --config /rmf/fleet_adapter.yaml
+    env_file:
+    - path: ${DOCTOR_ROS_MIGRATION_DIR:-./migration}/deploy/dds/fleet.env
+      required: false
+    environment:
+    - RMW_IMPLEMENTATION
+    - ROS_DOMAIN_ID
+    - ROS_AUTOMATIC_DISCOVERY_RANGE
+    - ROS_STATIC_PEERS
+    - ZENOH_ROUTER_CONFIG_URI
+    - ZENOH_SESSION_CONFIG_URI
+    - ZENOH_CONFIG_OVERRIDE
+    - ZENOH_ROUTER_CHECK_ATTEMPTS
+    - RUST_LOG
+    image: ${DOCTOR_ROS_RMF_IMAGE:-doctor-ros-rmf-demo:latest}
+    volumes:
+    - ${DOCTOR_ROS_MIGRATION_DIR:-./migration}/fleet/rmf:/rmf:ro
+  rmf-task-dispatcher:
+    command:
+    - bash
+    - -lc
+    - source /opt/ros/jazzy/setup.bash && exec ros2 run rmf_task_ros2 rmf_task_dispatcher
+    depends_on:
+    - rmf-traffic-schedule
+    env_file:
+    - path: ${DOCTOR_ROS_MIGRATION_DIR:-./migration}/deploy/dds/fleet.env
+      required: false
+    environment:
+    - RMW_IMPLEMENTATION
+    - ROS_DOMAIN_ID
+    - ROS_AUTOMATIC_DISCOVERY_RANGE
+    - ROS_STATIC_PEERS
+    - ZENOH_ROUTER_CONFIG_URI
+    - ZENOH_SESSION_CONFIG_URI
+    - ZENOH_CONFIG_OVERRIDE
+    - ZENOH_ROUTER_CHECK_ATTEMPTS
+    - RUST_LOG
+    image: ${DOCTOR_ROS_RMF_IMAGE:-doctor-ros-rmf-demo:latest}
+  rmf-traffic-schedule:
+    command:
+    - bash
+    - -lc
+    - source /opt/ros/jazzy/setup.bash && (ros2 run rmf_traffic_ros2 rmf_traffic_blockade &) && exec ros2 run rmf_traffic_ros2 rmf_traffic_schedule
+    env_file:
+    - path: ${DOCTOR_ROS_MIGRATION_DIR:-./migration}/deploy/dds/fleet.env
+      required: false
+    environment:
+    - RMW_IMPLEMENTATION
+    - ROS_DOMAIN_ID
+    - ROS_AUTOMATIC_DISCOVERY_RANGE
+    - ROS_STATIC_PEERS
+    - ZENOH_ROUTER_CONFIG_URI
+    - ZENOH_SESSION_CONFIG_URI
+    - ZENOH_CONFIG_OVERRIDE
+    - ZENOH_ROUTER_CHECK_ATTEMPTS
+    - RUST_LOG
+    image: ${DOCTOR_ROS_RMF_IMAGE:-doctor-ros-rmf-demo:latest}
