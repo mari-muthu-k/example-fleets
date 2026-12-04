@@ -1,10 +1,14 @@
-# packer_bot: west dock (lower) -> east drop-off (upper) through the doorway, then back.
-# Map coordinates (m) and heading (deg). Doorway: x = 0, y -0.4..0.4.
+# packer_bot: lower west dock -> upper east drop-off through the doorway, then back.
+# Map coordinates (m), heading (deg). Doorway: x = 0, y -0.4..0.4.
+# `waypoints` uses the {name, x, y} shape doctor-ros reads for the Open-RMF nav graph;
+# door_west / door_east are shared with picker_bot, so both routes meet in the doorway.
 mission: Packer run
 start_delay: 5       # s for amcl to publish map -> odom
-dwell: 2             # s pause after each leg
+dwell: 1             # s pause after each leg
 goal_timeout: 120    # s per leg
-stations:
-  dock:    {x: -4.0, y: -1.0, yaw: 0}
-  dropoff: {x:  4.0, y:  1.0, yaw: 0}
-route: [dropoff, dock]
+waypoints:
+  - {name: packer_bot_charger, x: -4.0, y: -1.0, yaw: 0, charger: true}   # dock
+  - {name: door_west,          x: -1.0, y:  0.0, yaw: 0}
+  - {name: door_east,          x:  1.0, y:  0.0, yaw: 0}
+  - {name: packer_dropoff,     x:  4.0, y:  1.0, yaw: 0}
+route: [door_west, door_east, packer_dropoff, door_east, door_west, packer_bot_charger]

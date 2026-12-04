@@ -1,0 +1,33 @@
+<!-- Everything for ONE robot: spawn it into Gazebo, run its navigation stack and start
+     its mission. Each robot container runs this once (docker-compose.yaml). -->
+<launch>
+  <arg name="name"/>                          <!-- also the ROS namespace and TF prefix -->
+  <arg name="x"/>                             <!-- spawn pose = the robot's dock -->
+  <arg name="y"/>
+  <arg name="yaw" default="0.0"/>             <!-- radians -->
+  <arg name="color" default="Blue"/>          <!-- Gazebo material colour name -->
+  <arg name="mission" default="$(arg name)"/> <!-- config/missions/<mission>.yaml -->
+
+  <param name="/use_sim_time" value="true"/>
+
+  <include file="$(find warehouse_gazebo)/spawn_robot.launch">
+    <arg name="name" value="$(arg name)"/>
+    <arg name="x" value="$(arg x)"/>
+    <arg name="y" value="$(arg y)"/>
+    <arg name="yaw" value="$(arg yaw)"/>
+    <arg name="color" value="$(arg color)"/>
+  </include>
+
+  <include file="$(find warehouse_navigation)/move_base_warehouse.launch">
+    <arg name="robot_name" value="$(arg name)"/>
+    <arg name="initial_x" value="$(arg x)"/>
+    <arg name="initial_y" value="$(arg y)"/>
+    <arg name="initial_yaw" value="$(arg yaw)"/>
+  </include>
+
+  <group ns="$(arg name)">
+    <node name="mission_runner" pkg="warehouse_bringup" type="mission_runner.py" output="screen">
+      <param name="mission_file" value="$(find warehouse_bringup)/config/missions/$(arg mission).yaml"/>
+    </node>
+  </group>
+</launch>

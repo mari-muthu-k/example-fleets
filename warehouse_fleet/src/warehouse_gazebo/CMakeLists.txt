@@ -7,6 +7,6 @@ install(DIRECTORY worlds
 )
 install(FILES
   warehouse_sim.launch
-  robot.launch
+  spawn_robot.launch
   DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}
 )

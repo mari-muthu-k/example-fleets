@@ -6,6 +6,32 @@ networks:
   warehouse_fleet_net:
     driver: bridge
 
+# Common settings for every container built from ./Dockerfile
+x-fleet-image: &fleet-image
+  build:
+    context: .
+  image: warehouse_fleet:noetic
+  networks:
+    - warehouse_fleet_net
+  volumes:
+    # Live-mount the packages so edits apply without rebuilding the image
+    - ./src:/root/catkin_ws/src
+
+# One container per robot: spawns it into Gazebo, runs its navigation stack and its
+# mission (config/missions/<ROBOT_NAME>.yaml).
+x-service-robot: &service-robot
+  <<: *fleet-image
+  depends_on:
+    warehouse-sim:
+      condition: service_healthy
+  command:
+    - bash
+    - -c
+    - >-
+      source /root/catkin_ws/devel/setup.bash &&
+      roslaunch warehouse_bringup robot.launch
+      name:=$$ROBOT_NAME x:=$$ROBOT_X y:=$$ROBOT_Y yaw:=$$ROBOT_YAW color:=$$ROBOT_COLOR
+
 services:
   # ------------------------------------------------------------------
   # Central Master Node
@@ -19,6 +45,8 @@ services:
       - "ROS_MASTER_URI=http://ros-master:11311"
       - "ROS_HOSTNAME=ros-master"
     command: roscore
+    # depends_on only waits for the container to start, not for roscore to accept
+    # connections; this lets the other services wait until the master is reachable.
     healthcheck:
       test: ["CMD-SHELL", "bash -c 'source /opt/ros/noetic/setup.bash && rosparam get /run_id'"]
       interval: 3s
@@ -26,28 +54,59 @@ services:
       retries: 20
 
   # ------------------------------------------------------------------
-  # Gazebo world, both robots, navigation and the missions: one launch file
+  # Gazebo: the warehouse room
   # ------------------------------------------------------------------
-  warehouse:
-    build:
-      context: .
-    image: warehouse_fleet:noetic
+  warehouse-sim:
+    <<: *fleet-image
     container_name: warehouse_fleet_sim
-    networks:
-      - warehouse_fleet_net
     depends_on:
       ros-master:
         condition: service_healthy
     environment:
       - "ROS_MASTER_URI=http://ros-master:11311"
-      - "ROS_HOSTNAME=warehouse"
+      - "ROS_HOSTNAME=warehouse-sim"
       - "DISPLAY=${DISPLAY:-:0}"
       - "QT_X11_NO_MITSHM=1"
       - "GUI=${GUI:-true}"
     volumes:
-      # Live-mount the packages so edits apply without rebuilding the image
       - ./src:/root/catkin_ws/src
       - ${X11_SOCKET_DIR:-/tmp/.X11-unix}:/tmp/.X11-unix:rw
     command: >
       bash -c "source /root/catkin_ws/devel/setup.bash &&
-               roslaunch warehouse_bringup warehouse.launch gui:=$${GUI}"
+               roslaunch warehouse_gazebo warehouse_sim.launch gui:=$${GUI}"
+    # Robots may spawn once Gazebo's spawn service is up
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'source /opt/ros/noetic/setup.bash && rosservice list | grep -q /gazebo/spawn_urdf_model'"]
+      interval: 5s
+      timeout: 10s
+      retries: 60
+      start_period: 15s
+
+  # ------------------------------------------------------------------
+  # Robots. Spawn pose = the mission's dock. Their routes cross in the doorway.
+  # ------------------------------------------------------------------
+  picker-bot:
+    <<: *service-robot
+    container_name: warehouse_fleet_picker_bot
+    environment:
+      - "ROS_MASTER_URI=http://ros-master:11311"
+      - "ROS_HOSTNAME=picker-bot"
+      - "ROBOT_NAME=picker_bot"
+      - "ROBOT_X=-4.0"          # upper west dock, facing east
+      - "ROBOT_Y=1.0"
+      - "ROBOT_YAW=0.0"
+      - "ROBOT_COLOR=Blue"
+      - "PYTHONUNBUFFERED=1"
+
+  packer-bot:
+    <<: *service-robot
+    container_name: warehouse_fleet_packer_bot
+    environment:
+      - "ROS_MASTER_URI=http://ros-master:11311"
+      - "ROS_HOSTNAME=packer-bot"
+      - "ROBOT_NAME=packer_bot"
+      - "ROBOT_X=-4.0"          # lower west dock, facing east
+      - "ROBOT_Y=-1.0"
+      - "ROBOT_YAW=0.0"
+      - "ROBOT_COLOR=Orange"
+      - "PYTHONUNBUFFERED=1"

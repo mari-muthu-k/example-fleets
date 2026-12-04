@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Mission for one warehouse robot: dock -> drop-off -> dock, through the doorway.
-Reads a mission file (config/missions/<robot>.yaml) and sends each leg to move_base with
+Reads a mission file (config/missions/<robot>.yaml: a `waypoints` list and a `route` of
+waypoint names) and sends each leg to move_base with
 actionlib, then logs "goal reached" or "goal FAILED" per leg. Runs the route once and exits.
 No coordination: the robot plans on its own.
 """
@@ -28,11 +29,11 @@ def main():
     with open(rospy.get_param("~mission_file")) as f:
         cfg = yaml.safe_load(f)
     robot = rospy.get_namespace().strip("/")
-    stations = cfg["stations"]
+    stations = {w["name"]: w for w in cfg["waypoints"]}
     timeout = float(cfg.get("goal_timeout", 120))
     for step in cfg["route"]:
         if step not in stations:
-            raise ValueError("route uses unknown station '%s'" % step)
+            raise ValueError("route uses unknown waypoint '%s'" % step)
 
     client = actionlib.SimpleActionClient("move_base", MoveBaseAction)
     rospy.loginfo("%s: waiting for move_base", robot)

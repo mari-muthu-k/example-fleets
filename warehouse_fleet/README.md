@@ -12,7 +12,14 @@ its own with `move_base`, so nothing arbitrates who goes through first.
 
 Packages in `src/`: `warehouse_description` (robot xacro), `warehouse_gazebo` (world, spawn),
 `warehouse_navigation` (map, `map_server` + `amcl` + `move_base` per robot) and `warehouse_bringup`
-(`warehouse.launch` and the mission node).
+(`robot.launch` for one robot, `warehouse.launch` for the whole fleet without Docker, and the
+mission node).
+
+`docker-compose.yaml` runs one container per robot (`picker-bot`, `packer-bot`), each starting
+`robot.launch` with its own `ROBOT_NAME`, plus `ros-master` and `warehouse-sim` (Gazebo). Mission
+files (`config/missions/<robot>.yaml`) list `waypoints` (`{name, x, y}`) and a `route` of waypoint
+names; the docks are named `<robot>_charger` and `door_west` / `door_east` are shared, so doctor-ros
+builds one Open-RMF nav graph through the doorway without hand edits.
 
 ## Run the ROS 1 baseline
 Headless (no display needed):
@@ -25,9 +32,10 @@ With the Gazebo GUI, copy `.env.example` to `.env` (Docker Desktop on Windows wi
 ```bash
 docker compose up --build
 ```
-The mission logs `goal reached` or `goal FAILED` per leg:
+Each robot's mission logs `goal reached` or `goal FAILED` per leg:
 ```bash
-docker logs -f warehouse_fleet_sim
+docker logs -f warehouse_fleet_picker_bot
+docker logs -f warehouse_fleet_packer_bot
 ```
 Stop and remove the containers with `docker compose down`.
 
@@ -36,6 +44,8 @@ Stop and remove the containers with `docker compose down`.
 2. Run the stages in order on the `warehouse_fleet` folder:
    `analyze` -> `migrate` -> `build` -> `verify` -> `fleet_config`
    (use `verify` with `record_baseline: true` the first time to record the ROS 1 baseline).
+   The first `fleet_config` writes `migration/fleet/fleet-profile.yaml` from the analysis; run it
+   again to fill the defaults and generate the Open-RMF files in `migration/fleet/rmf/`.
 3. Results go to `migration/` on the new migration branch. Open `migration/report.html` to review them.
 
 ## More

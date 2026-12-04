@@ -11,5 +11,6 @@ install(DIRECTORY config
 )
 install(FILES
   warehouse.launch
+  robot.launch
   DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}
 )
