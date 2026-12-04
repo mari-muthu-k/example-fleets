@@ -36,7 +36,10 @@ rmf_fleet:
     capacity: 24.0
     charging_current: 5.0
     voltage: 12.0
-  finishing_request: park
+  # "park" sent a robot back to its charger as soon as it reached its bay, back through the same
+  # one-lane corridor, head-on into the robot RMF had just released. Robots stay at their bays;
+  # rmf_corridor_demo.sh sends them home between takes.
+  finishing_request: nothing
   limits:
     angular:
     - 1.2
