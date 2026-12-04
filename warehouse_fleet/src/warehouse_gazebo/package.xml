@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>warehouse_gazebo</name>
+  <version>0.1.0</version>
+  <description>
+    Gazebo classic world for the warehouse fleet (one 10 x 6 m room, one doorway) and the
+    launch files that start it and spawn a robot.
+  </description>
+  <maintainer email="marimuthu04032002@gmail.com">Mari muthu</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <exec_depend>warehouse_description</exec_depend>
+  <exec_depend>gazebo_ros</exec_depend>
+  <exec_depend>gazebo_plugins</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+</package>
