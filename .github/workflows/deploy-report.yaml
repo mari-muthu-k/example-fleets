@@ -5,7 +5,7 @@ on:
     branches: [main, ros2-jazzy]
     paths:
       - hospital_fleets/migration/report.html
-      - .github/workflows/deploy-report.yml
+      - .github/workflows/deploy-report.yaml
   workflow_dispatch:
 
 permissions:
