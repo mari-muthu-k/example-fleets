@@ -581,7 +581,7 @@
     }
   ],
   "diagnostics": [],
-  "migration_branch": "ros2-jazzy-1.2.5",
+  "migration_branch": "ros2-jazzy",
   "outcome": "success",
   "schema_version": 1,
   "todo_count": 0,

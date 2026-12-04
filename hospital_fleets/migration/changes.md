@@ -1,7 +1,7 @@
 # Migration Changes
 
 - Outcome: `success`
-- Migration branch: `ros2-jazzy-1.2.5`
+- Migration branch: `ros2-jazzy`
 
 ## Applied Rule IDs
 

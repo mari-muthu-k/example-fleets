@@ -1,7 +1,7 @@
 # Verification
 
 - Overall verdict: **FAIL** (decided by linen_bot, meal_bot)
-- Migration branch: `ros2-jazzy-1.2.5`
+- Migration branch: `ros2-jazzy`
 - Baseline commit: `d138e1eb7f22e8fba3bfc3c3d24b32662ad143b7`
 - Build log: `migration/logs/build.json` (success)
 

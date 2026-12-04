@@ -172,7 +172,7 @@
       "severity": "hard"
     }
   ],
-  "migration_branch": "ros2-jazzy-1.2.5",
+  "migration_branch": "ros2-jazzy",
   "overall": "FAIL",
   "robots": {
     "linen_bot": {
