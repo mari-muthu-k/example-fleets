@@ -4,8 +4,9 @@ on:
   push:
     branches: [main, ros2-jazzy]
     paths:
-      - hospital_fleets/migration/report.html
+      - hospital_fleets/migration/**
       - .github/workflows/deploy-report.yaml
+      - .github/scripts/snapshot-dashboard.sh
   workflow_dispatch:
 
 permissions:
@@ -26,11 +27,18 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - uses: astral-sh/setup-uv@v6
+
       - name: Stage report
         run: |
           mkdir -p _site
           cp hospital_fleets/migration/report.html _site/index.html
           cp hospital_fleets/migration/report.html _site/report.html
+
+      - name: Snapshot Doctor ROS dashboard
+        env:
+          MIGRATION_BRANCH: ${{ github.ref_name }}
+        run: bash .github/scripts/snapshot-dashboard.sh _site/dashboard
 
       - uses: actions/configure-pages@v5
 
