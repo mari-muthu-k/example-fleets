@@ -1,0 +1,42 @@
+<!-- Navigation for ONE robot: its own map_server, amcl and move_base, all in its namespace. -->
+<launch>
+  <arg name="robot_name"/>
+  <arg name="initial_x"/>
+  <arg name="initial_y"/>
+  <arg name="initial_yaw" default="0.0"/>
+  <group ns="$(arg robot_name)">
+    <!-- Frames are namespaced explicitly (picker_bot/odom, picker_bot/base_footprint, ...) -->
+    <node pkg="map_server" type="map_server" name="map_server"
+          args="$(find warehouse_navigation)/maps/warehouse.yaml">
+      <param name="frame_id" value="map"/>
+    </node>
+    <node pkg="amcl" type="amcl" name="amcl">
+      <param name="odom_model_type" value="diff"/>
+      <param name="odom_frame_id" value="$(arg robot_name)/odom"/>
+      <param name="base_frame_id" value="$(arg robot_name)/base_footprint"/>
+      <param name="global_frame_id" value="map"/>
+      <param name="initial_pose_x" value="$(arg initial_x)"/>
+      <param name="initial_pose_y" value="$(arg initial_y)"/>
+      <param name="initial_pose_a" value="$(arg initial_yaw)"/>
+      <param name="laser_max_range" value="8.0"/>
+      <param name="laser_model_type" value="likelihood_field"/>
+      <param name="min_particles" value="100"/>
+      <param name="max_particles" value="500"/>
+      <param name="update_min_d" value="0.1"/>
+      <param name="update_min_a" value="0.15"/>
+      <param name="transform_tolerance" value="0.5"/>
+    </node>
+    <node pkg="move_base" type="move_base" respawn="false" name="move_base" output="log">
+      <param name="base_local_planner" value="dwa_local_planner/DWAPlannerROS"/>
+      <rosparam file="$(find warehouse_navigation)/config/costmap_common_params.yaml" command="load" ns="global_costmap" />
+      <rosparam file="$(find warehouse_navigation)/config/costmap_common_params.yaml" command="load" ns="local_costmap" />
+      <rosparam file="$(find warehouse_navigation)/config/local_costmap_params.yaml" command="load" />
+      <rosparam file="$(find warehouse_navigation)/config/global_costmap_params.yaml" command="load" />
+      <rosparam file="$(find warehouse_navigation)/config/base_local_planner_params.yaml" command="load" />
+      <!-- Per-robot frame names (the YAML files are shared by both robots) -->
+      <param name="global_costmap/robot_base_frame" value="$(arg robot_name)/base_footprint"/>
+      <param name="local_costmap/robot_base_frame" value="$(arg robot_name)/base_footprint"/>
+      <param name="local_costmap/global_frame" value="$(arg robot_name)/odom"/>
+    </node>
+  </group>
+</launch>
