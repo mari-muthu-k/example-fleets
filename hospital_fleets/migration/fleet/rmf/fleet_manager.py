@@ -434,14 +434,14 @@ def run_ros(manager: FleetManager, config: ManagerConfig) -> tuple[Any, Any]:
     class Ros2Nav2(Node):
         def __init__(self) -> None:
             super().__init__(f"{config.fleet or 'fleet'}_fleet_manager")
-            self.clients: dict[str, Any] = {}
+            self.nav_clients: dict[str, Any] = {}
             self.handles: dict[str, Any] = {}
             # amcl_pose is latched: TRANSIENT_LOCAL with depth 1 gives the last pose to a late joiner.
             latched = QoSProfile(
                 history=QoSHistoryPolicy.KEEP_LAST, depth=1,
                 reliability=QoSReliabilityPolicy.RELIABLE, durability=QoSDurabilityPolicy.TRANSIENT_LOCAL)
             for spec in config.robots:
-                self.clients[spec.name] = ActionClient(self, NavigateToPose, namespaced(spec.namespace, NAV2_ACTION))
+                self.nav_clients[spec.name] = ActionClient(self, NavigateToPose, namespaced(spec.namespace, NAV2_ACTION))
                 if config.pose_source == "amcl_pose":
                     self.create_subscription(
                         PoseWithCovarianceStamped, namespaced(spec.namespace, AMCL_TOPIC),
@@ -486,7 +486,7 @@ def run_ros(manager: FleetManager, config: ManagerConfig) -> tuple[Any, Any]:
         # -- Nav2Client
 
         def send_goal(self, robot: str, cmd_id: int, x: float, y: float, yaw: float) -> bool:
-            client = self.clients.get(robot)
+            client = self.nav_clients.get(robot)
             if client is None or not client.wait_for_server(timeout_sec=1.0):
                 return False
             goal = NavigateToPose.Goal()
