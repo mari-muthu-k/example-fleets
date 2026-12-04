@@ -1,6 +1,6 @@
 schema_version: 1
 source_branch: main
-migration_branch: migration-demo
+migration_branch: ros2-jazzy
 baseline_commit: d138e1eb7f22e8fba3bfc3c3d24b32662ad143b7
 clean_working_tree: true
 doctor_ros_created_branch: true
